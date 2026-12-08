@@ -19,7 +19,7 @@ import Seo from "../components/Seo";
 import { graph, localBusinessSchema, personSchema } from "../lib/schema";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   COURSE SALES PAGE: Stubborn Knee Pain Fix Course ($47, was $97, self-paced).
+   COURSE SALES PAGE: Stubborn Knee Pain Fix Course ($67 from Dec 17, 2026, 6pm; was $47 founding price; $97 crossed out).
    Renamed from "Back to Sports Knee Rehab Program" and repriced at
    Narine's request, 8 Dec 2026.
    Renamed from "Knee Ability Rehab Program" at Narine's request, 20 Oct 2026.
@@ -49,7 +49,7 @@ import { graph, localBusinessSchema, personSchema } from "../lib/schema";
    ───────────────────────────────────────────────────────────────────────── */
 
 const COURSE_NAME = "Stubborn Knee Pain Fix Course";
-const COURSE_PRICE = "$47";
+const COURSE_PRICE = "$67";
 // Shown crossed out next to COURSE_PRICE, at Narine's request (8 Dec 2026).
 const COURSE_WAS_PRICE = "$97";
 
@@ -213,7 +213,7 @@ const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; posit
   },
 ];
 
-const FOUNDING_KICKER = "Founding Price";
+const FOUNDING_KICKER = "The Program";
 const FOUNDING_HEADLINE = "Here's What You'll Get:";
 const FOUNDING_ITEMS: string[] = [
   "12-week structured knee rehab program",
@@ -913,7 +913,7 @@ export default function Course() {
                 Regular price: <s className="text-2xl font-serif text-slate-400">{COURSE_WAS_PRICE}</s>
               </p>
               <p className="text-slate-900 mt-1">
-                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Exclusive waitlist price</span>
+                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Your price today</span>
                 <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
               </p>
               <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
