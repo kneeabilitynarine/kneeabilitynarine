@@ -235,7 +235,7 @@ const METHOD_STEPS: { num: string; Icon: typeof Dumbbell; title: string; text: s
     num: "01",
     Icon: Dumbbell,
     title: "Build strength",
-    text: "15 exercises to get your recovery started and make the muscles around your knee strong again.",
+    text: "12 weeks, 36 workouts to get your recovery started and make the muscles around your knee strong again.",
   },
   {
     num: "02",
