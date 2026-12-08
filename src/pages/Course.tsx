@@ -187,7 +187,7 @@ const PEEK_VIDEO_ID = "f0PylOUb0Nk";
 const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; position?: string; contain?: boolean }[] = [
   {
     img: "/course-peek-1.jpg",
-    alt: "The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists and progress tracking.",
+    alt: "A tablet showing the course's workout and progress tracking pages.",
     contain: true,
     title: "Straight-forward program",
     text: "You don't have to be tech savvy to be able to navigate your program.",
@@ -224,7 +224,7 @@ const FOUNDING_ITEMS: string[] = [
   "Lifetime access",
   "BONUS: FREE Mobility Course",
 ];
-const FOUNDING_PHOTO = "/course-founding.jpg";
+const FOUNDING_PHOTO = "/course-whats-included.jpg";
 // Value line instead of her in-person price (she asked not to show it).
 const FOUNDING_VALUE =
   "Working with me 1:1 for 12 weeks costs a lot more. With this course, you get my knee rehab method for";
@@ -870,19 +870,21 @@ export default function Course() {
 
       {/* Founding price */}
       <motion.section className="bg-white py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center">
+            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{FOUNDING_KICKER}</p>
+            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900">{FOUNDING_HEADLINE}</h2>
+          </div>
           <img
             src={FOUNDING_PHOTO}
-            width={1200}
-            height={1332}
+            width={1440}
+            height={720}
             loading="lazy"
-            alt="Narine coaching a client through a split squat at the gym."
-            className="w-full max-w-md mx-auto h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
+            alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
+            className="w-full h-auto my-6 md:my-10"
           />
-          <div>
-            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{FOUNDING_KICKER}</p>
-            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">{FOUNDING_HEADLINE}</h2>
-            <ul className="space-y-3 mb-10">
+          <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-start">
+            <ul className="space-y-3">
               {FOUNDING_ITEMS.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-lg text-slate-700">
                   <span className="mt-1 shrink-0 w-6 h-6 rounded-full bg-green-brand-50 text-green-brand flex items-center justify-center text-sm font-semibold" aria-hidden="true">✓</span>
@@ -890,20 +892,22 @@ export default function Course() {
                 </li>
               ))}
             </ul>
-            <div className="rounded-2xl border-2 border-green-brand/20 p-6 mb-8">
-              <p className="text-slate-500">
-                Regular price: <s className="text-2xl font-serif text-slate-400">{COURSE_WAS_PRICE}</s>
+            <div>
+              <div className="rounded-2xl border-2 border-green-brand/20 p-6 mb-8">
+                <p className="text-slate-500">
+                  Regular price: <s className="text-2xl font-serif text-slate-400">{COURSE_WAS_PRICE}</s>
+                </p>
+                <p className="text-slate-900 mt-1">
+                  <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Exclusive waitlist price</span>
+                  <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
+                </p>
+                <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
+              </div>
+              <p className="text-lg text-slate-700 leading-relaxed mb-8">
+                {FOUNDING_VALUE} {COURSE_PRICE}.
               </p>
-              <p className="text-slate-900 mt-1">
-                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Exclusive waitlist price</span>
-                <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
-              </p>
-              <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
+              <CheckoutButton label={CTA_ACCESS} />
             </div>
-            <p className="text-lg text-slate-700 leading-relaxed mb-8">
-              {FOUNDING_VALUE} {COURSE_PRICE}.
-            </p>
-            <CheckoutButton label={CTA_ACCESS} />
           </div>
         </div>
       </motion.section>
