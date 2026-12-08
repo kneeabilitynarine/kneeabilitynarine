@@ -97,6 +97,116 @@ const STORY_BODY =
 const STORY_PHOTO = "/course-before-after.jpg";
 const STORY_AFTER = "I went from skinny and fragile to doing Judo takedowns without pain.";
 
+/* ─── SECTIONS FROM HER SAMCART PAGE (added 8 Dec 2026) ─────────────────
+   Copied from her own SamCart course page at her request, in her words.
+   Word strips were cut off the before/after photos, to match the judo one. */
+const MUAY_THAI_TEXT = "I went from tender touch to my knees to kicking with my knees in Muay Thai!";
+const MUAY_THAI_PHOTO = "/course-muay-thai.jpg";
+const MUAY_THAI_CLOSER = "If I can do it, you can too.";
+
+const SQUAT_TEXT =
+  "I remember what it was like to not even be able to do a bodyweight squat. Now I'm squatting 70% of my bodyweight without pain.";
+const SQUAT_PHOTO = "/course-squat.jpg";
+
+type Journey = {
+  name: string;
+  title: string;
+  subtitle?: string;
+  body: string;
+  youtubeId: string;
+};
+const JOHN: Journey = {
+  name: "John",
+  title: "John's Journey",
+  subtitle:
+    "From 13 years of knee pain, 3 knee surgeries, to playing basketball, running 10ks, and completing spartan races pain free.",
+  body: "After 3 months of training, John's 13-year chronic knee pain was gone. We continued training and he was able to play basketball, run, train legs heavy, and do spartan races without pain.",
+  youtubeId: "BG9niIyEjvs",
+};
+const JUAN: Journey = {
+  name: "Juan",
+  title: "Juan's Journey",
+  body: "After 3-4 months, Juan went from unable to do a bodyweight squat to squatting 315-400lbs!",
+  youtubeId: "GUCqQB6Hs6A",
+};
+const RUZ: Journey = {
+  name: "Ruz",
+  title: "Ruz's Journey",
+  subtitle: "Meniscus Tear Rehabbed in 5 Months",
+  body: "From 18 years of knee pain, a new meniscus tear, recommended surgery, to pain free and no surgery needed in 5 months!",
+  youtubeId: "PCobPVnajg8",
+};
+const JAY: Journey = {
+  name: "Jay",
+  title: "Jay's Story",
+  subtitle: "Meniscus Tear Rehabbed in 3 Months",
+  body: "Jay couldn't walk across the street without pain, play with his 7 year-old son, or go up and down the stairs without holding on to the railing. Now he can! In 3 months, his pain was gone. And he's playing basketball with his son without pain!",
+  youtubeId: "h_Rh9JzQaVY",
+};
+
+// Client texts, shown as message bubbles (verbatim from her screenshots).
+const RESULTS_HEADLINE = "Real Results.";
+const RESULTS_HEADLINE_ACCENT = "Real People.";
+const RESULTS_SUBHEAD = "Hear what my clients say about working with me.";
+const CLIENT_TEXTS: string[] = [
+  "Thank you love!!! And you know what? Today as we joined back up to the car from the beach. I was REALLY grateful for the strength I've built in my body because of you 🥹🥲🥰 AND Marcos was saying how great his knee is feeling 😏😘",
+  "Just letting you know, I can straighten my leg out more today than I ever have been able to do since I got injured in march",
+  "Hello my dear sweet Narine, by the way miss you bunch, and I just wanted to come out and say THANK YOU, because of your training and you sessions we both were strong enough to do things that I wasn't sure I was able to, we hiked places that were difficult and hard through rocks and jungle to get to unbelievable beautiful waterfall and we were even able to do some crazy very long and very high ziplining. And all of these we did and we thanked you for it. THANK YOU! 😘😘😘🙏🙏🙏",
+  "Wow thanks for the exercises! My knee pain is almost gone from just a few days of doing them 🙌 decreased drastically on just day 1",
+  "My lower body, especially my knee feels absolutely amazing. I understand the healing process as you explained it ups and downs right now I'm basking in the feeling I have today. Thank you so much.",
+  "Your program was awesome I'm back to playing baseball without pain",
+];
+
+const DIANA_HEADLINE = "Diana is out of pain and hiking glaciers in 5 months";
+const DIANA_BODY =
+  "Diana is an avid hiker and hurt her knee hiking. She had vacations planned to Yosemite, Iceland, and Holland which included very challenging hiking trails. After 5 months of working with me, she is out of pain and completed a very challenging hiking trail on a glacier in Iceland.";
+const DIANA_CLOSER = "If she can do it, you can too!";
+const DIANA_PHOTO = "/course-diana.jpg";
+
+const PEEK_KICKER = "Sneak Peek";
+const PEEK_HEADLINE = "Quick Preview of";
+const PEEK_HEADLINE_ACCENT = "Your Course!";
+const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; position?: string }[] = [
+  {
+    img: "/course-peek-1.jpg",
+    alt: "The course home page, showing the lesson list and tracking sheets.",
+    title: "Straight-forward program",
+    text: "You don't have to be tech savvy to be able to navigate your program.",
+  },
+  {
+    img: "/course-peek-2.jpg",
+    alt: "A course lesson with an exercise video and written instructions.",
+    title: "Video demonstrations",
+    text: "I teach you how to do every exercise.",
+  },
+  {
+    img: "/course-peek-3.jpg",
+    alt: "Narine training at the gym.",
+    title: "Cover all your bases",
+    text: "Build strength that lasts from the ground up",
+    position: "50% 30%",
+  },
+  {
+    img: "/course-peek-4.jpg",
+    alt: "Narine doing a lunge stretch at home.",
+    title: "Accessible anywhere",
+    text: "You can do this course from your home, gym, or anywhere.",
+  },
+];
+
+const FOUNDING_KICKER = "Founding Price";
+const FOUNDING_HEADLINE = "Here's What You'll Get:";
+const FOUNDING_ITEMS: string[] = [
+  "12-week structured knee rehab program",
+  "36 workouts (3x per week)",
+  "Step-by-step video demonstrations",
+  "Exercise regressions and progressions",
+  "Complete sets, reps & progress tracking guide",
+  "Lifetime access",
+  "BONUS: FREE Mobility Course",
+];
+const FOUNDING_PHOTO = "/course-founding.jpg";
+
 /* ─── STEP 2 · IDENTIFY THE PROBLEM ───────────────────────────────────── */
 const PROBLEM_KICKER = "Sound familiar?";
 const PROBLEM_HEADLINE = "Your knee hurts before you even get out of bed.";
@@ -144,16 +254,17 @@ const METHOD_CLOSER = "It's never too late to start.";
 
 /* ─── STEP 4 · PRESENT CREDENTIALS (homepage copy, already approved) ─── */
 const MEET_KICKER = "Meet Narine";
-const MEET_HEADLINE = "I've been exactly where you are.";
-const MEET_HEADLINE_ACCENT = "And I got out.";
+// Her SamCart "My Journey" section, 8 Dec 2026.
+const MEET_HEADLINE = "My Journey Back,";
+const MEET_HEADLINE_ACCENT = "And What I Discovered.";
 const MEET_BODY: string[] = [
-  "At 30, a knee injury during jiu jitsu turned into chronic pain. I lost my job at the same time. Some mornings the only question was how bad today would be.",
-  "I rebuilt my body from the ground up, and by 31 I was training pain free again, Judo first, then Muay Thai the year after. I've been running that same rebuild for my clients ever since. This course is that method, put together so you can do it yourself.",
+  "I'm Narine. At 30, I hurt my knee training jiu jitsu. The pain dragged on and cost me more than I expected. It lingered, got in my head, and made the simplest days a challenge.",
+  "Everything changed when I built strength from the ground up: feet, ankles, calves, hamstrings, glutes, lower back. That year, I got back on the mat pain-free. I have now helped 100s of clients return to their sports, their passions, and normal life pain-free. If you're where I was, you can get out of pain too.",
 ];
-const MEET_PHOTO = "/narine-meet-photo.jpg";
+const MEET_PHOTO = "/course-meet-before-after.jpg";
 const MEET_STATS: { Icon: typeof Award; label: string }[] = [
   { Icon: Award, label: "ATG Certified Coach" },
-  { Icon: Users, label: "80+ people out of pain" },
+  { Icon: Users, label: "Helped 100s of people get out of pain" },
   { Icon: MapPin, label: "Burbank, CA & online" },
 ];
 
@@ -289,30 +400,35 @@ const SCARCITY_BODY =
   "In-person spots in Burbank open one or two at a time. When they're full, you wait. The course lets you start my method today, from anywhere.";
 
 /* ─── STEP 9 · FAQ (in the guarantee's slot, see header note) ────────── */
+// Her SamCart FAQs, 8 Dec 2026.
 const FAQS: { q: string; a: string }[] = [
   {
-    q: "What do I get?",
-    a: "15 exercises and worksheets to track your progress. You can watch them anytime, anywhere.",
+    q: "How long do I have access to this course?",
+    a: "You have lifetime access with a one-time payment.",
   },
   {
-    q: "How much is it?",
-    a: `${COURSE_PRICE}, one time.`,
+    q: "What if the exercises hurt me and I can't do them?",
+    a: "Stop when you feel pain. Skip the exercise or do the regression.",
   },
   {
-    q: "How do I get in?",
-    a: "Click the button. You'll make an account on my course page and pay there. Then you can start right away.",
+    q: "Can I do this program if I have active knee pain?",
+    a: "Yes, this program will help you get rid of your knee pain.",
   },
   {
-    q: "What if an exercise hurts?",
-    a: "Go easier, or stop. Never push through pain. You may not be strong enough for that exercise yet, and that's okay.",
+    q: "How long is the course?",
+    a: "This course is designed to be completed in around 3 months, with progressive workouts. You can take longer to do it. Listen to your body as you recover!",
   },
   {
-    q: "Is this the same as training with you 1:1?",
-    a: "No. In 1:1, I watch your form every week and change your plan as you go. The course gives you my method to do on your own. It's a strong start, and a lot better than waiting to see if the pain goes away by itself.",
+    q: "What kind of equipment do I need for this course?",
+    a: "You'll need basic equipment like floss bands, a wedge, a slantboard, and a bench. The bench can be replaced with a chair. Gym access is optional and can be helpful for some exercises, but not required!",
   },
   {
-    q: "What if I need more help than a course?",
-    a: "That's what 1:1 is for. Get in touch and I'll help you work out which one fits you.",
+    q: "Can I access this course if I live outside the U.S.?",
+    a: "Yes, the course is fully online and accessible worldwide.",
+  },
+  {
+    q: "Can I take this course if I'm recovering from surgery?",
+    a: "Yes, but make sure you've received clearance from your doctor to begin an exercise program like this.",
   },
 ];
 const FAQ_SCHEMA = {
@@ -354,6 +470,72 @@ function CheckoutButton({ size = "lg" }: { size?: "lg" | "md" }) {
       {withWasPrice(CTA_LABEL)}
       <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
     </a>
+  );
+}
+
+function YouTubeVideo({ id, title }: { id: string; title: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <div className="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl shadow-green-brand/10 bg-slate-900">
+      {playing ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
+          title={title}
+          className="absolute inset-0 w-full h-full"
+          frameBorder={0}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          className="group absolute inset-0 w-full h-full"
+          aria-label={`Play video: ${title}`}
+        >
+          <img
+            src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <span className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="w-16 h-16 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <Play className="w-6 h-6 text-green-brand-dark ml-0.5" fill="currentColor" />
+            </span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function JourneySection({ journey, tinted = false, flip = false, button = false }: { journey: Journey; tinted?: boolean; flip?: boolean; button?: boolean }) {
+  return (
+    <motion.section
+      className={`${tinted ? "bg-slate-50 border-y border-slate-100" : "bg-white"} py-24 md:py-32 px-6 md:px-12`}
+      {...fadeUp}
+    >
+      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className={flip ? "md:order-2" : ""}>
+          <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">Client story</p>
+          <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-6">{journey.title}</h2>
+          {journey.subtitle && (
+            <p className="text-xl md:text-2xl font-serif italic text-green-brand leading-snug mb-6">{journey.subtitle}</p>
+          )}
+          <p className="text-lg text-slate-700 leading-relaxed">{journey.body}</p>
+          {button && (
+            <div className="mt-8">
+              <CheckoutButton size="md" />
+            </div>
+          )}
+        </div>
+        <div className={flip ? "md:order-1" : ""}>
+          <YouTubeVideo id={journey.youtubeId} title={`${journey.name}'s story`} />
+        </div>
+      </div>
+    </motion.section>
   );
 }
 
@@ -449,6 +631,75 @@ export default function Course() {
         </div>
       </motion.section>
 
+      {/* Muay Thai before & after */}
+      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-2xl md:text-4xl font-serif leading-snug text-slate-900 mb-12">{MUAY_THAI_TEXT}</p>
+          <img
+            src={MUAY_THAI_PHOTO}
+            width={1200}
+            height={896}
+            loading="lazy"
+            alt="Before and after: Narine standing on a slant board holding her knee in pain, and Narine kicking with her knee in Muay Thai."
+            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
+          />
+          <p className="mt-10 text-2xl md:text-3xl font-serif italic text-green-brand mb-8">{MUAY_THAI_CLOSER}</p>
+          <CheckoutButton size="md" />
+        </div>
+      </motion.section>
+
+      {/* John's Journey */}
+      <JourneySection journey={JOHN} />
+
+      {/* Squat before & after */}
+      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+        <div className="max-w-3xl mx-auto text-center">
+          <img
+            src={SQUAT_PHOTO}
+            width={1200}
+            height={896}
+            loading="lazy"
+            alt="Before and after: Narine crouching and holding her knee in pain, and Narine doing a heavy barbell squat."
+            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
+          />
+          <p className="mt-10 text-2xl md:text-3xl font-serif italic text-green-brand leading-snug mb-8 max-w-2xl mx-auto">
+            {SQUAT_TEXT}
+          </p>
+          <CheckoutButton size="md" />
+        </div>
+      </motion.section>
+
+      {/* Real results: client texts */}
+      <motion.section className="bg-white py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mx-auto text-center mb-14">
+            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-6">
+              {RESULTS_HEADLINE} <span className="italic text-green-brand">{RESULTS_HEADLINE_ACCENT}</span>
+            </h2>
+            <p className="text-lg md:text-xl text-slate-700 leading-relaxed">{RESULTS_SUBHEAD}</p>
+          </div>
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
+            {CLIENT_TEXTS.map((text, i) => (
+              <figure
+                key={i}
+                className="break-inside-avoid mb-6 rounded-3xl bg-gradient-to-br from-green-brand-50 to-white border border-green-brand/10 p-6 shadow-sm"
+              >
+                <div className="flex items-center gap-2 mb-4 text-xs font-medium uppercase tracking-[0.18em] text-green-brand-dark/70">
+                  <span className="w-2 h-2 rounded-full bg-green-brand" aria-hidden="true" />
+                  Text from a client
+                </div>
+                <blockquote className="relative rounded-2xl rounded-bl-md bg-slate-100 px-5 py-4 text-slate-800 leading-relaxed">
+                  {text}
+                </blockquote>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Juan's Journey */}
+      <JourneySection journey={JUAN} tinted flip button />
+
       {/* STEP 2 · Problem */}
       <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-3xl mx-auto">
@@ -542,10 +793,10 @@ export default function Course() {
       {/* STEP 4 · Credentials */}
       <section className="bg-white py-24 md:py-32 px-6 md:px-12">
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <div className="relative w-full aspect-[46/75] max-w-sm mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-green-brand/10 bg-gradient-to-br from-green-brand to-green-brand-dark">
+          <div className="relative w-full aspect-[600/431] mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-green-brand/10 bg-gradient-to-br from-green-brand to-green-brand-dark">
             <img
               src={MEET_PHOTO}
-              alt="Narine, founder of Knee Ability Narine, at her gym in Burbank, CA"
+              alt="Before and after: Narine looking weak and fragile, and Narine strong and muscular flexing at the gym."
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
@@ -570,6 +821,32 @@ export default function Course() {
           </div>
         </div>
       </section>
+
+      {/* Diana */}
+      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+          <div>
+            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">Client story</p>
+            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">{DIANA_HEADLINE}</h2>
+            <p className="text-lg text-slate-700 leading-relaxed mb-6">{DIANA_BODY}</p>
+            <p className="text-2xl font-serif italic text-green-brand">{DIANA_CLOSER}</p>
+          </div>
+          <img
+            src={DIANA_PHOTO}
+            width={600}
+            height={519}
+            loading="lazy"
+            alt="Diana standing on a glacier in Iceland, with her text: Thanks to you Nar I hiked a glacier today!"
+            className="w-full max-w-md mx-auto h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
+          />
+        </div>
+      </motion.section>
+
+      {/* Ruz's Journey */}
+      <JourneySection journey={RUZ} />
+
+      {/* Jay's Story */}
+      <JourneySection journey={JAY} tinted flip button />
 
       {/* STEP 5 · Benefits */}
       <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
@@ -679,6 +956,74 @@ export default function Course() {
           )}
         </AnimatePresence>
       </section>
+
+      {/* Sneak peek */}
+      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mx-auto text-center mb-14">
+            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{PEEK_KICKER}</p>
+            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900">
+              {PEEK_HEADLINE} <span className="italic text-green-brand">{PEEK_HEADLINE_ACCENT}</span>
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PEEK_ITEMS.map(({ img, alt, title, text, position }) => (
+              <div key={title} className="rounded-2xl bg-white shadow-md overflow-hidden">
+                <div className="aspect-[4/3] bg-slate-100">
+                  <img
+                    src={img}
+                    alt={alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                    style={position ? { objectPosition: position } : undefined}
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-serif text-slate-900 mb-2">{title}</h3>
+                  <p className="text-slate-700 leading-relaxed">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Founding price */}
+      <motion.section className="bg-white py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+          <img
+            src={FOUNDING_PHOTO}
+            width={1200}
+            height={1332}
+            loading="lazy"
+            alt="Narine coaching a client through a split squat at the gym."
+            className="w-full max-w-md mx-auto h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
+          />
+          <div>
+            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{FOUNDING_KICKER}</p>
+            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">{FOUNDING_HEADLINE}</h2>
+            <ul className="space-y-3 mb-10">
+              {FOUNDING_ITEMS.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-lg text-slate-700">
+                  <span className="mt-1 shrink-0 w-6 h-6 rounded-full bg-green-brand-50 text-green-brand flex items-center justify-center text-sm font-semibold" aria-hidden="true">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="rounded-2xl border-2 border-green-brand/20 p-6 mb-8">
+              <p className="text-slate-500">
+                Regular price: <s className="text-2xl font-serif text-slate-400">{COURSE_WAS_PRICE}</s>
+              </p>
+              <p className="text-slate-900 mt-1">
+                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Exclusive waitlist price</span>
+                <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
+              </p>
+              <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
+            </div>
+            <CheckoutButton />
+          </div>
+        </div>
+      </motion.section>
 
       {/* STEP 7 · The offer */}
       <motion.section
