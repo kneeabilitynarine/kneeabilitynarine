@@ -222,11 +222,11 @@ const FOUNDING_ITEMS: string[] = [
   "Exercise regressions and progressions",
   "Complete sets, reps & progress tracking guide",
   "Lifetime access",
-  "BONUS: Full Body Mobility Course, FREE for founding members",
+  "BONUS: Lower Body Mobility Course, FREE for founding members",
 ];
 // Mobility course: a $0 add-on box at SamCart checkout ("Return to Sports
 // Mobility"). Buyers must tick it, so the page tells them to (Narine, 8 Dec 2026).
-const MOBILITY_SHORT = "Founding members get my Full Body Mobility Course FREE.";
+const MOBILITY_SHORT = "Founding members get my Lower Body Mobility Course FREE.";
 const MOBILITY_WHY =
   "I want you to get the best experience and get out of pain, and mobility is a big part of that.";
 const MOBILITY_HOW =
@@ -352,7 +352,7 @@ const SCARCITY_BODY =
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Is the Mobility Course really free?",
-    a: "Yes. My Full Body Mobility Course is FREE for founding members. I want you to get the best experience and get out of pain, and mobility is a big part of that. At checkout, make sure you tick the box to add the Mobility Course to your cart.",
+    a: "Yes. My Lower Body Mobility Course is FREE for founding members. I want you to get the best experience and get out of pain, and mobility is a big part of that. At checkout, make sure you tick the box to add the Mobility Course to your cart.",
   },
   {
     q: "How long do I have access to this course?",
@@ -396,11 +396,11 @@ const FAQ_SCHEMA = {
 /* ─── STEP 10 · CALL TO ACTION ─────────────────────────────────────── */
 const CTA_HEADLINE = "Your knee doesn't have to feel like this forever.";
 const CTA_HEADLINE_ACCENT = "Start the program today.";
-const CTA_SUBHEAD = `12 weeks, 36 workouts, worksheets, and my method, for ${COURSE_PRICE}. Founding members also get my Full Body Mobility Course FREE.`;
+const CTA_SUBHEAD = `12 weeks, 36 workouts, worksheets, and my method, for ${COURSE_PRICE}. Founding members also get my Lower Body Mobility Course FREE.`;
 
 /* ─── STEP 12 · P.S. ───────────────────────────────────────────────── */
 const PS_BODY =
-  `If you skipped to the bottom: the ${COURSE_NAME} is 12 weeks, 36 workouts and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere. As a founding member, you also get my Full Body Mobility Course FREE. Just make sure you tick the box to add it to your cart at checkout.`;
+  `If you skipped to the bottom: the ${COURSE_NAME} is 12 weeks, 36 workouts and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere. As a founding member, you also get my Lower Body Mobility Course FREE. Just make sure you tick the box to add it to your cart at checkout.`;
 
 // Labels for the buttons after the hero one (her SamCart wording, 8 Dec 2026).
 const CTA_TRANSFORM = "Start My Transformation";
@@ -923,7 +923,7 @@ export default function Course() {
             </div>
             <div className="rounded-2xl bg-green-brand-50 border border-green-brand/20 p-6 mb-8">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-brand-dark mb-2">Free for founding members</p>
-              <p className="text-2xl font-serif text-slate-900 mb-3">My Full Body Mobility Course, FREE</p>
+              <p className="text-2xl font-serif text-slate-900 mb-3">My Lower Body Mobility Course, FREE</p>
               <p className="text-slate-700 leading-relaxed mb-3">{MOBILITY_WHY}</p>
               <p className="text-slate-900 font-semibold leading-relaxed">{MOBILITY_HOW}</p>
             </div>
