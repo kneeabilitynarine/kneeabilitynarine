@@ -144,6 +144,7 @@ const RESULTS_SUBHEAD = "Hear what my clients say about working with me.";
 // Instagram stories are shown as her original images (`image`), not retyped.
 const CLIENT_TEXTS: { note?: string; bubbles?: string[]; image?: { src: string; alt: string; w: number; h: number } }[] = [
   { bubbles: ["Thank you love!!! And you know what? Today as we joined back up to the car from the beach. I was REALLY grateful for the strength I've built in my body because of you 🥹🥲🥰 AND Marcos was saying how great his knee is feeling 😏😘"] },
+  { image: { src: "/course-diana.jpg", w: 1172, h: 1328, alt: "Diana smiling on a glacier in Iceland in a helmet with hiking poles, with her text: Thanks to you Nar I hiked a glacier today!" } },
   { bubbles: ["Just letting you know, I can straighten my leg out more today than I ever have been able to do since I got injured in march"] },
   { bubbles: ["Hello my dear sweet Narine, by the way miss you bunch, and I just wanted to come out and say THANK YOU, because of your training and you sessions we both were strong enough to do things that I wasn't sure I was able to, we hiked places that were difficult and hard through rocks and jungle to get to unbelievable beautiful waterfall and we were even able to do some crazy very long and very high ziplining. And all of these we did and we thanked you for it. THANK YOU! 😘😘😘🙏🙏🙏"] },
   { bubbles: ["Wow thanks for the exercises! My knee pain is almost gone from just a few days of doing them 🙌 decreased drastically on just day 1"] },
@@ -177,12 +178,6 @@ const BEFORE_AFTERS: { src: string; alt: string; caption: string }[] = [
     caption: SQUAT_TEXT,
   },
 ];
-
-const DIANA_HEADLINE = "Diana is out of pain and hiking glaciers in 5 months";
-const DIANA_BODY =
-  "Diana is an avid hiker and hurt her knee hiking. She had vacations planned to Yosemite, Iceland, and Holland which included very challenging hiking trails. After 5 months of working with me, she is out of pain and completed a very challenging hiking trail on a glacier in Iceland.";
-const DIANA_CLOSER = "If she can do it, you can too!";
-const DIANA_PHOTO = "/course-diana.jpg";
 
 const PEEK_KICKER = "Sneak Peek";
 const PEEK_HEADLINE = "Quick Preview of";
@@ -637,6 +632,9 @@ export default function Course() {
               </figure>
             ))}
           </div>
+          <div className="mt-12 text-center">
+            <CheckoutButton label={CTA_ACCESS} size="md" />
+          </div>
         </div>
       </motion.section>
 
@@ -711,6 +709,9 @@ export default function Course() {
           </div>
 
           <p className="mt-6 text-lg md:text-xl text-slate-900 font-medium max-w-2xl">{METHOD_CLOSER}</p>
+          <div className="mt-8">
+            <CheckoutButton label={CTA_TRANSFORM} size="md" />
+          </div>
         </div>
       </section>
 
@@ -742,29 +743,12 @@ export default function Course() {
                 </div>
               ))}
             </div>
+            <div className="mt-10">
+              <CheckoutButton label={CTA_ACCESS} size="md" />
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Diana */}
-      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <div>
-            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">Client story</p>
-            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">{DIANA_HEADLINE}</h2>
-            <p className="text-lg text-slate-700 leading-relaxed mb-6">{DIANA_BODY}</p>
-            <p className="text-2xl font-serif italic text-green-brand">{DIANA_CLOSER}</p>
-          </div>
-          <img
-            src={DIANA_PHOTO}
-            width={600}
-            height={519}
-            loading="lazy"
-            alt="Diana standing on a glacier in Iceland, with her text: Thanks to you Nar I hiked a glacier today!"
-            className="w-full max-w-md mx-auto h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
-          />
-        </div>
-      </motion.section>
 
       {/* Ruz's Journey */}
       <JourneySection journey={RUZ} />
@@ -810,6 +794,9 @@ export default function Course() {
                 </div>
               </button>
             ))}
+          </div>
+          <div className="mt-12 text-center">
+            <CheckoutButton label={CTA_TRANSFORM} size="md" />
           </div>
         </div>
 
@@ -880,6 +867,9 @@ export default function Course() {
                 </div>
               </div>
             ))}
+          </div>
+          <div className="mt-12 text-center">
+            <CheckoutButton label={CTA_ACCESS} size="md" />
           </div>
         </div>
       </motion.section>
