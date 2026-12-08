@@ -4,20 +4,13 @@ import {
   ArrowRight,
   Dumbbell,
   ClipboardList,
-  Mountain,
-  Moon,
-  Footprints,
-  ShieldCheck,
   Users,
   Award,
   MapPin,
-  Clock,
   Play,
   Instagram,
   X,
   Star,
-  AlertTriangle,
-  Quote,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reviews from "../components/Reviews";
@@ -279,46 +272,6 @@ const MEET_STATS: { Icon: typeof Award; label: string }[] = [
   { Icon: MapPin, label: "Burbank, CA & online" },
 ];
 
-/* ─── STEP 5 · SHOW THE BENEFITS ──────────────────────────────────────
-   Real outcomes from her 1:1 clients (reviews.ts), framed honestly as
-   what her clients got back, not as promised course results. */
-const BENEFITS_KICKER = "What changes";
-const BENEFITS_HEADLINE = "This is what my clients";
-const BENEFITS_HEADLINE_ACCENT = "got back.";
-const BENEFITS_SUBHEAD = "The course is built on the same method.";
-const BENEFITS: { Icon: typeof Mountain; title: string; text: string }[] = [
-  {
-    Icon: Dumbbell,
-    title: "The sport they love",
-    text: "Dancing, golf, martial arts, wrestling. Whatever they had to give up.",
-  },
-  {
-    Icon: Mountain,
-    title: "The hikes they used to skip",
-    text: "The steep ones too, not the flat loop they settled for.",
-  },
-  {
-    Icon: Moon,
-    title: "A full night's sleep",
-    text: "No more reaching for Advil at 2 a.m.",
-  },
-  {
-    Icon: Users,
-    title: "Time with their kids",
-    text: "Saying yes without checking what their knee can handle first.",
-  },
-  {
-    Icon: Footprints,
-    title: "A day on their feet",
-    text: "20,000 steps on vacation, and feeling good the next morning.",
-  },
-  {
-    Icon: ShieldCheck,
-    title: "Trust in their body",
-    text: "No surgery, no shots, no steroids.",
-  },
-];
-
 /* ─── STEP 6 · SOCIAL PROOF ────────────────────────────────────────────
    Written quotes: verbatim from her Pillar course page. Videos: same real
    Instagram testimonials as the homepage. All are people she has trained. */
@@ -327,20 +280,6 @@ const PROOF_HEADLINE = "Hear it from people who were";
 const PROOF_HEADLINE_ACCENT = "exactly where you are.";
 const PROOF_SUBHEAD =
   "These are people I've trained with this method. Tap a video to watch it here.";
-const QUOTES: { name: string; text: string }[] = [
-  {
-    name: "John",
-    text: "After more than a decade of different PT therapies, I finally feel I'm addressing my knee pain properly and making significant progress, thanks to Narine.",
-  },
-  {
-    name: "Lola",
-    text: "I am very tall and my knees aren't strong enough for longevity. I have felt stronger and better in my body after working with Narine and it's only been 5 weeks. Can't wait to see where this leads me!",
-  },
-  {
-    name: "Russ",
-    text: "My lower body, especially my knee feels absolutely amazing. I understand the healing process has ups and downs, but I'm basking in the feeling I have today.",
-  },
-];
 function instagramEmbedUrl(url: string): string {
   const clean = url.endsWith("/") ? url : `${url}/`;
   return `${clean}embed/captioned`;
@@ -370,32 +309,6 @@ const PROOF_CARD_THEMES = [
   "linear-gradient(135deg, #2fbf94 0%, #16a07c 100%)",
   "linear-gradient(135deg, #0e7a5e 0%, #16324f 100%)",
 ];
-
-/* ─── STEP 7 · MAKE THE OFFER ──────────────────────────────────────────
-   Contents verbatim in substance from her Pillar page. */
-const OFFER_KICKER = "What you get";
-const OFFER_HEADLINE = "Everything inside the";
-const OFFER_HEADLINE_ACCENT = `${COURSE_NAME}.`;
-const OFFER_ITEMS: { Icon: typeof Dumbbell; title: string; text: string }[] = [
-  {
-    Icon: Dumbbell,
-    title: "12 weeks, 36 workouts",
-    text: "Picked to get your recovery started and build your strength back up.",
-  },
-  {
-    Icon: Clock,
-    title: "Anytime, anywhere",
-    text: "Log in whenever it suits you. Go at your own pace.",
-  },
-  {
-    Icon: ClipboardList,
-    title: "Accountability worksheets",
-    text: "Track what you did and how it felt, so you can see your progress.",
-  },
-];
-// Sets up the Pillar handoff so the change of page isn't a surprise.
-const OFFER_NEXT_STEP =
-  "When you click, you'll make an account on my course page and pay there. Then you can start right away.";
 
 /* ─── STEP 8 · SCARCITY (real, not a countdown) ───────────────────────
    The only real limit is her 1:1 capacity (homepage Step 8). The course
@@ -453,15 +366,6 @@ const FAQ_SCHEMA = {
 const CTA_HEADLINE = "Your knee doesn't have to feel like this forever.";
 const CTA_HEADLINE_ACCENT = "Start the program today.";
 const CTA_SUBHEAD = `12 weeks, 36 workouts, worksheets, and my method, for ${COURSE_PRICE}.`;
-
-/* ─── STEP 11 · WARNING ────────────────────────────────────────────── */
-const WARNING_HEADLINE = "The longer you wait,";
-const WARNING_HEADLINE_ACCENT = "the harder it is to undo.";
-const WARNING_BODY: string[] = [
-  "Pain like this keeps coming back, week after week.",
-  "The longer that goes on, the more work it takes to fix.",
-];
-const WARNING_CLOSER = "It's not too late to start. But every week you wait is a week you don't get back.";
 
 /* ─── STEP 12 · P.S. ───────────────────────────────────────────────── */
 const PS_BODY =
@@ -864,30 +768,6 @@ export default function Course() {
       {/* Jay's Story */}
       <JourneySection journey={JAY} tinted flip button={CTA_TRANSFORM} />
 
-      {/* STEP 5 · Benefits */}
-      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-5xl mx-auto">
-          <div className="max-w-2xl mb-16">
-            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{BENEFITS_KICKER}</p>
-            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-6">
-              {BENEFITS_HEADLINE} <span className="italic text-green-brand">{BENEFITS_HEADLINE_ACCENT}</span>
-            </h2>
-            <p className="text-lg md:text-xl text-slate-700 font-normal leading-relaxed">{BENEFITS_SUBHEAD}</p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {BENEFITS.map(({ Icon, title, text }) => (
-              <div key={title} className="rounded-2xl bg-white border border-slate-100 p-7 shadow-sm">
-                <div className="w-11 h-11 rounded-xl bg-green-brand-50 flex items-center justify-center mb-5">
-                  <Icon className="w-5 h-5 text-green-brand" strokeWidth={1.75} />
-                </div>
-                <h3 className="text-lg font-serif text-slate-900 mb-2 leading-snug">{title}</h3>
-                <p className="text-slate-600 leading-relaxed">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </motion.section>
-
       {/* STEP 6 · Social proof */}
       <section className="bg-white py-24 md:py-32 px-6 md:px-12">
         <div className="max-w-6xl mx-auto">
@@ -897,16 +777,6 @@ export default function Course() {
               {PROOF_HEADLINE} <span className="italic text-green-brand">{PROOF_HEADLINE_ACCENT}</span>
             </h2>
             <p className="text-lg md:text-xl text-slate-700 font-normal leading-relaxed">{PROOF_SUBHEAD}</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {QUOTES.map(({ name, text }) => (
-              <figure key={name} className="rounded-2xl bg-slate-50 border border-slate-100 p-7">
-                <Quote className="w-6 h-6 text-green-brand mb-4" strokeWidth={1.75} aria-hidden="true" />
-                <blockquote className="text-slate-700 leading-relaxed mb-4">"{text}"</blockquote>
-                <figcaption className="font-serif text-slate-900">{name}</figcaption>
-              </figure>
-            ))}
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1050,47 +920,6 @@ export default function Course() {
         </div>
       </motion.section>
 
-      {/* STEP 7 · The offer */}
-      <motion.section
-        className="relative bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12 overflow-hidden"
-        {...fadeUp}
-      >
-        <div className="max-w-5xl mx-auto">
-          <div className="max-w-2xl mb-14">
-            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{OFFER_KICKER}</p>
-            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900">
-              {OFFER_HEADLINE} <span className="italic text-green-brand">{OFFER_HEADLINE_ACCENT}</span>
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-6 mb-12">
-            {OFFER_ITEMS.map(({ Icon, title, text }) => (
-              <div key={title} className="flex gap-5 rounded-2xl bg-white p-7 shadow-md">
-                <div className="shrink-0 w-12 h-12 rounded-xl bg-green-brand-50 flex items-center justify-center">
-                  <Icon className="w-6 h-6 text-green-brand" strokeWidth={1.75} />
-                </div>
-                <div>
-                  <h3 className="text-xl font-serif text-slate-900 mb-2">{title}</h3>
-                  <p className="text-slate-700 leading-relaxed">{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-3xl bg-white border-2 border-green-brand/20 p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
-            <div className="shrink-0">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500 mb-1">{COURSE_NAME}</p>
-              <p className="text-3xl font-serif text-slate-400"><s>{COURSE_WAS_PRICE}</s></p>
-              <p className="text-6xl font-serif font-medium text-slate-900"><span className="sr-only">Now </span>{COURSE_PRICE}</p>
-              <p className="text-slate-600 mt-1">One time.</p>
-            </div>
-            <div className="flex flex-col items-start gap-4">
-              <CheckoutButton label={CTA_ACCESS} />
-              <p className="text-slate-600 text-sm max-w-md">{OFFER_NEXT_STEP}</p>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
       {/* STEP 8 · Scarcity (real) */}
       <section className="bg-white py-24 md:py-32 px-6 md:px-12">
         <div className="max-w-3xl mx-auto">
@@ -1152,24 +981,6 @@ export default function Course() {
               {GOOGLE.rating.toFixed(1)} stars · {GOOGLE.reviewCount} Google reviews
             </span>
           </div>
-        </div>
-      </section>
-
-      {/* STEP 11 · Warning */}
-      <section className="bg-slate-50 border-b border-slate-100 py-24 md:py-32 px-6 md:px-12">
-        <div className="max-w-3xl mx-auto">
-          <div className="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center mb-8">
-            <AlertTriangle className="w-6 h-6 text-slate-700" strokeWidth={1.75} />
-          </div>
-          <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">
-            {WARNING_HEADLINE} <span className="italic text-green-brand">{WARNING_HEADLINE_ACCENT}</span>
-          </h2>
-          <div className="space-y-6 text-lg md:text-xl text-slate-700 font-normal leading-relaxed mb-8">
-            {WARNING_BODY.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-          </div>
-          <p className="text-xl md:text-2xl font-serif text-slate-900 leading-snug">{WARNING_CLOSER}</p>
         </div>
       </section>
 
