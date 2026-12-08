@@ -395,12 +395,15 @@ export default function Course() {
           <h1 className="text-5xl md:text-7xl font-serif font-medium leading-[1.1] text-slate-900 mb-8">
             {HERO_HEADLINE}{" "}
             <motion.span
-              className="italic text-green-brand inline-block"
+              className="italic text-green-brand block mt-4 text-3xl md:text-5xl leading-[1.2]"
               initial={{ opacity: 0, x: -28 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.65 }}
             >
-              {HERO_HEADLINE_ACCENT}
+              {/* keep "pain-free" from breaking at the hyphen on phones */}
+              {HERO_HEADLINE_ACCENT.split("pain-free").flatMap((part, i) =>
+                i === 0 ? [part] : [<span key={i} className="whitespace-nowrap">pain-free</span>, part],
+              )}
             </motion.span>
           </h1>
           <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mb-12 max-w-2xl mx-auto">
