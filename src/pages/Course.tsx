@@ -341,7 +341,7 @@ function instagramEmbedUrl(url: string): string {
 // left empty when Narine hasn't given one; the card then shows the outcome only.
 const VIDEO_TESTIMONIALS: { name: string; outcome: string; url: string }[] = [
   {
-    name: "",
+    name: "Anoushka",
     outcome: "Knee pain gone & back to dancing in 9 months",
     url: "https://www.instagram.com/p/DN4n0GiES9m/",
   },
