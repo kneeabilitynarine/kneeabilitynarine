@@ -26,7 +26,9 @@ import Seo from "../components/Seo";
 import { graph, localBusinessSchema, personSchema } from "../lib/schema";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   COURSE SALES PAGE: Back to Sports Knee Rehab Program ($397, self-paced).
+   COURSE SALES PAGE: Stubborn Knee Pain Fix Course ($47, was $97, self-paced).
+   Renamed from "Back to Sports Knee Rehab Program" and repriced at
+   Narine's request, 8 Dec 2026.
    Renamed from "Knee Ability Rehab Program" at Narine's request, 20 Oct 2026.
 
    UNLISTED ON PURPOSE. This page is its own link to send people, not part
@@ -53,11 +55,31 @@ import { graph, localBusinessSchema, personSchema } from "../lib/schema";
    until it's confirmed it was a real former price.
    ───────────────────────────────────────────────────────────────────────── */
 
-const COURSE_NAME = "Back to Sports Knee Rehab Program";
-const COURSE_PRICE = "$397";
-// Straight to her Pillar checkout. External URL, so plain <a>, not Link.
+const COURSE_NAME = "Stubborn Knee Pain Fix Course";
+const COURSE_PRICE = "$47";
+// Shown crossed out next to COURSE_PRICE, at Narine's request (8 Dec 2026).
+const COURSE_WAS_PRICE = "$97";
+
+/** Renders text with every COURSE_PRICE shown as "~~$97~~ $47". Plain
+ *  strings (SEO description, FAQ schema) keep just COURSE_PRICE. */
+function withWasPrice(text: string) {
+  const parts = text.split(COURSE_PRICE);
+  return parts.flatMap((part, i) =>
+    i === 0
+      ? [part]
+      : [
+          <span key={i} className="whitespace-nowrap">
+            <s className="opacity-60">{COURSE_WAS_PRICE}</s>{" "}
+            <span className="sr-only">now </span>
+            {COURSE_PRICE}
+          </span>,
+          part,
+        ],
+  );
+}
+// Straight to her SamCart checkout. External URL, so plain <a>, not Link.
 const CHECKOUT_HREF =
-  "https://pillar.io/kneeabilitynarine/checkout/0147d9c0-6798-11ee-a21d-a3e35b1bdc1d";
+  "https://kneeabilitynar.mysamcart.com/stubborn-knee-pain-fix-course/";
 const CTA_LABEL = `Get the program, ${COURSE_PRICE}`;
 
 /* ─── STEP 1 · HERO ────────────────────────────────────────────────────── */
@@ -322,7 +344,7 @@ function CheckoutButton({ size = "lg" }: { size?: "lg" | "md" }) {
       href={CHECKOUT_HREF}
       className={`group inline-flex items-center justify-center gap-2 rounded-full bg-green-brand text-white font-medium hover:bg-green-brand-dark transition-all hover:scale-105 shadow-green-brand/25 ${sizing}`}
     >
-      {CTA_LABEL}
+      {withWasPrice(CTA_LABEL)}
       <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
     </a>
   );
@@ -654,7 +676,8 @@ export default function Course() {
           <div className="rounded-3xl bg-white border-2 border-green-brand/20 p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
             <div className="shrink-0">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500 mb-1">{COURSE_NAME}</p>
-              <p className="text-6xl font-serif font-medium text-slate-900">{COURSE_PRICE}</p>
+              <p className="text-3xl font-serif text-slate-400"><s>{COURSE_WAS_PRICE}</s></p>
+              <p className="text-6xl font-serif font-medium text-slate-900"><span className="sr-only">Now </span>{COURSE_PRICE}</p>
               <p className="text-slate-600 mt-1">One time.</p>
             </div>
             <div className="flex flex-col items-start gap-4">
@@ -691,7 +714,7 @@ export default function Course() {
                   <span className="text-green-brand text-2xl leading-none group-open:rotate-45 transition-transform">+</span>
                 </summary>
                 <p className="text-slate-700 leading-relaxed mt-3">
-                  {a}
+                  {withWasPrice(a)}
                   {q.startsWith("What if I need more help") && (
                     <>
                       {" "}
@@ -714,7 +737,7 @@ export default function Course() {
           <h2 className="text-4xl md:text-6xl font-serif leading-tight text-white mb-6">
             {CTA_HEADLINE} <span className="italic text-green-brand">{CTA_HEADLINE_ACCENT}</span>
           </h2>
-          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10">{CTA_SUBHEAD}</p>
+          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10">{withWasPrice(CTA_SUBHEAD)}</p>
           <CheckoutButton />
           <div className="mt-8 flex items-center justify-center gap-2 text-white/70 text-sm">
             <div className="flex" aria-hidden="true">
@@ -751,7 +774,7 @@ export default function Course() {
       <section className="bg-white py-20 md:py-28 px-6 md:px-12">
         <div className="max-w-2xl mx-auto border-l-4 border-green-brand pl-7 md:pl-9">
           <p className="font-serif italic text-xl md:text-2xl text-slate-900 leading-relaxed mb-3">P.S.</p>
-          <p className="text-base md:text-lg text-slate-700 leading-relaxed mb-8">{PS_BODY}</p>
+          <p className="text-base md:text-lg text-slate-700 leading-relaxed mb-8">{withWasPrice(PS_BODY)}</p>
           <CheckoutButton size="md" />
         </div>
       </section>
