@@ -414,8 +414,7 @@ export default function Course() {
       </motion.section>
 
       {/* Credibility strip */}
-      {/* Knee-only course: hide the hip & back pain review here (8 Dec 2026). */}
-      <Reviews excludeAuthors={["Luiza B."]} />
+      <Reviews />
 
       {/* STEP 2 · Problem */}
       <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
