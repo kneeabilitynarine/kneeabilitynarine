@@ -88,7 +88,7 @@ const HERO_KICKER = `Self-paced course · ${COURSE_NAME}`;
 const HERO_HEADLINE = "Get the step-by-step knee program";
 const HERO_HEADLINE_ACCENT = "that took me from patellar tendinitis to dancing and practicing martial arts, pain-free.";
 const HERO_SUBHEADLINE =
-  "15 exercises, built on the same method I use with my 1:1 clients. Watch them anytime, anywhere.";
+  "12 weeks, 36 workouts, built on the same method I use with my 1:1 clients. Watch them anytime, anywhere.";
 
 /* ─── MY STORY (new section, Narine's words, 8 Dec 2026) ──────────────── */
 const STORY_HEADLINE = "I've been where you are.";
@@ -206,6 +206,9 @@ const FOUNDING_ITEMS: string[] = [
   "BONUS: FREE Mobility Course",
 ];
 const FOUNDING_PHOTO = "/course-founding.jpg";
+// Value line instead of her in-person price (she asked not to show it).
+const FOUNDING_VALUE =
+  "Working with me 1:1 for 12 weeks costs a lot more. With this course, you get my knee rehab method for";
 
 /* ─── STEP 2 · IDENTIFY THE PROBLEM ───────────────────────────────────── */
 const PROBLEM_KICKER = "Sound familiar?";
@@ -230,7 +233,7 @@ const METHOD_STEPS: { num: string; Icon: typeof Dumbbell; title: string; text: s
     num: "01",
     Icon: Dumbbell,
     title: "Build strength",
-    text: "15 exercises to get your recovery started and make the muscles around your knee strong again.",
+    text: "12 weeks, 36 workouts to get your recovery started and make the muscles around your knee strong again.",
   },
   {
     num: "02",
@@ -371,7 +374,7 @@ const OFFER_HEADLINE_ACCENT = `${COURSE_NAME}.`;
 const OFFER_ITEMS: { Icon: typeof Dumbbell; title: string; text: string }[] = [
   {
     Icon: Dumbbell,
-    title: "15 exercises",
+    title: "12 weeks, 36 workouts",
     text: "Picked to get your recovery started and build your strength back up.",
   },
   {
@@ -444,7 +447,7 @@ const FAQ_SCHEMA = {
 /* ─── STEP 10 · CALL TO ACTION ─────────────────────────────────────── */
 const CTA_HEADLINE = "Your knee doesn't have to feel like this forever.";
 const CTA_HEADLINE_ACCENT = "Start the program today.";
-const CTA_SUBHEAD = `15 exercises, worksheets, and my method, for ${COURSE_PRICE}.`;
+const CTA_SUBHEAD = `12 weeks, 36 workouts, worksheets, and my method, for ${COURSE_PRICE}.`;
 
 /* ─── STEP 11 · WARNING ────────────────────────────────────────────── */
 const WARNING_HEADLINE = "The longer you wait,";
@@ -457,7 +460,7 @@ const WARNING_CLOSER = "It's not too late to start. But every week you wait is a
 
 /* ─── STEP 12 · P.S. ───────────────────────────────────────────────── */
 const PS_BODY =
-  `If you skipped to the bottom: the ${COURSE_NAME} is 15 exercises and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere.`;
+  `If you skipped to the bottom: the ${COURSE_NAME} is 12 weeks, 36 workouts and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere.`;
 
 function CheckoutButton({ size = "lg" }: { size?: "lg" | "md" }) {
   const sizing =
@@ -553,7 +556,7 @@ export default function Course() {
     <div className="min-h-screen bg-white">
       <Seo
         title={`${COURSE_NAME} | Knee Ability Narine`}
-        description={`Narine's self-paced course: 15 exercises built on the same method she uses with her 1:1 clients, with worksheets to track your progress. ${COURSE_PRICE}.`}
+        description={`Narine's self-paced course: 12 weeks, 36 workouts, built on the same method she uses with her 1:1 clients, with worksheets to track your progress. ${COURSE_PRICE}.`}
         path="/course"
         schema={graph(localBusinessSchema(), personSchema(), FAQ_SCHEMA)}
         noindex
@@ -1020,6 +1023,9 @@ export default function Course() {
               </p>
               <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
             </div>
+            <p className="text-lg text-slate-700 leading-relaxed mb-8">
+              {FOUNDING_VALUE} {COURSE_PRICE}.
+            </p>
             <CheckoutButton />
           </div>
         </div>
