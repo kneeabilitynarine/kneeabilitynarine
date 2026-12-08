@@ -184,16 +184,17 @@ const PEEK_HEADLINE = "Quick Preview of";
 const PEEK_HEADLINE_ACCENT = "Your Course!";
 // Narine's walkthrough of the course (YouTube), shown above the photo cards.
 const PEEK_VIDEO_ID = "f0PylOUb0Nk";
-const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; position?: string }[] = [
+const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; position?: string; contain?: boolean }[] = [
   {
     img: "/course-peek-1.jpg",
-    alt: "The course home page, showing the lesson list and tracking sheets.",
+    alt: "The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists and progress tracking.",
+    contain: true,
     title: "Straight-forward program",
     text: "You don't have to be tech savvy to be able to navigate your program.",
   },
   {
     img: "/course-peek-2.jpg",
-    alt: "A course lesson with an exercise video and written instructions.",
+    alt: "A phone playing a course video of Narine demonstrating an exercise.",
     title: "Video demonstrations",
     text: "I teach you how to do every exercise.",
   },
@@ -846,14 +847,14 @@ export default function Course() {
             <YouTubeVideo id={PEEK_VIDEO_ID} title="A walkthrough of the Stubborn Knee Pain Fix Course" />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PEEK_ITEMS.map(({ img, alt, title, text, position }) => (
+            {PEEK_ITEMS.map(({ img, alt, title, text, position, contain }) => (
               <div key={title} className="rounded-2xl bg-white shadow-md overflow-hidden">
-                <div className="aspect-[4/3] bg-slate-100">
+                <div className={`aspect-[4/3] ${contain ? "bg-white" : "bg-slate-100"}`}>
                   <img
                     src={img}
                     alt={alt}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${contain ? "object-contain" : "object-cover"}`}
                     style={position ? { objectPosition: position } : undefined}
                   />
                 </div>
