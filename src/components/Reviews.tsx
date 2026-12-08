@@ -59,8 +59,10 @@ function ReviewCard({ review }: { review: Review }) {
   );
 }
 
-export default function Reviews() {
-  const featured = REVIEWS.filter((r) => r.featured);
+/** `excludeAuthors` hides specific reviews on one page only, e.g. the
+ *  course page leaves out back-pain reviews (knee-only course). */
+export default function Reviews({ excludeAuthors = [] }: { excludeAuthors?: string[] } = {}) {
+  const featured = REVIEWS.filter((r) => r.featured && !excludeAuthors.includes(r.author));
   return (
     <section className="py-10 border-y border-slate-100 bg-white overflow-hidden">
       {/* Badge row — real numbers only. Yelp count appears once we have it. */}
