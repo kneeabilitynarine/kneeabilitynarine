@@ -337,16 +337,13 @@ function instagramEmbedUrl(url: string): string {
   const clean = url.endsWith("/") ? url : `${url}/`;
   return `${clean}embed/captioned`;
 }
+// Ruzanna and John moved to their own sections (8 Dec 2026). `name` can be
+// left empty when Narine hasn't given one; the card then shows the outcome only.
 const VIDEO_TESTIMONIALS: { name: string; outcome: string; url: string }[] = [
   {
-    name: "Ruzanna",
-    outcome: "18 years of knee pain from a bad surgery, meniscus tear. Rehabbed in 5 months.",
-    url: "https://www.instagram.com/p/DE1XWxQRqdW/",
-  },
-  {
-    name: "John",
-    outcome: "3 knee surgeries, 13+ years of pain. Now running 5 to 10Ks and Spartan races.",
-    url: "https://www.instagram.com/p/DYDHyEBvyMG/",
+    name: "",
+    outcome: "Knee pain gone & back to dancing in 9 months",
+    url: "https://www.instagram.com/p/DN4n0GiES9m/",
   },
   {
     name: "Arghist",
@@ -896,12 +893,12 @@ export default function Course() {
             ))}
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {VIDEO_TESTIMONIALS.map(({ name, outcome, url }, i) => (
               <button
-                key={name}
+                key={url}
                 type="button"
-                onClick={() => setActiveVideo({ name, url })}
+                onClick={() => setActiveVideo({ name: name || "Client", url })}
                 className="group relative block w-full text-left aspect-[4/5] rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-shadow duration-300"
                 style={{ backgroundImage: PROOF_CARD_THEMES[i % PROOF_CARD_THEMES.length] }}
               >
@@ -912,8 +909,14 @@ export default function Course() {
                   </div>
                 </div>
                 <div className="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/75 via-black/20 to-transparent">
-                  <p className="text-white font-serif text-lg mb-1">{name}</p>
-                  <p className="text-white/85 text-sm leading-snug">{outcome}</p>
+                  {name ? (
+                    <>
+                      <p className="text-white font-serif text-lg mb-1">{name}</p>
+                      <p className="text-white/85 text-sm leading-snug">{outcome}</p>
+                    </>
+                  ) : (
+                    <p className="text-white font-serif text-lg leading-snug">{outcome}</p>
+                  )}
                 </div>
               </button>
             ))}
