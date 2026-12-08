@@ -222,8 +222,15 @@ const FOUNDING_ITEMS: string[] = [
   "Exercise regressions and progressions",
   "Complete sets, reps & progress tracking guide",
   "Lifetime access",
-  "BONUS: FREE Mobility Course",
+  "BONUS: Full Body Mobility Course, FREE for founding members",
 ];
+// Mobility course: a $0 add-on box at SamCart checkout ("Return to Sports
+// Mobility"). Buyers must tick it, so the page tells them to (Narine, 8 Dec 2026).
+const MOBILITY_SHORT = "Founding members get my Full Body Mobility Course FREE.";
+const MOBILITY_WHY =
+  "I want you to get the best experience and get out of pain, and mobility is a big part of that.";
+const MOBILITY_HOW =
+  "At checkout, make sure you tick the box to add the Mobility Course to your cart. It's FREE.";
 const FOUNDING_PHOTO = "/course-founding.jpg";
 // Picture of the course on every device, shown in the hero under the title.
 const HERO_PHOTO = "/course-whats-included.jpg";
@@ -344,6 +351,10 @@ const SCARCITY_BODY =
 // Her SamCart FAQs, 8 Dec 2026.
 const FAQS: { q: string; a: string }[] = [
   {
+    q: "Is the Mobility Course really free?",
+    a: "Yes. My Full Body Mobility Course is FREE for founding members. I want you to get the best experience and get out of pain, and mobility is a big part of that. At checkout, make sure you tick the box to add the Mobility Course to your cart.",
+  },
+  {
     q: "How long do I have access to this course?",
     a: "You have lifetime access with a one-time payment.",
   },
@@ -385,11 +396,11 @@ const FAQ_SCHEMA = {
 /* ─── STEP 10 · CALL TO ACTION ─────────────────────────────────────── */
 const CTA_HEADLINE = "Your knee doesn't have to feel like this forever.";
 const CTA_HEADLINE_ACCENT = "Start the program today.";
-const CTA_SUBHEAD = `12 weeks, 36 workouts, worksheets, and my method, for ${COURSE_PRICE}.`;
+const CTA_SUBHEAD = `12 weeks, 36 workouts, worksheets, and my method, for ${COURSE_PRICE}. Founding members also get my Full Body Mobility Course FREE.`;
 
 /* ─── STEP 12 · P.S. ───────────────────────────────────────────────── */
 const PS_BODY =
-  `If you skipped to the bottom: the ${COURSE_NAME} is 12 weeks, 36 workouts and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere.`;
+  `If you skipped to the bottom: the ${COURSE_NAME} is 12 weeks, 36 workouts and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere. As a founding member, you also get my Full Body Mobility Course FREE. Just make sure you tick the box to add it to your cart at checkout.`;
 
 // Labels for the buttons after the hero one (her SamCart wording, 8 Dec 2026).
 const CTA_TRANSFORM = "Start My Transformation";
@@ -541,6 +552,7 @@ export default function Course() {
           <div className="flex flex-col items-center gap-3">
             <CheckoutButton />
             <p className="text-sm text-slate-500">One time. Start today.</p>
+            <p className="text-base font-semibold text-green-brand-dark">+ {MOBILITY_SHORT}</p>
           </div>
           <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mt-10 max-w-2xl mx-auto">
             {HERO_SUBHEADLINE}
@@ -908,6 +920,12 @@ export default function Course() {
                 <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
               </p>
               <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
+            </div>
+            <div className="rounded-2xl bg-green-brand-50 border border-green-brand/20 p-6 mb-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-brand-dark mb-2">Free for founding members</p>
+              <p className="text-2xl font-serif text-slate-900 mb-3">My Full Body Mobility Course, FREE</p>
+              <p className="text-slate-700 leading-relaxed mb-3">{MOBILITY_WHY}</p>
+              <p className="text-slate-900 font-semibold leading-relaxed">{MOBILITY_HOW}</p>
             </div>
             <p className="text-lg text-slate-700 leading-relaxed mb-8">
               {FOUNDING_VALUE} {COURSE_PRICE}.
