@@ -184,10 +184,11 @@ const PEEK_HEADLINE = "Quick Preview of";
 const PEEK_HEADLINE_ACCENT = "Your Course!";
 // Narine's walkthrough of the course (YouTube), shown above the photo cards.
 const PEEK_VIDEO_ID = "f0PylOUb0Nk";
-const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; position?: string }[] = [
+const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; position?: string; contain?: boolean }[] = [
   {
     img: "/course-peek-1.jpg",
-    alt: "The course home page, showing the lesson list and tracking sheets.",
+    alt: "A tablet showing the course's workout and progress tracking pages.",
+    contain: true,
     title: "Straight-forward program",
     text: "You don't have to be tech savvy to be able to navigate your program.",
   },
@@ -224,6 +225,8 @@ const FOUNDING_ITEMS: string[] = [
   "BONUS: FREE Mobility Course",
 ];
 const FOUNDING_PHOTO = "/course-founding.jpg";
+// Picture of the course on every device, shown in the hero under the title.
+const HERO_PHOTO = "/course-whats-included.jpg";
 // Value line instead of her in-person price (she asked not to show it).
 const FOUNDING_VALUE =
   "Working with me 1:1 for 12 weeks costs a lot more. With this course, you get my knee rehab method for";
@@ -528,13 +531,20 @@ export default function Course() {
               )}
             </motion.span>
           </h1>
-          <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mb-12 max-w-2xl mx-auto">
-            {HERO_SUBHEADLINE}
-          </p>
+          <img
+            src={HERO_PHOTO}
+            width={1440}
+            height={720}
+            alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
+            className="w-full max-w-2xl h-auto mx-auto -mt-2 mb-8"
+          />
           <div className="flex flex-col items-center gap-3">
             <CheckoutButton />
             <p className="text-sm text-slate-500">One time. Start today.</p>
           </div>
+          <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mt-10 max-w-2xl mx-auto">
+            {HERO_SUBHEADLINE}
+          </p>
         </div>
       </motion.section>
 
@@ -846,14 +856,14 @@ export default function Course() {
             <YouTubeVideo id={PEEK_VIDEO_ID} title="A walkthrough of the Stubborn Knee Pain Fix Course" />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PEEK_ITEMS.map(({ img, alt, title, text, position }) => (
+            {PEEK_ITEMS.map(({ img, alt, title, text, position, contain }) => (
               <div key={title} className="rounded-2xl bg-white shadow-md overflow-hidden">
-                <div className="aspect-[4/3] bg-slate-100">
+                <div className={`aspect-[4/3] ${contain ? "bg-white" : "bg-slate-100"}`}>
                   <img
                     src={img}
                     alt={alt}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${contain ? "object-contain" : "object-cover"}`}
                     style={position ? { objectPosition: position } : undefined}
                   />
                 </div>
