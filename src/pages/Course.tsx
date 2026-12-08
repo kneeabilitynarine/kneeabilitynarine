@@ -72,7 +72,7 @@ function withWasPrice(text: string) {
 }
 // Straight to her SamCart checkout. External URL, so plain <a>, not Link.
 const CHECKOUT_HREF =
-  "https://kneeabilitynar.mysamcart.com/stubborn-knee-pain-fix-course/";
+  "https://kneeabilitynar.mysamcart.com/checkout/1141826";
 const CTA_LABEL = `Get the program, ${COURSE_PRICE}`;
 
 /* ─── STEP 1 · HERO ────────────────────────────────────────────────────── */
