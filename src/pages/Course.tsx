@@ -536,15 +536,15 @@ export default function Course() {
             width={1440}
             height={720}
             alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
-            className="w-full max-w-2xl h-auto mx-auto -mt-2 mb-6"
+            className="w-full max-w-2xl h-auto mx-auto -mt-2 mb-8"
           />
-          <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mb-12 max-w-2xl mx-auto">
-            {HERO_SUBHEADLINE}
-          </p>
           <div className="flex flex-col items-center gap-3">
             <CheckoutButton />
             <p className="text-sm text-slate-500">One time. Start today.</p>
           </div>
+          <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mt-10 max-w-2xl mx-auto">
+            {HERO_SUBHEADLINE}
+          </p>
         </div>
       </motion.section>
 
