@@ -144,17 +144,25 @@ const JAY: Journey = {
   youtubeId: "h_Rh9JzQaVY",
 };
 
-// Client texts, shown as message bubbles (verbatim from her screenshots).
 const RESULTS_HEADLINE = "Real Results.";
 const RESULTS_HEADLINE_ACCENT = "Real People.";
 const RESULTS_SUBHEAD = "Hear what my clients say about working with me.";
-const CLIENT_TEXTS: string[] = [
-  "Thank you love!!! And you know what? Today as we joined back up to the car from the beach. I was REALLY grateful for the strength I've built in my body because of you 🥹🥲🥰 AND Marcos was saying how great his knee is feeling 😏😘",
-  "Just letting you know, I can straighten my leg out more today than I ever have been able to do since I got injured in march",
-  "Hello my dear sweet Narine, by the way miss you bunch, and I just wanted to come out and say THANK YOU, because of your training and you sessions we both were strong enough to do things that I wasn't sure I was able to, we hiked places that were difficult and hard through rocks and jungle to get to unbelievable beautiful waterfall and we were even able to do some crazy very long and very high ziplining. And all of these we did and we thanked you for it. THANK YOU! 😘😘😘🙏🙏🙏",
-  "Wow thanks for the exercises! My knee pain is almost gone from just a few days of doing them 🙌 decreased drastically on just day 1",
-  "My lower body, especially my knee feels absolutely amazing. I understand the healing process as you explained it ups and downs right now I'm basking in the feeling I have today. Thank you so much.",
-  "Your program was awesome I'm back to playing baseball without pain",
+// Client messages (texts, DMs, comments), verbatim from her screenshots.
+const CLIENT_TEXTS: { note?: string; bubbles: string[] }[] = [
+  { bubbles: ["Thank you love!!! And you know what? Today as we joined back up to the car from the beach. I was REALLY grateful for the strength I've built in my body because of you 🥹🥲🥰 AND Marcos was saying how great his knee is feeling 😏😘"] },
+  { bubbles: ["Just letting you know, I can straighten my leg out more today than I ever have been able to do since I got injured in march"] },
+  { bubbles: ["Hello my dear sweet Narine, by the way miss you bunch, and I just wanted to come out and say THANK YOU, because of your training and you sessions we both were strong enough to do things that I wasn't sure I was able to, we hiked places that were difficult and hard through rocks and jungle to get to unbelievable beautiful waterfall and we were even able to do some crazy very long and very high ziplining. And all of these we did and we thanked you for it. THANK YOU! 😘😘😘🙏🙏🙏"] },
+  { bubbles: ["Wow thanks for the exercises! My knee pain is almost gone from just a few days of doing them 🙌 decreased drastically on just day 1"] },
+  { bubbles: ["My lower body, especially my knee feels absolutely amazing. I understand the healing process as you explained it ups and downs right now I'm basking in the feeling I have today. Thank you so much."] },
+  { bubbles: ["Your program was awesome I'm back to playing baseball without pain"] },
+  { note: "After 1 session 🔥", bubbles: ["My knees feel like 30% better today", "Super motivating"] },
+  { bubbles: ["Narine, I have been doing those three exercises that you recommended for knee pain religiously and I actually ran my first 10k at the end of August. My average time was 16 mins a mile. I cannot thank you enough for that video. I believe I needed to strengthen the muscles around my knee. Sincerely, Anthony"] },
+  { bubbles: ["First time kicking the bag in months! Working with @knee.ability.narine is paying off. Not 100 yet but def improving"] },
+  { bubbles: ["Narine is amazing she helped me out with my recovering process and it really made the difference. I can't say enough words to express my gratitude. 👏👏 you guys are in good hands! 🤗🤗"] },
+  { bubbles: ["Many of you know of my history with knee injuries. After more than a decade of different PT and therapies, I'm finally feel that addressing it properly and making significant progress. Shout out to my ATG TRAINER @knee.ability.narine"] },
+  { bubbles: ["Thank you! I turned 50. Thank you for helping me enter my best decade yet with a pain-free bang!"] },
+  { bubbles: ["I played tennis on Friday and felt great!! A little sore but couldn't have gotten to this point without you! You're the best!! Thank you!!"] },
+  { bubbles: ["I've been in Vegas for work doing 20k steps a day and my knee is feeling really good!"] },
 ];
 
 const DIANA_HEADLINE = "Diana is out of pain and hiking glaciers in 5 months";
@@ -459,7 +467,11 @@ const WARNING_CLOSER = "It's not too late to start. But every week you wait is a
 const PS_BODY =
   `If you skipped to the bottom: the ${COURSE_NAME} is 12 weeks, 36 workouts and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere.`;
 
-function CheckoutButton({ size = "lg" }: { size?: "lg" | "md" }) {
+// Labels for the buttons after the hero one (her SamCart wording, 8 Dec 2026).
+const CTA_TRANSFORM = "Start My Transformation";
+const CTA_ACCESS = "Get Instant Access";
+
+function CheckoutButton({ size = "lg", label }: { size?: "lg" | "md"; label?: string }) {
   const sizing =
     size === "lg" ? "px-8 py-4 text-lg shadow-xl" : "px-7 py-3.5 text-base shadow-lg";
   return (
@@ -467,7 +479,7 @@ function CheckoutButton({ size = "lg" }: { size?: "lg" | "md" }) {
       href={CHECKOUT_HREF}
       className={`group inline-flex items-center justify-center gap-2 rounded-full bg-green-brand text-white font-medium hover:bg-green-brand-dark transition-all hover:scale-105 shadow-green-brand/25 ${sizing}`}
     >
-      {withWasPrice(CTA_LABEL)}
+      {label ?? withWasPrice(CTA_LABEL)}
       <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
     </a>
   );
@@ -511,7 +523,7 @@ function YouTubeVideo({ id, title }: { id: string; title: string }) {
   );
 }
 
-function JourneySection({ journey, tinted = false, flip = false, button = false }: { journey: Journey; tinted?: boolean; flip?: boolean; button?: boolean }) {
+function JourneySection({ journey, tinted = false, flip = false, button }: { journey: Journey; tinted?: boolean; flip?: boolean; button?: string }) {
   return (
     <motion.section
       className={`${tinted ? "bg-slate-50 border-y border-slate-100" : "bg-white"} py-24 md:py-32 px-6 md:px-12`}
@@ -527,7 +539,7 @@ function JourneySection({ journey, tinted = false, flip = false, button = false 
           <p className="text-lg text-slate-700 leading-relaxed">{journey.body}</p>
           {button && (
             <div className="mt-8">
-              <CheckoutButton size="md" />
+              <CheckoutButton size="md" label={button} />
             </div>
           )}
         </div>
@@ -644,7 +656,7 @@ export default function Course() {
             className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
           />
           <p className="mt-10 text-2xl md:text-3xl font-serif italic text-green-brand mb-8">{MUAY_THAI_CLOSER}</p>
-          <CheckoutButton size="md" />
+          <CheckoutButton label={CTA_TRANSFORM} size="md" />
         </div>
       </motion.section>
 
@@ -665,7 +677,7 @@ export default function Course() {
           <p className="mt-10 text-2xl md:text-3xl font-serif italic text-green-brand leading-snug mb-8 max-w-2xl mx-auto">
             {SQUAT_TEXT}
           </p>
-          <CheckoutButton size="md" />
+          <CheckoutButton label={CTA_TRANSFORM} size="md" />
         </div>
       </motion.section>
 
@@ -679,17 +691,21 @@ export default function Course() {
             <p className="text-lg md:text-xl text-slate-700 leading-relaxed">{RESULTS_SUBHEAD}</p>
           </div>
           <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
-            {CLIENT_TEXTS.map((text, i) => (
+            {CLIENT_TEXTS.map(({ note, bubbles }, i) => (
               <figure
                 key={i}
                 className="break-inside-avoid mb-6 rounded-3xl bg-gradient-to-br from-green-brand-50 to-white border border-green-brand/10 p-6 shadow-sm"
               >
                 <div className="flex items-center gap-2 mb-4 text-xs font-medium uppercase tracking-[0.18em] text-green-brand-dark/70">
                   <span className="w-2 h-2 rounded-full bg-green-brand" aria-hidden="true" />
-                  Text from a client
+                  {note ?? "From a client"}
                 </div>
-                <blockquote className="relative rounded-2xl rounded-bl-md bg-slate-100 px-5 py-4 text-slate-800 leading-relaxed">
-                  {text}
+                <blockquote className="space-y-2">
+                  {bubbles.map((b, j) => (
+                    <p key={j} className="rounded-2xl rounded-bl-md bg-slate-100 px-5 py-4 text-slate-800 leading-relaxed">
+                      {b}
+                    </p>
+                  ))}
                 </blockquote>
               </figure>
             ))}
@@ -698,7 +714,7 @@ export default function Course() {
       </motion.section>
 
       {/* Juan's Journey */}
-      <JourneySection journey={JUAN} tinted flip button />
+      <JourneySection journey={JUAN} tinted flip button={CTA_ACCESS} />
 
       {/* STEP 2 · Problem */}
       <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
@@ -846,7 +862,7 @@ export default function Course() {
       <JourneySection journey={RUZ} />
 
       {/* Jay's Story */}
-      <JourneySection journey={JAY} tinted flip button />
+      <JourneySection journey={JAY} tinted flip button={CTA_TRANSFORM} />
 
       {/* STEP 5 · Benefits */}
       <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
@@ -1029,7 +1045,7 @@ export default function Course() {
             <p className="text-lg text-slate-700 leading-relaxed mb-8">
               {FOUNDING_VALUE} {COURSE_PRICE}.
             </p>
-            <CheckoutButton />
+            <CheckoutButton label={CTA_ACCESS} />
           </div>
         </div>
       </motion.section>
@@ -1068,7 +1084,7 @@ export default function Course() {
               <p className="text-slate-600 mt-1">One time.</p>
             </div>
             <div className="flex flex-col items-start gap-4">
-              <CheckoutButton />
+              <CheckoutButton label={CTA_ACCESS} />
               <p className="text-slate-600 text-sm max-w-md">{OFFER_NEXT_STEP}</p>
             </div>
           </div>
@@ -1125,7 +1141,7 @@ export default function Course() {
             {CTA_HEADLINE} <span className="italic text-green-brand">{CTA_HEADLINE_ACCENT}</span>
           </h2>
           <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10">{withWasPrice(CTA_SUBHEAD)}</p>
-          <CheckoutButton />
+          <CheckoutButton label={CTA_TRANSFORM} />
           <div className="mt-8 flex items-center justify-center gap-2 text-white/70 text-sm">
             <div className="flex" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, i) => (
@@ -1162,7 +1178,7 @@ export default function Course() {
         <div className="max-w-2xl mx-auto border-l-4 border-green-brand pl-7 md:pl-9">
           <p className="font-serif italic text-xl md:text-2xl text-slate-900 leading-relaxed mb-3">P.S.</p>
           <p className="text-base md:text-lg text-slate-700 leading-relaxed mb-8">{withWasPrice(PS_BODY)}</p>
-          <CheckoutButton size="md" />
+          <CheckoutButton label={CTA_ACCESS} size="md" />
         </div>
       </section>
     </div>
