@@ -141,7 +141,8 @@ const RESULTS_HEADLINE = "Real Results.";
 const RESULTS_HEADLINE_ACCENT = "Real People.";
 const RESULTS_SUBHEAD = "Hear what my clients say about working with me.";
 // Client messages (texts, DMs, comments), verbatim from her screenshots.
-const CLIENT_TEXTS: { note?: string; bubbles: string[] }[] = [
+// Instagram stories are shown as her original images (`image`), not retyped.
+const CLIENT_TEXTS: { note?: string; bubbles?: string[]; image?: { src: string; alt: string; w: number; h: number } }[] = [
   { bubbles: ["Thank you love!!! And you know what? Today as we joined back up to the car from the beach. I was REALLY grateful for the strength I've built in my body because of you 🥹🥲🥰 AND Marcos was saying how great his knee is feeling 😏😘"] },
   { bubbles: ["Just letting you know, I can straighten my leg out more today than I ever have been able to do since I got injured in march"] },
   { bubbles: ["Hello my dear sweet Narine, by the way miss you bunch, and I just wanted to come out and say THANK YOU, because of your training and you sessions we both were strong enough to do things that I wasn't sure I was able to, we hiked places that were difficult and hard through rocks and jungle to get to unbelievable beautiful waterfall and we were even able to do some crazy very long and very high ziplining. And all of these we did and we thanked you for it. THANK YOU! 😘😘😘🙏🙏🙏"] },
@@ -150,9 +151,9 @@ const CLIENT_TEXTS: { note?: string; bubbles: string[] }[] = [
   { bubbles: ["Your program was awesome I'm back to playing baseball without pain"] },
   { note: "After 1 session 🔥", bubbles: ["My knees feel like 30% better today", "Super motivating"] },
   { bubbles: ["Narine, I have been doing those three exercises that you recommended for knee pain religiously and I actually ran my first 10k at the end of August. My average time was 16 mins a mile. I cannot thank you enough for that video. I believe I needed to strengthen the muscles around my knee. Sincerely, Anthony"] },
-  { bubbles: ["First time kicking the bag in months! Working with @knee.ability.narine is paying off. Not 100 yet but def improving"] },
+  { note: "Instagram story", image: { src: "/course-story-kick.jpg", w: 1179, h: 1680, alt: "Instagram story of a client kicking a bag at a Muay Thai gym, captioned: First time kicking the bag in months! Working with @knee.ability.narine is paying off. Not 100 yet but def improving." } },
   { bubbles: ["Narine is amazing she helped me out with my recovering process and it really made the difference. I can't say enough words to express my gratitude. 👏👏 you guys are in good hands! 🤗🤗"] },
-  { bubbles: ["Many of you know of my history with knee injuries. After more than a decade of different PT and therapies, I'm finally feel that addressing it properly and making significant progress. Shout out to my ATG TRAINER @knee.ability.narine"] },
+  { note: "Instagram story", image: { src: "/course-story-john.jpg", w: 1179, h: 1876, alt: "Instagram story of John doing a seated good morning, captioned: After more than a decade of different PT and therapies, I'm finally feel that addressing it properly and making significant progress. Shout out to my ATG trainer @knee.ability.narine." } },
   { bubbles: ["Thank you! I turned 50. Thank you for helping me enter my best decade yet with a pain-free bang!"] },
   { bubbles: ["I played tennis on Friday and felt great!! A little sore but couldn't have gotten to this point without you! You're the best!! Thank you!!"] },
   { bubbles: ["I've been in Vegas for work doing 20k steps a day and my knee is feeling really good!"] },
@@ -234,7 +235,7 @@ const METHOD_STEPS: { num: string; Icon: typeof Dumbbell; title: string; text: s
     num: "01",
     Icon: Dumbbell,
     title: "Build strength",
-    text: "12 weeks, 36 workouts to get your recovery started and make the muscles around your knee strong again.",
+    text: "15 exercises to get your recovery started and make the muscles around your knee strong again.",
   },
   {
     num: "02",
@@ -595,7 +596,7 @@ export default function Course() {
             <p className="text-lg md:text-xl text-slate-700 leading-relaxed">{RESULTS_SUBHEAD}</p>
           </div>
           <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
-            {CLIENT_TEXTS.map(({ note, bubbles }, i) => (
+            {CLIENT_TEXTS.map(({ note, bubbles, image }, i) => (
               <figure
                 key={i}
                 className="break-inside-avoid mb-6 rounded-3xl bg-gradient-to-br from-green-brand-50 to-white border border-green-brand/10 p-6 shadow-sm"
@@ -604,13 +605,24 @@ export default function Course() {
                   <span className="w-2 h-2 rounded-full bg-green-brand" aria-hidden="true" />
                   {note ?? "From a client"}
                 </div>
+                {image ? (
+                  <img
+                    src={image.src}
+                    width={image.w}
+                    height={image.h}
+                    alt={image.alt}
+                    loading="lazy"
+                    className="w-full h-auto rounded-2xl"
+                  />
+                ) : (
                 <blockquote className="space-y-2">
-                  {bubbles.map((b, j) => (
+                  {(bubbles ?? []).map((b, j) => (
                     <p key={j} className="rounded-2xl rounded-bl-md bg-slate-100 px-5 py-4 text-slate-800 leading-relaxed">
                       {b}
                     </p>
                   ))}
                 </blockquote>
+                )}
               </figure>
             ))}
           </div>
