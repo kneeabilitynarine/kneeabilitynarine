@@ -91,7 +91,7 @@ Video testimonials are in the `VIDEO_TESTIMONIALS` list in `src/pages/Home.tsx`.
 
 ## The course page (/course)
 
-- It's a standalone sales page for the **Back to Sports Knee Rehab Program**. It's **unlisted on purpose**: no site menu, marked noindex, and left out of the sitemap. People reach it by link only. Don't add it to the menu or sitemap unless Narine asks.
+- It's a standalone sales page for the **Stubborn Knee Pain Fix Course**. It's **unlisted on purpose**: no site menu, marked noindex, and left out of the sitemap. People reach it by link only. Don't add it to the menu or sitemap unless Narine asks.
 - The buy buttons go to her checkout link (`CHECKOUT_HREF` in `src/pages/Course.tsx`, Pillar for now). If she sends a new checkout link, change it there.
 - Course facts on the page come from her own course page. Don't add claims she hasn't confirmed.
 
