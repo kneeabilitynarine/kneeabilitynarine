@@ -90,6 +90,13 @@ const HERO_HEADLINE_ACCENT = "that took me from patellar tendinitis to dancing a
 const HERO_SUBHEADLINE =
   "15 exercises, built on the same method I use with my 1:1 clients. Watch them anytime, anywhere.";
 
+/* ─── MY STORY (new section, Narine's words, 8 Dec 2026) ──────────────── */
+const STORY_HEADLINE = "I've been where you are.";
+const STORY_BODY =
+  "I developed patellar tendinitis after 1 month of learning Brazilian Jiu Jitsu. I felt like a complete failure.";
+const STORY_PHOTO = "/course-before-after.jpg";
+const STORY_AFTER = "I went from skinny and fragile to doing Judo takedowns without pain.";
+
 /* ─── STEP 2 · IDENTIFY THE PROBLEM ───────────────────────────────────── */
 const PROBLEM_KICKER = "Sound familiar?";
 const PROBLEM_HEADLINE = "Your knee hurts before you even get out of bed.";
@@ -418,6 +425,29 @@ export default function Course() {
 
       {/* Credibility strip */}
       <Reviews />
+
+      {/* My story */}
+      <motion.section className="bg-white py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-6">
+            {STORY_HEADLINE}
+          </h2>
+          <p className="text-lg md:text-xl text-slate-700 font-normal leading-relaxed mb-12 max-w-2xl mx-auto">
+            {STORY_BODY}
+          </p>
+          <img
+            src={STORY_PHOTO}
+            width={1200}
+            height={1000}
+            loading="lazy"
+            alt="Before and after: Narine sitting on the floor holding her knee in pain, and Narine training judo, throwing a partner on the mat."
+            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
+          />
+          <p className="mt-10 text-2xl md:text-3xl font-serif italic text-green-brand leading-snug max-w-2xl mx-auto">
+            {STORY_AFTER}
+          </p>
+        </div>
+      </motion.section>
 
       {/* STEP 2 · Problem */}
       <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
