@@ -144,6 +144,7 @@ const RESULTS_SUBHEAD = "Hear what my clients say about working with me.";
 // Instagram stories are shown as her original images (`image`), not retyped.
 const CLIENT_TEXTS: { note?: string; bubbles?: string[]; image?: { src: string; alt: string; w: number; h: number } }[] = [
   { bubbles: ["Thank you love!!! And you know what? Today as we joined back up to the car from the beach. I was REALLY grateful for the strength I've built in my body because of you 🥹🥲🥰 AND Marcos was saying how great his knee is feeling 😏😘"] },
+  { image: { src: "/course-diana.jpg", w: 1172, h: 1328, alt: "Diana smiling on a glacier in Iceland in a helmet with hiking poles, with her text: Thanks to you Nar I hiked a glacier today!" } },
   { bubbles: ["Just letting you know, I can straighten my leg out more today than I ever have been able to do since I got injured in march"] },
   { bubbles: ["Hello my dear sweet Narine, by the way miss you bunch, and I just wanted to come out and say THANK YOU, because of your training and you sessions we both were strong enough to do things that I wasn't sure I was able to, we hiked places that were difficult and hard through rocks and jungle to get to unbelievable beautiful waterfall and we were even able to do some crazy very long and very high ziplining. And all of these we did and we thanked you for it. THANK YOU! 😘😘😘🙏🙏🙏"] },
   { bubbles: ["Wow thanks for the exercises! My knee pain is almost gone from just a few days of doing them 🙌 decreased drastically on just day 1"] },
@@ -159,11 +160,24 @@ const CLIENT_TEXTS: { note?: string; bubbles?: string[]; image?: { src: string; 
   { bubbles: ["I've been in Vegas for work doing 20k steps a day and my knee is feeling really good!"] },
 ];
 
-const DIANA_HEADLINE = "Diana is out of pain and hiking glaciers in 5 months";
-const DIANA_BODY =
-  "Diana is an avid hiker and hurt her knee hiking. She had vacations planned to Yosemite, Iceland, and Holland which included very challenging hiking trails. After 5 months of working with me, she is out of pain and completed a very challenging hiking trail on a glacier in Iceland.";
-const DIANA_CLOSER = "If she can do it, you can too!";
-const DIANA_PHOTO = "/course-diana.jpg";
+// Her three before & afters, side by side in one section.
+const BEFORE_AFTERS: { src: string; alt: string; caption: string }[] = [
+  {
+    src: STORY_PHOTO,
+    alt: "Before and after: Narine sitting on the floor holding her knee in pain, and Narine training judo, throwing a partner on the mat.",
+    caption: STORY_AFTER,
+  },
+  {
+    src: MUAY_THAI_PHOTO,
+    alt: "Before and after: Narine standing on a slant board holding her knee in pain, and Narine kicking with her knee in Muay Thai.",
+    caption: MUAY_THAI_TEXT,
+  },
+  {
+    src: SQUAT_PHOTO,
+    alt: "Before and after: Narine crouching and holding her knee in pain, and Narine doing a heavy barbell squat.",
+    caption: SQUAT_TEXT,
+  },
+];
 
 const PEEK_KICKER = "Sneak Peek";
 const PEEK_HEADLINE = "Quick Preview of";
@@ -525,66 +539,58 @@ export default function Course() {
       {/* Credibility strip */}
       <Reviews />
 
-      {/* My story */}
+      {/* My story + before & afters */}
       <motion.section className="bg-white py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-6">
             {STORY_HEADLINE}
           </h2>
-          <p className="text-lg md:text-xl text-slate-700 font-normal leading-relaxed mb-12 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-slate-700 font-normal leading-relaxed mb-14 max-w-2xl mx-auto">
             {STORY_BODY}
           </p>
-          <img
-            src={STORY_PHOTO}
-            width={1200}
-            height={896}
-            loading="lazy"
-            alt="Before and after: Narine sitting on the floor holding her knee in pain, and Narine training judo, throwing a partner on the mat."
-            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
-          />
-          <p className="mt-10 text-2xl md:text-3xl font-serif italic text-green-brand leading-snug max-w-2xl mx-auto">
-            {STORY_AFTER}
-          </p>
+          <div className="grid md:grid-cols-3 gap-8 text-left">
+            {BEFORE_AFTERS.map(({ src, alt, caption }) => (
+              <figure key={src}>
+                <img
+                  src={src}
+                  width={1200}
+                  height={896}
+                  loading="lazy"
+                  alt={alt}
+                  className="w-full h-auto rounded-2xl shadow-xl shadow-green-brand/10"
+                />
+                <figcaption className="mt-5 text-lg md:text-xl font-serif italic text-green-brand leading-snug">
+                  {caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-14 text-2xl md:text-3xl font-serif text-slate-900 mb-8">{MUAY_THAI_CLOSER}</p>
+          <CheckoutButton label={CTA_TRANSFORM} size="md" />
         </div>
       </motion.section>
 
-      {/* Muay Thai before & after */}
+      {/* STEP 2 · Problem */}
       <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="text-2xl md:text-4xl font-serif leading-snug text-slate-900 mb-12">{MUAY_THAI_TEXT}</p>
-          <img
-            src={MUAY_THAI_PHOTO}
-            width={1200}
-            height={896}
-            loading="lazy"
-            alt="Before and after: Narine standing on a slant board holding her knee in pain, and Narine kicking with her knee in Muay Thai."
-            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
-          />
-          <p className="mt-10 text-2xl md:text-3xl font-serif italic text-green-brand mb-8">{MUAY_THAI_CLOSER}</p>
-          <CheckoutButton label={CTA_TRANSFORM} size="md" />
+        <div className="max-w-3xl mx-auto">
+          <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">
+            {PROBLEM_KICKER}
+          </p>
+          <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">
+            {PROBLEM_HEADLINE} <span className="italic text-green-brand">{PROBLEM_HEADLINE_ACCENT}</span>
+          </h2>
+          <div className="space-y-6 text-lg md:text-xl text-slate-700 font-normal leading-relaxed">
+            {PROBLEM_BODY.map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+            <p className="font-serif italic text-slate-900">{PROBLEM_HARD_QUESTION}</p>
+            <p className="text-slate-900 font-medium">{PROBLEM_CLOSER}</p>
+          </div>
         </div>
       </motion.section>
 
       {/* John's Journey */}
       <JourneySection journey={JOHN} />
-
-      {/* Squat before & after */}
-      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-3xl mx-auto text-center">
-          <img
-            src={SQUAT_PHOTO}
-            width={1200}
-            height={896}
-            loading="lazy"
-            alt="Before and after: Narine crouching and holding her knee in pain, and Narine doing a heavy barbell squat."
-            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
-          />
-          <p className="mt-10 text-2xl md:text-3xl font-serif italic text-green-brand leading-snug mb-8 max-w-2xl mx-auto">
-            {SQUAT_TEXT}
-          </p>
-          <CheckoutButton label={CTA_TRANSFORM} size="md" />
-        </div>
-      </motion.section>
 
       {/* Real results: client texts */}
       <motion.section className="bg-white py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
@@ -631,25 +637,6 @@ export default function Course() {
 
       {/* Juan's Journey */}
       <JourneySection journey={JUAN} tinted flip button={CTA_ACCESS} />
-
-      {/* STEP 2 · Problem */}
-      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-3xl mx-auto">
-          <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">
-            {PROBLEM_KICKER}
-          </p>
-          <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">
-            {PROBLEM_HEADLINE} <span className="italic text-green-brand">{PROBLEM_HEADLINE_ACCENT}</span>
-          </h2>
-          <div className="space-y-6 text-lg md:text-xl text-slate-700 font-normal leading-relaxed">
-            {PROBLEM_BODY.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-            <p className="font-serif italic text-slate-900">{PROBLEM_HARD_QUESTION}</p>
-            <p className="text-slate-900 font-medium">{PROBLEM_CLOSER}</p>
-          </div>
-        </div>
-      </motion.section>
 
       {/* STEP 3 · Solution */}
       <section className="relative py-24 md:py-32 px-6 md:px-12 overflow-hidden">
@@ -750,29 +737,12 @@ export default function Course() {
                 </div>
               ))}
             </div>
+            <div className="mt-10">
+              <CheckoutButton label={CTA_ACCESS} size="md" />
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Diana */}
-      <motion.section className="bg-slate-50 border-y border-slate-100 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <div>
-            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">Client story</p>
-            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">{DIANA_HEADLINE}</h2>
-            <p className="text-lg text-slate-700 leading-relaxed mb-6">{DIANA_BODY}</p>
-            <p className="text-2xl font-serif italic text-green-brand">{DIANA_CLOSER}</p>
-          </div>
-          <img
-            src={DIANA_PHOTO}
-            width={600}
-            height={519}
-            loading="lazy"
-            alt="Diana standing on a glacier in Iceland, with her text: Thanks to you Nar I hiked a glacier today!"
-            className="w-full max-w-md mx-auto h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
-          />
-        </div>
-      </motion.section>
 
       {/* Ruz's Journey */}
       <JourneySection journey={RUZ} />
