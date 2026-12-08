@@ -55,9 +55,9 @@ import { graph, localBusinessSchema, personSchema } from "../lib/schema";
 
 const COURSE_NAME = "Back to Sports Knee Rehab Program";
 const COURSE_PRICE = "$397";
-// Straight to her Pillar checkout. External URL, so plain <a>, not Link.
+// Straight to her SamCart checkout. External URL, so plain <a>, not Link.
 const CHECKOUT_HREF =
-  "https://pillar.io/kneeabilitynarine/checkout/0147d9c0-6798-11ee-a21d-a3e35b1bdc1d";
+  "https://kneeabilitynar.mysamcart.com/stubborn-knee-pain-fix-course/";
 const CTA_LABEL = `Get the program, ${COURSE_PRICE}`;
 
 /* ─── STEP 1 · HERO ────────────────────────────────────────────────────── */
