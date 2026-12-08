@@ -19,33 +19,33 @@ import Seo from "../components/Seo";
 import { graph, localBusinessSchema, personSchema } from "../lib/schema";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   COURSE SALES PAGE: Stubborn Knee Pain Fix Course ($47, was $97, self-paced).
-   Renamed from "Back to Sports Knee Rehab Program" and repriced at
-   Narine's request, 8 Dec 2026.
-   Renamed from "Knee Ability Rehab Program" at Narine's request, 20 Oct 2026.
+   COURSE SALES PAGE: Stubborn Knee Pain Fix Course. Notes updated 8 Dec 2026.
+
+   Names: "Stubborn Knee Pain Fix Course" since 8 Dec 2026 (earlier names,
+   don't use: "Back to Sports Knee Rehab Program", "Knee Ability Rehab
+   Program").
+
+   Sold on SamCart (no longer Pillar). Buttons go straight to the SamCart
+   checkout (CHECKOUT_HREF). Her SamCart sales page is
+   https://kneeabilitynar.mysamcart.com/stubborn-knee-pain-fix-course/ and
+   this page's text and section order were taken from it (8 Dec 2026), in
+   this site's look.
+
+   Price: COURSE_PRICE, always shown after COURSE_WAS_PRICE ($97) crossed
+   out. $47 founding price until Dec 17, 2026, 6pm Pacific, then $67.
+
+   Mobility add-on: the "Lower Body Mobility Course" (feet to hips and lower
+   back, NOT full body). It's a tick-box add-on at SamCart checkout. Free for
+   founding members until Dec 17, 2026, 6pm, then a recommended $37 add-on.
+
+   Her 1:1 price is on her SamCart page but must NOT be shown here; the
+   FOUNDING_VALUE line is used instead.
 
    UNLISTED ON PURPOSE. This page is its own link to send people, not part
    of the website: noindex, excluded from sitemap.xml, and nothing on the
-   site links here. Keep it that way unless Joshua says otherwise.
+   site links here. Keep it that way unless Narine asks.
 
-   Structure mirrors the homepage's 12-step sales letter (Joshua's
-   template). Step 9 (guarantee) is left out, same as the homepage: the
-   course's guarantee/refund terms are still unconfirmed with Narine, so
-   nothing is claimed either way. The FAQ sits in that slot instead.
-
-   Course facts come only from her live Pillar page (read 2026-09-23):
-   name, $397 price, 15 exercises, anytime/anywhere access, accountability
-   worksheets, and the John / Lola / Russ quotes. Everything else is her
-   already-approved site copy.
-
-   2026-11-02: the "5 guided stretches" were removed everywhere on this page
-   at Narine's request — she's pulling them out into a separate mobility
-   course. Her Pillar page still lists them in its "Includes" ticks and the
-   course itself still contains them, so both need to change on her side
-   before this page is sent to anyone new, or the handoff contradicts itself.
-
-   The $595 "was" price on her Pillar page is deliberately NOT shown here
-   until it's confirmed it was a real former price.
+   No guarantee or refund terms are claimed: they're unconfirmed.
    ───────────────────────────────────────────────────────────────────────── */
 
 const COURSE_NAME = "Stubborn Knee Pain Fix Course";

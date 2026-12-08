@@ -91,9 +91,12 @@ Video testimonials are in the `VIDEO_TESTIMONIALS` list in `src/pages/Home.tsx`.
 
 ## The course page (/course)
 
-- It's a standalone sales page for the **Stubborn Knee Pain Fix Course**. It's **unlisted on purpose**: no site menu, marked noindex, and left out of the sitemap. People reach it by link only. Don't add it to the menu or sitemap unless Narine asks.
-- The buy buttons go to her checkout link (`CHECKOUT_HREF` in `src/pages/Course.tsx`, Pillar for now). If she sends a new checkout link, change it there.
-- Course facts on the page come from her own course page. Don't add claims she hasn't confirmed.
+- It's a standalone sales page for the **Stubborn Knee Pain Fix Course** (its name since 8 Dec 2026; don't use the older names). It's **unlisted on purpose**: no site menu, marked noindex, and left out of the sitemap. People reach it by link only. Don't add it to the menu or sitemap unless Narine asks.
+- She sells the course on **SamCart** (not Pillar any more). The buy buttons go straight to her SamCart checkout (`CHECKOUT_HREF` in `src/pages/Course.tsx`). If she sends a new checkout link, change it there. Her SamCart sales page (https://kneeabilitynar.mysamcart.com/stubborn-knee-pain-fix-course/) is where the page's text and section order came from in December 2026.
+- **Price:** shown everywhere as $97 crossed out, then the price (`COURSE_PRICE` and `COURSE_WAS_PRICE`). It's the $47 founding price **until December 17, 2026, 6pm Pacific, then $67**. That switch was prepared in her original chat as a draft pull request ("$67 price and $37 Mobility add-on"), Narine approved it in advance, and a scheduled task in that chat puts it live at that time. Don't put it live early. If it's after that time and the page still says $47, ask her before changing it.
+- **Mobility add-on:** the **Lower Body Mobility Course** (feet to hips and lower back; never call it "full body"). It's a tick-box add-on at SamCart checkout. It's FREE for founding members until December 17, 2026, 6pm, then a recommended $37 add-on. The page tells buyers to tick the box at checkout.
+- Her SamCart page shows her 1:1 coaching price. Never copy it here: the page uses a value line instead.
+- Course facts on the page come from her SamCart page and what she tells you (for example 12 weeks, 36 workouts). Don't add claims she hasn't confirmed.
 
 ## Things to leave alone unless she asks
 
@@ -104,4 +107,4 @@ Video testimonials are in the `VIDEO_TESTIMONIALS` list in `src/pages/Home.tsx`.
 
 ## If she asks how to do something outside the website
 
-She uses Calendly for bookings and Pillar for her course. Those aren't in this site's files. Explain how to do it there in simple steps.
+She uses Calendly for bookings and SamCart for her course. Those aren't in this site's files. Explain how to do it there in simple steps.
