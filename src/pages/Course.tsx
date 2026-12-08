@@ -632,9 +632,6 @@ export default function Course() {
               </figure>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <CheckoutButton label={CTA_ACCESS} size="md" />
-          </div>
         </div>
       </motion.section>
 
@@ -709,9 +706,6 @@ export default function Course() {
           </div>
 
           <p className="mt-6 text-lg md:text-xl text-slate-900 font-medium max-w-2xl">{METHOD_CLOSER}</p>
-          <div className="mt-8">
-            <CheckoutButton label={CTA_TRANSFORM} size="md" />
-          </div>
         </div>
       </section>
 
@@ -795,9 +789,6 @@ export default function Course() {
               </button>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <CheckoutButton label={CTA_TRANSFORM} size="md" />
-          </div>
         </div>
 
         <AnimatePresence>
@@ -867,9 +858,6 @@ export default function Course() {
                 </div>
               </div>
             ))}
-          </div>
-          <div className="mt-12 text-center">
-            <CheckoutButton label={CTA_ACCESS} size="md" />
           </div>
         </div>
       </motion.section>
