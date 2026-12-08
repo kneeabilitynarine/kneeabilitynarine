@@ -93,7 +93,7 @@ const HERO_SUBHEADLINE =
 /* ─── MY STORY (new section, Narine's words, 8 Dec 2026) ──────────────── */
 const STORY_HEADLINE = "I've been where you are.";
 const STORY_BODY =
-  "I developed patellar tendinitis after 1 month of learning Brazilian Jiu Jitsu. I felt like a complete failure.";
+  "I developed patellar tendinitis after 1 month of learning Brazilian Jiu Jitsu. I felt like a complete failure. So I rebuilt my knee from the ground up.";
 const STORY_PHOTO = "/course-before-after.jpg";
 const STORY_AFTER = "I went from skinny and fragile to doing Judo takedowns without pain.";
 
@@ -438,7 +438,7 @@ export default function Course() {
           <img
             src={STORY_PHOTO}
             width={1200}
-            height={1000}
+            height={896}
             loading="lazy"
             alt="Before and after: Narine sitting on the floor holding her knee in pain, and Narine training judo, throwing a partner on the mat."
             className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
