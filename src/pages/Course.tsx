@@ -194,7 +194,7 @@ const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; posit
   },
   {
     img: "/course-peek-2.jpg",
-    alt: "A phone playing a course video of Narine demonstrating an exercise.",
+    alt: "A course lesson with an exercise video and written instructions.",
     title: "Video demonstrations",
     text: "I teach you how to do every exercise.",
   },
@@ -224,7 +224,9 @@ const FOUNDING_ITEMS: string[] = [
   "Lifetime access",
   "BONUS: FREE Mobility Course",
 ];
-const FOUNDING_PHOTO = "/course-whats-included.jpg";
+const FOUNDING_PHOTO = "/course-founding.jpg";
+// Picture of the course on every device, shown in the hero under the title.
+const HERO_PHOTO = "/course-whats-included.jpg";
 // Value line instead of her in-person price (she asked not to show it).
 const FOUNDING_VALUE =
   "Working with me 1:1 for 12 weeks costs a lot more. With this course, you get my knee rehab method for";
@@ -529,6 +531,13 @@ export default function Course() {
               )}
             </motion.span>
           </h1>
+          <img
+            src={HERO_PHOTO}
+            width={1440}
+            height={720}
+            alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
+            className="w-full max-w-2xl h-auto mx-auto -mt-2 mb-6"
+          />
           <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mb-12 max-w-2xl mx-auto">
             {HERO_SUBHEADLINE}
           </p>
@@ -870,21 +879,19 @@ export default function Course() {
 
       {/* Founding price */}
       <motion.section className="bg-white py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center">
-            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{FOUNDING_KICKER}</p>
-            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900">{FOUNDING_HEADLINE}</h2>
-          </div>
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           <img
             src={FOUNDING_PHOTO}
-            width={1440}
-            height={720}
+            width={1200}
+            height={1332}
             loading="lazy"
-            alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
-            className="w-full h-auto my-6 md:my-10"
+            alt="Narine coaching a client through a split squat at the gym."
+            className="w-full max-w-md mx-auto h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
           />
-          <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-start">
-            <ul className="space-y-3">
+          <div>
+            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{FOUNDING_KICKER}</p>
+            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900 mb-8">{FOUNDING_HEADLINE}</h2>
+            <ul className="space-y-3 mb-10">
               {FOUNDING_ITEMS.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-lg text-slate-700">
                   <span className="mt-1 shrink-0 w-6 h-6 rounded-full bg-green-brand-50 text-green-brand flex items-center justify-center text-sm font-semibold" aria-hidden="true">✓</span>
@@ -892,22 +899,20 @@ export default function Course() {
                 </li>
               ))}
             </ul>
-            <div>
-              <div className="rounded-2xl border-2 border-green-brand/20 p-6 mb-8">
-                <p className="text-slate-500">
-                  Regular price: <s className="text-2xl font-serif text-slate-400">{COURSE_WAS_PRICE}</s>
-                </p>
-                <p className="text-slate-900 mt-1">
-                  <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Exclusive waitlist price</span>
-                  <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
-                </p>
-                <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
-              </div>
-              <p className="text-lg text-slate-700 leading-relaxed mb-8">
-                {FOUNDING_VALUE} {COURSE_PRICE}.
+            <div className="rounded-2xl border-2 border-green-brand/20 p-6 mb-8">
+              <p className="text-slate-500">
+                Regular price: <s className="text-2xl font-serif text-slate-400">{COURSE_WAS_PRICE}</s>
               </p>
-              <CheckoutButton label={CTA_ACCESS} />
+              <p className="text-slate-900 mt-1">
+                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Exclusive waitlist price</span>
+                <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
+              </p>
+              <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
             </div>
+            <p className="text-lg text-slate-700 leading-relaxed mb-8">
+              {FOUNDING_VALUE} {COURSE_PRICE}.
+            </p>
+            <CheckoutButton label={CTA_ACCESS} />
           </div>
         </div>
       </motion.section>
