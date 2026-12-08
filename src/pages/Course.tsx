@@ -182,6 +182,8 @@ const BEFORE_AFTERS: { src: string; alt: string; caption: string }[] = [
 const PEEK_KICKER = "Sneak Peek";
 const PEEK_HEADLINE = "Quick Preview of";
 const PEEK_HEADLINE_ACCENT = "Your Course!";
+// Narine's walkthrough of the course (YouTube), shown above the photo cards.
+const PEEK_VIDEO_ID = "f0PylOUb0Nk";
 const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; position?: string }[] = [
   {
     img: "/course-peek-1.jpg",
@@ -839,6 +841,9 @@ export default function Course() {
             <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900">
               {PEEK_HEADLINE} <span className="italic text-green-brand">{PEEK_HEADLINE_ACCENT}</span>
             </h2>
+          </div>
+          <div className="max-w-4xl mx-auto mb-14">
+            <YouTubeVideo id={PEEK_VIDEO_ID} title="A walkthrough of the Stubborn Knee Pain Fix Course" />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {PEEK_ITEMS.map(({ img, alt, title, text, position }) => (
