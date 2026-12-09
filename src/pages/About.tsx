@@ -45,11 +45,6 @@ const ORIGIN_BODY: string[] = [
 
 const STATS: { value: string; label: string; sub: string }[] = [
   {
-    value: "100s",
-    label: "People out of pain",
-    sub: "Clients rebuilt from the ground up, in person in Burbank, CA and online anywhere.",
-  },
-  {
     value: "3 years",
     label: "Coaching as Knee Ability Narine",
     sub: "Certified in 2023, the same day my corporate contract ended.",
@@ -80,7 +75,7 @@ export default function About() {
     <div className="min-h-screen bg-white">
       <Seo
         title="About Narine | Knee Ability Narine"
-        description="Narine Ashnalikyan rebuilt her own body from patellar tendinitis before building Knee Ability Narine. ATG certified, Armenian speaking, Burbank, CA and online, 100s of people out of knee and back pain."
+        description="Narine Ashnalikyan rebuilt her own body from patellar tendinitis before building Knee Ability Narine. ATG certified, Armenian speaking, Burbank, CA and online, helping people get out of knee and back pain."
         path="/about"
         image="/narine-about-photo.jpg"
         schema={graph(personSchema(), localBusinessSchema())}
@@ -143,7 +138,7 @@ export default function About() {
 
       {/* Stat blocks */}
       <section className="px-6 md:px-12 max-w-5xl mx-auto pb-24">
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid gap-6 max-w-xl mx-auto text-center">
           {STATS.map(({ value, label, sub }) => (
             <div
               key={label}

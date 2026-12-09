@@ -290,12 +290,11 @@ const MEET_HEADLINE = "My Journey Back,";
 const MEET_HEADLINE_ACCENT = "And What I Discovered.";
 const MEET_BODY: string[] = [
   "I'm Narine. At 30, I hurt my knee training jiu jitsu. The pain dragged on and cost me more than I expected. It lingered, got in my head, and made the simplest days a challenge.",
-  "Everything changed when I built strength from the ground up: feet, ankles, calves, hamstrings, glutes, lower back. That year, I got back on the mat pain-free. I have now helped 100s of clients return to their sports, their passions, and normal life pain-free. If you're where I was, you can get out of pain too.",
+  "Everything changed when I built strength from the ground up: feet, ankles, calves, hamstrings, glutes, lower back. That year, I got back on the mat pain-free. I now help clients return to their sports, their passions, and normal life pain-free. If you're where I was, you can get out of pain too.",
 ];
 const MEET_PHOTO = "/course-meet-before-after.jpg";
 const MEET_STATS: { Icon: typeof Award; label: string }[] = [
   { Icon: Award, label: "ATG Certified Coach" },
-  { Icon: Users, label: "Helped 100s of people get out of pain" },
   { Icon: MapPin, label: "Burbank, CA & online" },
 ];
 
