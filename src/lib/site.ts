@@ -55,7 +55,7 @@ export const DEFAULT_TITLE =
   "Knee Ability Narine | Get Out of Knee & Back Pain Without Surgery, Shots, or Steroids";
 
 export const DEFAULT_DESCRIPTION =
-  "1:1 rehab training in Burbank, CA and online. Narine has helped 55+ people get out of knee and back pain without surgery, shots, or steroids. 5.0 stars on Google.";
+  "1:1 rehab training in Burbank, CA and online. Narine helps people get out of knee and back pain without surgery, shots, or steroids. 5.0 stars on Google.";
 
 /** Absolute URL for a site-relative path. Schema and OG tags both require
  *  absolute URLs; relative ones are silently ignored by most consumers. */
