@@ -49,7 +49,7 @@ import { graph, localBusinessSchema, personSchema } from "../lib/schema";
    ───────────────────────────────────────────────────────────────────────── */
 
 const COURSE_NAME = "Stubborn Knee Pain Fix Course";
-const COURSE_PRICE = "$47";
+const COURSE_PRICE = "$67";
 // Shown crossed out next to COURSE_PRICE, at Narine's request (8 Dec 2026).
 const COURSE_WAS_PRICE = "$97";
 
@@ -213,7 +213,7 @@ const PEEK_ITEMS: { img: string; alt: string; title: string; text: string; posit
   },
 ];
 
-const FOUNDING_KICKER = "Founding Price";
+const FOUNDING_KICKER = "The Program";
 const FOUNDING_HEADLINE = "Here's What You'll Get:";
 const FOUNDING_ITEMS: string[] = [
   "12-week structured knee rehab program",
@@ -222,15 +222,13 @@ const FOUNDING_ITEMS: string[] = [
   "Exercise regressions and progressions",
   "Complete sets, reps & progress tracking guide",
   "Lifetime access",
-  "BONUS: Lower Body Mobility Course, FREE for founding members",
 ];
-// Mobility course: a $0 add-on box at SamCart checkout ("Return to Sports
-// Mobility"). Buyers must tick it, so the page tells them to (Narine, 8 Dec 2026).
-const MOBILITY_SHORT = "Founding members get my Lower Body Mobility Course FREE.";
+// Mobility course: an optional $37 add-on box at SamCart checkout (it was free
+// for founding members until Dec 17, 2026, 6pm). Buyers must tick it.
+const MOBILITY_PRICE = "$37";
 const MOBILITY_WHY =
-  "I want you to get the best experience and get out of pain, and mobility is a big part of that.";
-const MOBILITY_HOW =
-  "At checkout, make sure you tick the box to add the Mobility Course to your cart. It's FREE.";
+  "I want you to get the best experience and get out of pain, and mobility is a big part of that. Doing it alongside the program will make your knee rehab even better.";
+const MOBILITY_HOW = `At checkout, tick the box to add the Mobility Course to your cart for ${MOBILITY_PRICE}.`;
 const FOUNDING_PHOTO = "/course-founding.jpg";
 // Picture of the course on every device, shown in the hero under the title.
 const HERO_PHOTO = "/course-whats-included.jpg";
@@ -350,8 +348,8 @@ const SCARCITY_BODY =
 // Her SamCart FAQs, 8 Dec 2026.
 const FAQS: { q: string; a: string }[] = [
   {
-    q: "Is the Mobility Course really free?",
-    a: "Yes. My Lower Body Mobility Course is FREE for founding members. I want you to get the best experience and get out of pain, and mobility is a big part of that. At checkout, make sure you tick the box to add the Mobility Course to your cart.",
+    q: "Do I need the Mobility Course?",
+    a: "It's an optional add-on for $37, and I recommend it. Mobility is a big part of getting out of pain, and your knee rehab will be better with it. At checkout, tick the box to add the Mobility Course to your cart.",
   },
   {
     q: "How long do I have access to this course?",
@@ -395,11 +393,11 @@ const FAQ_SCHEMA = {
 /* ─── STEP 10 · CALL TO ACTION ─────────────────────────────────────── */
 const CTA_HEADLINE = "Your knee doesn't have to feel like this forever.";
 const CTA_HEADLINE_ACCENT = "Start the program today.";
-const CTA_SUBHEAD = `12 weeks, 36 workouts, worksheets, and my method, for ${COURSE_PRICE}. Founding members also get my Lower Body Mobility Course FREE.`;
+const CTA_SUBHEAD = `12 weeks, 36 workouts, worksheets, and my method, for ${COURSE_PRICE}.`;
 
 /* ─── STEP 12 · P.S. ───────────────────────────────────────────────── */
 const PS_BODY =
-  `If you skipped to the bottom: the ${COURSE_NAME} is 12 weeks, 36 workouts and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere. As a founding member, you also get my Lower Body Mobility Course FREE. Just make sure you tick the box to add it to your cart at checkout.`;
+  `If you skipped to the bottom: the ${COURSE_NAME} is 12 weeks, 36 workouts and worksheets to track your progress. It's built on the same method I use with my 1:1 clients. It's ${COURSE_PRICE}, one time, and you can start today, from anywhere. You can also add my Lower Body Mobility Course at checkout for $37. I recommend it, because your knee rehab will be better with it.`;
 
 // Labels for the buttons after the hero one (her SamCart wording, 8 Dec 2026).
 const CTA_TRANSFORM = "Start My Transformation";
@@ -551,7 +549,6 @@ export default function Course() {
           <div className="flex flex-col items-center gap-3">
             <CheckoutButton />
             <p className="text-sm text-slate-500">One time. Start today.</p>
-            <p className="text-base font-semibold text-green-brand-dark">+ {MOBILITY_SHORT}</p>
           </div>
           <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mt-10 max-w-2xl mx-auto">
             {HERO_SUBHEADLINE}
@@ -915,14 +912,14 @@ export default function Course() {
                 Regular price: <s className="text-2xl font-serif text-slate-400">{COURSE_WAS_PRICE}</s>
               </p>
               <p className="text-slate-900 mt-1">
-                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Exclusive waitlist price</span>
+                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Your price today</span>
                 <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
               </p>
               <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
             </div>
             <div className="rounded-2xl bg-green-brand-50 border border-green-brand/20 p-6 mb-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-brand-dark mb-2">Free for founding members</p>
-              <p className="text-2xl font-serif text-slate-900 mb-3">My Lower Body Mobility Course, FREE</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-brand-dark mb-2">Recommended add-on</p>
+              <p className="text-2xl font-serif text-slate-900 mb-3">My Lower Body Mobility Course, {MOBILITY_PRICE}</p>
               <p className="text-slate-700 leading-relaxed mb-3">{MOBILITY_WHY}</p>
               <p className="text-slate-900 font-semibold leading-relaxed">{MOBILITY_HOW}</p>
             </div>
