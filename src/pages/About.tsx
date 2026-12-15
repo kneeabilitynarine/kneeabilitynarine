@@ -45,7 +45,7 @@ const ORIGIN_BODY: string[] = [
 
 const STATS: { value: string; label: string; sub: string }[] = [
   {
-    value: "3 years",
+    value: "3.5 years",
     label: "Coaching as Knee Ability Narine",
     sub: "Certified in 2023, the same day my corporate contract ended.",
   },
