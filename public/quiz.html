@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knee pain quiz | Knee Ability Narine</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/knee-ability-icon-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#16a07c,#0d1f33);--card:light-dark(#fff,#16324f);--ink:light-dark(#0d1f33,#eef7f4);--soft:light-dark(#4a5d6e,#a9bccb);--line:light-dark(#d7eee6,#24456a);--opt:light-dark(#e3f5ee,#1c3b5e);
+  --hot:#ff7a59;--pick:light-dark(#ffe6dd,#4a2f2a);
+  --leg:light-dark(#b9ecdb,#2b6f72);--zone:light-dark(#93d8c0,#21595e);--kc:light-dark(#e3f5ee,#3d8a86);--focus:light-dark(#ffffff,#55c9a6);
+  --btn:light-dark(#0e7a5e,#2fbf94);--btnink:light-dark(#fff,#0d1f33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1140px;margin:0 auto;padding:clamp(16px,4vw,48px) max(16px,4vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center;min-height:calc(100vh - 60px)}
+h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0 0 12px;font-weight:400}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(22px,3.2vw,32px)}
+.fig{color:#fff;text-align:center}
+.fig svg{width:100%;max-height:76vh;display:block;margin:0 auto;overflow:visible}
+#cap{margin:10px 0 0;font-weight:700;font-size:17px;min-height:1.6em}
+.card{background:var(--card);border-radius:24px;padding:clamp(20px,4vw,40px);box-shadow:0 24px 60px rgba(13,31,51,.3)}
+.lead{color:var(--soft);font-size:17px;margin:0 0 20px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--hot);border-radius:8px;transition:width .35s}
+.count{font-size:14px;color:var(--soft);margin-bottom:18px;display:flex;justify-content:space-between}
+.opts{display:grid;gap:10px;margin:0 0 14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px}
+.opt{background:var(--opt);color:var(--ink);text-align:left;padding:14px 18px;font-size:16px;border:2px solid transparent;transition:border-color .15s,background .15s}
+.opt:hover,.opt:focus-visible{border-color:var(--hot)}
+.opt.on{border-color:var(--hot);background:var(--pick)}
+.go{background:var(--btn);color:var(--btnink);padding:14px 26px;font-weight:700;font-size:17px}
+.link{display:inline-flex;align-items:center;min-height:48px;border-radius:14px;text-decoration:none}
+.link:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
+.ghost{background:transparent;color:var(--soft);padding:12px 14px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.step{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--hot);color:#1d0d07;font-weight:700;border-radius:99px;padding:4px 12px;font-size:14px;margin-bottom:12px}
+.rank{display:grid;gap:6px;margin:4px 0 18px}
+.ar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;background:transparent;color:var(--ink);text-align:left;padding:6px 8px;min-height:44px;border:2px solid transparent}
+.ar.sel{border-color:var(--hot)}
+.ar b{font-weight:600;font-size:15px}
+.ar span{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.ar span i{display:block;height:100%;background:var(--hot);border-radius:7px}
+.ar.lo span i{background:var(--soft);opacity:.5}
+.det{background:var(--opt);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.det h3{margin:0 0 6px;font-size:20px}
+.det p{margin:0 0 8px}
+ol{padding-left:22px;margin:6px 0 0}ol li{margin-bottom:6px}
+.hint{font-size:14px;color:var(--soft);margin:0 0 6px}
+.note{font-size:13px;color:var(--soft);margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.cta{font-weight:700;margin:0 0 12px}
+.lock{font-weight:600;margin:4px 0 0}
+.mail{background:var(--btn);color:#fff;border-radius:18px;padding:20px;margin:0 0 18px;display:grid;gap:6px}
+.mail h3{margin:0;font-size:22px;font-family:"Archivo Black",Archivo,sans-serif;font-weight:400}
+.mail p{margin:0 0 8px}
+.mail label{font-weight:600;font-size:15px}
+.mail input{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:2px solid transparent;padding:10px 14px;background:#fff;color:#0d1f33;margin-bottom:6px}
+.mail input:focus{outline:none;border-color:var(--hot)}
+.mail .go{background:var(--hot);color:#1d0d07;margin-top:4px}
+.mail .err{color:#fff;font-weight:700;margin:0;min-height:0}
+.mail .err:empty{display:none}
+.mail .fine{font-size:13px;opacity:.85;margin:0}
+.done{background:var(--opt);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.course{border-top:1px solid var(--line);padding-top:16px;margin-bottom:8px}
+.top{max-width:1140px;margin:0 auto;padding:16px max(16px,4vw) 0}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;min-height:44px}
+.brand img{height:36px;width:auto}
+/* body figure */
+.b{fill:var(--leg)}
+.kc{fill:var(--kc)}
+[data-z]{fill:var(--zone);transition:fill .25s}
+[data-z].focus{fill:var(--focus)}
+[data-z].lit{fill:var(--hot)}
+[data-z].pulse{animation:pz 1.1s ease-in-out infinite}
+@keyframes pz{50%{opacity:.55}}
+.lbl{font:700 15px Archivo,sans-serif;fill:#fff;stroke:var(--bg);stroke-width:5px;paint-order:stroke;stroke-linejoin:round;opacity:0;transition:opacity .25s;pointer-events:none}
+.lbl.lit{opacity:1}
+.side{font:600 13px Archivo,sans-serif;fill:#fff;opacity:.75}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0}.fig svg{max-height:36vh}}
+@media(prefers-reduced-motion:reduce){.step,[data-z].pulse{animation:none}.bar i,.opt,[data-z],.lbl{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/knee-ability-icon-white.png" alt="" onerror="this.remove()">Knee Ability</a></header>
+<main>
+  <div class="fig">
+    <svg id="body" viewBox="0 -14 410 466" role="img" aria-label="Front and back drawings of the lower body; the areas linked to your answers light up"></svg>
+    <p id="cap" aria-live="polite"></p>
+  </div>
+  <section class="card" id="card" aria-live="polite"></section>
+</main>
+
+<script>
+{
+// ───────── Edit these to make the quiz yours ─────────
+// kitFormId: the number in your Kit form's embed code, from https://app.kit.com/forms/THIS-NUMBER/subscriptions
+// kitField: the key of the Kit custom field that receives the person's focus areas
+// cta: a line shown above the course button. Leave "" to hide it.
+const CONFIG={
+  kitFormId:"",
+  kitField:"focus_areas",
+  cta:"DM me “FIX” or get the full program that got me out of knee pain:",
+  link:"/course",linkText:"Get the full program"};
+
+const AREAS={
+  feet:{name:"Feet & ankles",
+    why:"Your feet are your foundation. When they're weak or stiff, every step sends extra force straight up into your knees."},
+  tibs:{name:"Tibs",
+    why:"The tibialis muscles on the front of your shins absorb impact and control your knee over your foot. When they're weak, your knee soaks up the shock instead."},
+  tendon:{name:"Knee tendons",
+    why:"The tendons around your kneecap take the load every time you bend under weight: stairs, squats, landing a jump. Strong tendons handle that load without complaining."},
+  hips:{name:"Hips & groin",
+    why:"Your hips and inner thighs steer your knees. When they're weak or tight, the knee drifts and twists out of line with every step."},
+  glutes:{name:"Glutes",
+    why:"Your glutes stop your thigh from rolling inward and keep your pelvis level. When they're weak, the outside of your knee takes the strain."},
+  post:{name:"Posterior chain",
+    why:"Your hamstrings, calves and the whole back of your body pull on the knee every time you straighten it. When they're tight or weak, your knee pays for it."},
+  hams:{name:"Hamstrings",
+    why:"Your hamstrings run down the back of your thighs and cross the knee. When they're tight, they tug on the back of the knee every time you straighten your leg."},
+  back:{name:"Lower back",
+    why:"A strong lower back holds your pelvis in position so your legs line up properly underneath you. When it's weak, your knees end up compensating."}
+};
+
+// Each answer: [text, {area: points}]. focus = parts that glow while the question is on screen.
+const ALL={feet:1,tibs:1,tendon:1,hips:1,glutes:1,post:1,back:1};
+const Q=[
+ {q:"Where do you feel the knee pain most?",focus:["tendon"],o:[
+  ["Front of the knee, around the kneecap",{tendon:1,post:1}],
+  ["Inside of the knee",{hips:1}],
+  ["Outside of the knee",{glutes:1}],
+  ["Back of the knee",{post:1}]]},
+ {q:"When does it hurt the most?",focus:["tendon"],o:[
+  ["Going up or down stairs, or squatting",{tendon:1}],
+  ["During or after a long walk or run",{feet:1,tibs:1}],
+  ["When I stand up after sitting a while",{hips:1,back:1}],
+  ["When I twist, turn or change direction",{hips:1}]]},
+ {q:"What do you do most for exercise?",focus:[],o:[
+  ["Running or long walks",{tendon:1,tibs:1,feet:1}],
+  ["Gym and weight training",{post:1}],
+  ["Sports with jumping or quick changes of direction",{tibs:1,hips:1}],
+  ["Not much, I'm mostly on my feet day to day",ALL]]},
+ {q:"Does it hurt to kneel or keep your knees bent for a long time?",focus:["tendon"],o:[
+  ["Yes, at the front of the knee",{tendon:1,back:1}],
+  ["Yes, behind the knee",{post:1}],
+  ["No",{}]]},
+ {q:"What shoes do you wear most?",focus:["feet"],o:[
+  ["Flat, barefoot-style shoes",{}],
+  ["Trainers or running shoes with a raised heel, like most Nike or Adidas",{feet:1,tibs:1,hips:1}],
+  ["Flip-flops",{feet:1,tibs:1}]]},
+ {q:"Keeping your legs straight, how far can you reach toward your toes?",focus:["post","hams"],o:[
+  ["Palms on the floor",{}],
+  ["Fingertips touch my toes",{hams:1}],
+  ["Somewhere on my shins",{post:2}],
+  ["Barely past my knees",{post:3}]]},
+ {q:"How much of your day is spent sitting?",focus:["hips","back"],o:[
+  ["Under 4 hours",{}],
+  ["4 to 8 hours",{hips:1}],
+  ["More than 8 hours",{hips:1,back:1}]]},
+ {q:"Have you ever badly sprained an ankle?",focus:["feet"],o:[
+  ["Yes, more than once",{feet:2,tibs:1}],
+  ["Yes, once",{feet:1,tibs:1}],
+  ["No",{}]]},
+ {q:"Do you also get lower back pain?",focus:["back"],o:[
+  ["Yes, often",{hips:2}],
+  ["Sometimes",{hips:1,post:1}],
+  ["No",{}]]}
+];
+// ─────────────────────────────────────────────────────
+
+const $=i=>document.getElementById(i);
+const card=$("card"),svg=$("body");
+
+// Front view leg (person's right leg, on the viewer's left); mirrored for the other leg
+const frontLeg=`
+ <path class="b" d="M42 100 Q70 94 99 104 L95 250 Q98 300 89 378 L69 378 Q56 300 59 250 Q38 180 42 100Z"/>
+ <path data-z="hips" d="M42 100 Q70 94 99 104 L98 158 Q76 130 44 126Z"/>
+ <ellipse class="kc" cx="77" cy="250" rx="12" ry="13"/>
+ <rect data-z="tendon" x="71" y="263" width="12" height="22" rx="5"/>
+ <path data-z="tibs" d="M66 290 Q61 330 71 372 L78 372 Q71 330 75 292Z"/>
+ <path data-z="feet" d="M69 376 L89 376 Q92 398 96 410 Q98 422 86 424 L56 424 Q48 418 58 410 Q66 398 69 376Z"/>`;
+const backLeg=`
+ <path class="b" d="M42 100 Q70 94 99 104 L95 250 Q98 300 89 378 L69 378 Q56 300 59 250 Q38 180 42 100Z"/>
+ <ellipse data-z="glutes" cx="73" cy="114" rx="28" ry="27"/>
+ <path data-z="post hams" d="M46 140 Q72 148 97 140 L95 244 Q78 250 60 244 Q44 190 46 140Z"/>
+ <path data-z="post" d="M60 258 Q78 252 95 260 Q99 300 88 352 L72 352 Q55 300 60 258Z"/>
+ <path data-z="feet" d="M69 356 L89 356 L90 410 Q90 424 79 424 Q68 424 68 410Z"/>`;
+const lbl=(z,x,y,t)=>`<text class="lbl" data-l="${z}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+svg.innerHTML=`
+ <g>
+  <text class="side" x="100" y="-2" text-anchor="middle">Front</text>
+  <rect class="b" x="46" y="8" width="108" height="100" rx="26"/>
+  ${frontLeg}<g transform="translate(200 0) scale(-1 1)">${frontLeg}</g>
+ </g>
+ <g transform="translate(210 0)">
+  <text class="side" x="100" y="-2" text-anchor="middle">Back</text>
+  <rect class="b" x="46" y="8" width="108" height="100" rx="26"/>
+  <path data-z="back" d="M50 34 Q100 26 150 34 L152 94 Q100 86 48 94Z"/>
+  ${backLeg}<g transform="translate(200 0) scale(-1 1)">${backLeg}</g>
+ </g>
+ ${lbl("hips",100,70,"Hips &amp; groin")}${lbl("tendon",100,280,"Knee tendons")}${lbl("tibs",100,334,"Tibs")}${lbl("feet",100,446,"Feet &amp; ankles")}
+ ${lbl("feet",310,446,"Feet &amp; ankles")}${lbl("back",310,66,"Lower back")}${lbl("glutes",310,120,"Glutes")}${lbl("hams",310,196,"Hamstrings")}${lbl("post",310,312,"Posterior chain")}`;
+
+// Light up body parts: focus = soft glow, lit = coral with label
+function paint(focus=[],lit=[],pulse=false){
+  svg.querySelectorAll("[data-z]").forEach(e=>{
+    const z=e.dataset.z.split(" "),on=z.some(x=>lit.includes(x));
+    e.classList.toggle("focus",z.some(x=>focus.includes(x)));
+    e.classList.toggle("lit",on);
+    e.classList.toggle("pulse",pulse&&on);
+  });
+  svg.querySelectorAll("[data-l]").forEach(e=>e.classList.toggle("lit",lit.includes(e.dataset.l)));
+}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const names=zs=>zs.map(z=>AREAS[z].name).join(", ");
+
+let S={step:-1,ans:[],pick:null,sent:false};
+
+function intro(){
+  let k=0;const keys=Object.keys(AREAS);
+  paint([],[keys[0]]);
+  $("cap").textContent="Is your knee pain really coming from your knee?";
+  card.innerHTML=`<div class="step">
+    <h1>Your knee hurts. The cause might not be your knee.</h1>
+    <p class="lead">Answer ${Q.length} quick questions and find out which parts of your body to strengthen first. Watch the body light up as you go. Takes about a minute.</p>
+    <button class="go" id="start">Start the quiz</button>
+    <p class="note">For general fitness education, not a diagnosis.</p></div>`;
+  clearInterval(intro.t);
+  intro.t=setInterval(()=>{if(S.step!==-1)return clearInterval(intro.t);k=(k+1)%keys.length;paint([],[keys[k]])},1100);
+  $("start").onclick=()=>{S={step:0,ans:[],pick:null,sent:false};render()};
+}
+
+function question(){
+  const i=S.step,it=Q[i],sel=S.ans[i];
+  paint(it.focus,[]);
+  $("cap").textContent="Tap an answer to see what it points to";
+  card.innerHTML=`<div class="step">
+    <div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div>
+    <div class="count"><span>Question ${i+1} of ${Q.length}</span><span>${Math.round(i/Q.length*100)}%</span></div>
+    <h2>${it.q}</h2>
+    <div class="opts">${it.o.map((o,k)=>`<button class="opt${sel===k?" on":""}" data-k="${k}">${o[0]}</button>`).join("")}</div>
+    <div class="row">${i>0?`<button class="ghost" id="back">← Back</button>`:""}</div></div>`;
+  const zs=k=>Object.keys(it.o[k][1]);
+  const show=k=>{const z=zs(k);paint(it.focus,z);$("cap").textContent=z.length?"Points to: "+names(z):"Nice, nothing to work on here"};
+  const opts=card.querySelectorAll(".opt");
+  opts.forEach(b=>{
+    const k=+b.dataset.k;
+    b.onmouseenter=b.onfocus=()=>show(k);
+    b.onmouseleave=()=>{if(!b.disabled){paint(it.focus,[]);$("cap").textContent="Tap an answer to see what it points to"}};
+    b.onclick=()=>{
+      S.ans[i]=k;
+      opts.forEach(x=>{x.disabled=true;x.classList.toggle("on",x===b)});
+      show(k);paint(it.focus,zs(k),true);
+      setTimeout(()=>{S.step++;render()},matchMedia("(prefers-reduced-motion: reduce)").matches?300:900);
+    };
+  });
+  if(i>0)$("back").onclick=()=>{S.step--;render()};
+}
+
+function score(){
+  const t=Object.fromEntries(Object.keys(AREAS).map(a=>[a,0]));
+  S.ans.forEach((k,i)=>{const w=Q[i].o[k]?.[1]||{};for(const a in w)t[a]+=w[a]});
+  return Object.entries(t).sort((a,b)=>b[1]-a[1]);
+}
+
+function result(){
+  const r=score(),max=r[0][1]||1;
+  const top=r.filter(([,v])=>v>0).slice(0,3).map(([a])=>a);
+  if(!top.length){
+    paint([],[]);
+    $("cap").textContent="All clear";
+    card.innerHTML=`<div class="step"><span class="tag">Your result</span>
+      <h1>Your body looks well balanced</h1>
+      <p class="lead">None of your answers pointed to a weak link. If your knee still hurts, it's worth getting it checked by a professional.</p>
+      ${CONFIG.cta?`<p class="cta">${CONFIG.cta}</p>`:""}${CONFIG.link?`<p><a class="go link" href="${CONFIG.link}">${CONFIG.linkText} →</a></p>`:""}
+      <button class="ghost" id="again">Retake quiz</button></div>`;
+    $("again").onclick=()=>{S={step:-1,ans:[],pick:null,sent:false};render()};
+    return;
+  }
+  const pick=top.includes(S.pick)?S.pick:top[0],A=AREAS[pick];
+  paint([],pick===top[0]?top:[pick],true);
+  $("cap").textContent=pick===top[0]?"Your focus areas: "+names(top):A.name;
+  const share=`My knee pain quiz result: I need to work on ${names(top)}.`;
+  card.innerHTML=`<div class="step">
+    <span class="tag">Your result</span>
+    <h1>Start with your ${AREAS[top[0]].name.toLowerCase()}</h1>
+    <p class="hint">Your weak links, strongest first. Tap one to learn more.</p>
+    <div class="rank">${r.filter(([,v])=>v>0).map(([a,v])=>`<button class="ar${a===pick?" sel":""}${top.includes(a)?"":" lo"}" data-a="${a}"><b>${AREAS[a].name}</b><span><i style="width:${v/max*100}%"></i></span></button>`).join("")}</div>
+    <div class="det">
+      <h3>${A.name}</h3>
+      <p>${A.why}</p>
+      <p class="lock">${S.sent?`Your ${A.name.toLowerCase()} exercises are in your inbox.`:`Your ${A.name.toLowerCase()} exercises are ready. Enter your email below to get them.`}</p>
+    </div>
+    ${S.sent?`<div class="done"><strong>Check your inbox${S.name?", "+esc(S.name):""}!</strong> Your results and exercises are on their way.</div>`:`
+    <form class="mail" id="mail" novalidate>
+      <h3>Get your exercises</h3>
+      <p>Enter your email and I'll send your full results, with the exact exercises for ${names(top).replace(/, ([^,]*)$/," and $1")}.</p>
+      <label for="fn">First name</label>
+      <input id="fn" name="fn" autocomplete="given-name" required>
+      <label for="em">Email</label>
+      <input id="em" name="em" type="email" autocomplete="email" inputmode="email" required>
+      <input id="co" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <button class="go" id="send" type="submit">Send me my results</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="fine">You'll also get my emails about fixing knee pain. Unsubscribe anytime.</p>
+    </form>`}
+    <div class="course">${CONFIG.cta?`<p class="cta">${CONFIG.cta}</p>`:""}${CONFIG.link?`<a class="go link" href="${CONFIG.link}">${CONFIG.linkText} →</a>`:""}</div>
+    <div class="row">
+      <button class="ghost" id="copy">Copy my result</button>
+      <button class="ghost" id="again">Retake quiz</button>
+    </div>
+    <p class="note">This quiz is for general fitness education and isn't a diagnosis. Stop any exercise that makes the pain sharper. See a doctor or physical therapist if your knee is swollen, locks or gives way, if the pain started after a fall or twist, or if it wakes you at night.</p></div>`;
+  card.querySelectorAll(".ar").forEach(b=>b.onclick=()=>{S.pick=b.dataset.a;result()});
+  $("again").onclick=()=>{S={step:-1,ans:[],pick:null,sent:false};render()};
+  $("mail")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const fn=$("fn").value.trim(),em=$("em").value.trim(),err=$("err"),btn=$("send");
+    if(!fn)return err.textContent="Please enter your first name.",$("fn").focus();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err.textContent="Please enter a valid email address.",$("em").focus();
+    if(!CONFIG.kitFormId)return err.textContent="Email signup isn't connected yet.";
+    err.textContent="";btn.disabled=true;btn.textContent="Sending…";
+    if($("co").value.trim())return S.sent=true,S.name=fn,result(); // spam trap
+    const fd=new URLSearchParams();
+    fd.set("email_address",em);
+    fd.set("fields[first_name]",fn);
+    fd.set("fields["+CONFIG.kitField+"]",names(top));
+    try{
+      const res=await fetch("https://app.kit.com/forms/"+encodeURIComponent(CONFIG.kitFormId)+"/subscriptions",{method:"POST",body:fd,headers:{Accept:"application/json"}});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||data.status!=="success")throw new Error(res.status);
+      S.sent=true;S.name=fn;result();
+    }catch{
+      btn.disabled=false;btn.textContent="Send me my results";
+      err.textContent="Something went wrong sending that. Please try again.";
+    }
+  });
+  $("copy").onclick=async e=>{
+    try{await navigator.clipboard.writeText(share);e.target.textContent="Copied!"}
+    catch{e.target.textContent="Couldn't copy"}
+  };
+}
+
+function render(){
+  if(S.step<0)intro();
+  else if(S.step>=Q.length)result();
+  else question();
+}
+
+function start(d){if(d&&Array.isArray(d.ans))S={step:d.step??-1,ans:d.ans,pick:d.pick??null,sent:!!d.sent,name:d.name||""};render()}
+start({});
+}
+</script>
+</body>
+</html>
