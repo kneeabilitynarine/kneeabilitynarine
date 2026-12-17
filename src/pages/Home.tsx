@@ -472,6 +472,29 @@ export default function Home() {
         </div>
       </motion.section>
 
+      {/* Knee pain quiz — plain <a>: /quiz is a standalone page, not a React route */}
+      <section className="py-20 md:py-24 px-6 md:px-12">
+        <div className="max-w-3xl mx-auto text-center rounded-3xl bg-green-brand-50 border border-green-brand/15 px-6 py-14 md:px-12">
+          <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">
+            Free knee pain quiz
+          </p>
+          <h2 className="text-3xl md:text-5xl font-serif leading-tight text-slate-900 mb-6">
+            Not sure why your knee hurts?{" "}
+            <span className="italic text-green-brand">Take my 1-minute quiz.</span>
+          </h2>
+          <p className="text-lg md:text-xl text-slate-700 font-normal leading-relaxed mb-10 max-w-xl mx-auto">
+            Answer 9 quick questions and find out which part of your body to work on first.
+          </p>
+          <a
+            href="/quiz"
+            className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-green-brand text-white text-lg font-medium hover:bg-green-brand-dark transition-all hover:scale-105 shadow-xl shadow-green-brand/25"
+          >
+            Take the Quiz
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </a>
+        </div>
+      </section>
+
       {/* STEP 3 · Provide the solution — the Ground-Up Method */}
       <section className="relative py-24 md:py-32 px-6 md:px-12 overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(50%_50%_at_50%_0%,rgba(22,160,124,0.06)_0%,transparent_70%)]" />

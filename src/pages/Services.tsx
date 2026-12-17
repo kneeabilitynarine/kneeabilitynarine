@@ -451,6 +451,13 @@ export default function Services() {
               Book Your Free Call
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
+            <p className="mt-12 text-slate-700 leading-relaxed max-w-xl mx-auto">
+              Not ready for 1:1 coaching, or not near Burbank? Start on your own with my{" "}
+              <Link to="/course" className="text-green-brand font-medium underline underline-offset-4 hover:text-green-brand-dark">
+                Stubborn Knee Pain Fix Course
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
