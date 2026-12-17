@@ -170,12 +170,12 @@ const Q=[
   ["Flat, barefoot-style shoes",{}],
   ["Trainers or running shoes with a raised heel, like most Nike or Adidas",{feet:1,tibs:1,hips:1}],
   ["Flip-flops",{feet:1,tibs:1}]]},
- {q:"Keeping your legs straight, how far can you reach toward your toes?",focus:["post"],o:[
+ {q:"Keeping your legs straight, how far can you reach toward your toes?",mob:true,focus:["post"],o:[
   ["Palms on the floor",{}],
   ["Fingertips touch my toes",{post:1}],
   ["Somewhere on my shins",{post:2}],
   ["Barely past my knees",{post:3}]]},
- {q:"Do you feel tightness or discomfort in any of these areas?",multi:true,focus:["post"],o:[
+ {q:"Do you feel tightness or discomfort in any of these areas?",multi:true,mob:true,focus:["post"],o:[
   ["Calves",{post:2}],
   ["Behind the knee",{post:2}],
   ["Hamstrings",{post:2}],
@@ -444,6 +444,8 @@ function result(){
     fd.set("email_address",em);
     fd.set("fields[first_name]",fn);
     fd.set("fields["+CONFIG.kitField+"]",AREAS[top[0]].name);
+    // "yes" if a mobility question (toe touch, tightness) scored any points
+    fd.set("fields[mobility]",Q.some((q,i)=>q.mob&&[].concat(S.ans[i]??[]).some(k=>Object.keys(q.o[k]?.[1]||{}).length))?"yes":"no");
     try{
       const res=await fetch("https://app.kit.com/forms/"+encodeURIComponent(CONFIG.kitFormId)+"/subscriptions",{method:"POST",body:fd,headers:{Accept:"application/json"}});
       const data=await res.json().catch(()=>({}));
