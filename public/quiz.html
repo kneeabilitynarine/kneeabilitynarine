@@ -24,7 +24,10 @@ h1{font-size:clamp(30px,4.6vw,48px)}
 h2{font-size:clamp(22px,3.2vw,32px)}
 .fig{color:#fff;text-align:center}
 @media(min-width:761px){.fig{position:sticky;top:16px;align-self:start}}
-.fig svg{width:100%;max-height:76vh;display:block;margin:0 auto;overflow:visible}
+.sex{display:inline-flex;gap:4px;background:rgba(0,0,0,.15);border-radius:99px;padding:4px;margin-bottom:10px}
+.sex button{min-height:40px;padding:0 18px;border-radius:99px;background:transparent;color:#fff;font-weight:600;font-size:15px}
+.sex button[aria-pressed=true]{background:#fff;color:#0d1f33}
+.fig svg{width:100%;max-height:72vh;display:block;margin:0 auto;overflow:visible}
 #cap{margin:10px 0 0;font-weight:700;font-size:17px;min-height:1.6em}
 .card{background:var(--card);border-radius:24px;padding:clamp(20px,4vw,40px);box-shadow:0 24px 60px rgba(13,31,51,.3)}
 .lead{color:var(--soft);font-size:17px;margin:0 0 20px}
@@ -76,9 +79,10 @@ ol{padding-left:22px;margin:6px 0 0}ol li{margin-bottom:6px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;min-height:44px}
 .brand img{height:36px;width:auto}
 /* body figure */
-.b{fill:var(--leg)}
-.kc{fill:var(--kc)}
-[data-z]{fill:var(--zone);transition:fill .25s}
+.b{fill:#f0c4a2;stroke:#d9a07c;stroke-width:1.2}
+.top{fill:#16324f}.tee{fill:#f4f7f6;stroke:#d5e0dc;stroke-width:1.2}.shorts{fill:#16324f}
+.hair{fill:#3b2a20}
+[data-z]{fill:transparent;transition:fill .25s}
 [data-z].focus{fill:var(--focus)}
 [data-z].lit{fill:var(--hot)}
 [data-z].pulse{animation:pz 1.1s ease-in-out infinite}
@@ -86,7 +90,7 @@ ol{padding-left:22px;margin:6px 0 0}ol li{margin-bottom:6px}
 #scan{opacity:0;pointer-events:none}
 #scan.go{animation:sc .7s ease-in-out}
 #scan.loop{animation:sc 1.1s ease-in-out infinite}
-@keyframes sc{0%{opacity:1;transform:translateY(0)}90%{opacity:1}100%{opacity:0;transform:translateY(520px)}}
+@keyframes sc{0%{opacity:1;transform:translateY(0)}90%{opacity:1}100%{opacity:0;transform:translateY(740px)}}
 .opt.on::after{content:"✓";float:right;font-weight:700;color:var(--hot);animation:pop .3s ease}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 .opt.on{animation:tap .3s ease}
@@ -94,7 +98,7 @@ ol{padding-left:22px;margin:6px 0 0}ol li{margin-bottom:6px}
 .lbl{font:700 15px Archivo,sans-serif;fill:#fff;stroke:var(--bg);stroke-width:5px;paint-order:stroke;stroke-linejoin:round;opacity:0;transition:opacity .25s;pointer-events:none}
 .lbl.lit{opacity:1}
 .side{font:600 13px Archivo,sans-serif;fill:#fff;opacity:.75}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0}.fig svg{max-height:36vh}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0}.fig svg{max-height:34vh}}
 @media(prefers-reduced-motion:reduce){.step,[data-z].pulse,#scan,.opt.on,.opt.on::after{animation:none!important}.bar i,.opt,[data-z],.lbl{transition:none}}
 </style>
 </head>
@@ -102,7 +106,8 @@ ol{padding-left:22px;margin:6px 0 0}ol li{margin-bottom:6px}
 <header class="top"><a class="brand" href="/"><img src="/knee-ability-icon-white.png" alt="" onerror="this.remove()">Knee Ability</a></header>
 <main>
   <div class="fig">
-    <svg id="body" viewBox="0 -14 410 466" role="img" aria-label="Front and back drawings of the lower body; the areas linked to your answers light up"></svg>
+    <div class="sex" role="group" aria-label="Show the body as"><button type="button" data-g="f">Female</button><button type="button" data-g="m">Male</button></div>
+    <svg id="body" viewBox="0 -215 410 667" role="img" aria-label="Front and back drawings of a person; the body areas in your result light up"></svg>
     <p id="cap" aria-live="polite"></p>
   </div>
   <section class="card" id="card" aria-live="polite"></section>
@@ -188,40 +193,59 @@ const Q=[
 const $=i=>document.getElementById(i);
 const card=$("card"),svg=$("body");
 
-// Front view leg (person's right leg, on the viewer's left); mirrored for the other leg
-const frontLeg=`
- <path class="b" d="M42 100 Q70 94 99 104 L95 250 Q98 300 89 378 L69 378 Q56 300 59 250 Q38 180 42 100Z"/>
- <path data-z="hips" d="M42 100 Q70 94 99 104 L98 158 Q76 130 44 126Z"/>
- <ellipse class="kc" cx="77" cy="250" rx="12" ry="13"/>
- <rect data-z="tendon" x="71" y="263" width="12" height="22" rx="5"/>
- <path data-z="tibs" d="M66 290 Q61 330 71 372 L78 372 Q71 330 75 292Z"/>
- <path data-z="feet" d="M69 376 L89 376 Q92 398 96 410 Q98 422 86 424 L56 424 Q48 418 58 410 Q66 398 69 376Z"/>`;
-const backLeg=`
- <path class="b" d="M42 100 Q70 94 99 104 L95 250 Q98 300 89 378 L69 378 Q56 300 59 250 Q38 180 42 100Z"/>
- <ellipse data-z="glutes" cx="73" cy="114" rx="28" ry="27"/>
- <path data-z="post hams" d="M46 140 Q72 148 97 140 L95 244 Q78 250 60 244 Q44 190 46 140Z"/>
- <path data-z="post" d="M60 258 Q78 252 95 260 Q99 300 88 352 L72 352 Q55 300 60 258Z"/>
- <path data-z="feet" d="M69 356 L89 356 L90 410 Q90 424 79 424 Q68 424 68 410Z"/>`;
+// People drawn front and back (center x=100, floor y=424). Right half is mirrored.
+const M=x=>`<g transform="translate(200 0) scale(-1 1)">${x}</g>`;
+const both=x=>x+M(x);
+const LEG="M42 100 Q70 94 99 104 L95 250 Q98 300 89 378 L69 378 Q56 300 59 250 Q38 180 42 100Z";
+const FOOT_F="M69 376 L89 376 Q92 398 96 410 Q98 422 86 424 L56 424 Q48 418 58 410 Q66 398 69 376Z";
+const FOOT_B="M69 356 L89 356 L90 410 Q90 424 79 424 Q68 424 68 410Z";
+const P={
+ f:{arm:"M56 -100 Q44 -98 41 -82 L34 -6 Q31 40 34 78 L44 79 Q45 40 47 -4 L57 -60Z",hand:[39,90,6.5,11],
+    torso:"M66 -112 Q100 -116 134 -112 Q146 -108 146 -94 L140 -48 Q134 -20 135 6 Q148 50 158 100 L42 100 Q52 50 65 6 Q66 -20 60 -48 L54 -94 Q54 -108 66 -112Z",
+    neck:[92,16],head:[21,26],
+    top:"M60 -100 Q100 -92 140 -100 L144 -86 L138 -46 Q100 -40 62 -46 L56 -86Z",
+    shorts:"M43 84 Q100 78 157 84 L159 152 Q130 158 104 154 L100 132 L96 154 Q70 158 41 152Z",
+    hairF:"M78 -158 Q76 -186 100 -186 Q124 -186 122 -158 Q124 -130 120 -110 L113 -112 Q117 -140 116 -160 Q108 -172 100 -172 Q92 -172 84 -160 Q83 -140 87 -112 L80 -110 Q76 -130 78 -158Z",
+    hairB:"M78 -158 Q76 -186 100 -186 Q124 -186 122 -158 Q126 -128 122 -106 Q100 -98 78 -106 Q74 -128 78 -158Z"},
+ m:{arm:"M50 -102 Q36 -100 33 -82 L26 -6 Q23 40 27 78 L39 79 Q40 40 42 -4 L54 -56Z",hand:[33,90,7.5,12],
+    torso:"M62 -114 Q100 -118 138 -114 Q154 -110 154 -94 L146 -48 Q140 -10 140 20 Q146 60 156 100 L44 100 Q54 60 60 20 Q60 -10 54 -48 L46 -94 Q46 -110 62 -114Z",
+    neck:[90,20],head:[22,26],
+    top:"M62 -114 Q100 -106 138 -114 Q154 -110 156 -94 L166 -58 L149 -50 L145 -62 L142 -20 Q140 20 143 62 L57 62 Q60 20 58 -20 L55 -62 L51 -50 L34 -58 L44 -94 Q46 -110 62 -114Z",
+    shorts:"M45 56 Q100 50 155 56 L160 162 Q130 168 104 164 L100 138 L96 164 Q70 168 40 162Z",
+    hairF:"M78 -154 Q76 -184 100 -184 Q124 -184 122 -154 Q118 -168 100 -168 Q84 -168 78 -154Z",
+    hairB:"M78 -154 Q76 -184 100 -184 Q124 -184 122 -154 Q122 -136 116 -132 L84 -132 Q78 -136 78 -154Z"}
+};
+function person(g,back){
+  const d=P[g],[nx,nw]=d.neck,[hx,hy]=d.head,[ax,ay,arx,ary]=d.hand;
+  const skin=both(`<path class="b" d="${d.arm}"/><ellipse class="b" cx="${ax}" cy="${ay}" rx="${arx}" ry="${ary}"/><path class="b" d="${LEG}"/><path class="b" d="${back?FOOT_B:FOOT_F}"/>`)
+    +`<path class="b" d="${d.torso}"/><rect class="b" x="${nx}" y="-130" width="${nw}" height="24"/>`
+    +both(`<ellipse class="b" cx="${100-hx-2}" cy="-150" rx="4" ry="7"/>`)
+    +`<ellipse class="b" cx="100" cy="-152" rx="${hx}" ry="${hy}"/>`;
+  const clothes=`<path class="top${g==="m"?" tee":""}" d="${d.top}"/><path class="shorts" d="${d.shorts}"/>`
+    +(g==="m"&&!back?`<path class="b" d="M89 -113 Q100 -100 111 -113Z"/>`:"");
+  const hair=`<path class="hair" d="${back?d.hairB:d.hairF}"/>`;
+  const zones=back
+    ?`<path data-z="back" d="M50 34 Q100 26 150 34 L152 94 Q100 86 48 94Z"/>`+both(`<ellipse data-z="glutes" cx="73" cy="114" rx="28" ry="27"/><path data-z="post hams" d="M46 140 Q72 148 97 140 L95 244 Q78 250 60 244 Q44 190 46 140Z"/><path data-z="post" d="M60 258 Q78 252 95 260 Q99 300 88 352 L72 352 Q55 300 60 258Z"/><path data-z="feet" d="${FOOT_B}"/>`)
+    :both(`<path data-z="hips" d="M42 100 Q70 94 99 104 L98 158 Q76 130 44 126Z"/><rect data-z="tendon" x="71" y="263" width="12" height="22" rx="5"/><path data-z="tibs" d="M66 290 Q61 330 71 372 L78 372 Q71 330 75 292Z"/><path data-z="feet" d="${FOOT_F}"/>`);
+  return `<ellipse cx="100" cy="428" rx="70" ry="7" fill="rgba(0,30,40,.18)"/>`+skin+clothes+hair+zones;
+}
 const lbl=(z,x,y,t)=>`<text class="lbl" data-l="${z}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
-svg.innerHTML=`
- <g>
-  <text class="side" x="100" y="-2" text-anchor="middle">Front</text>
-  <rect class="b" x="46" y="8" width="108" height="100" rx="26"/>
-  ${frontLeg}<g transform="translate(200 0) scale(-1 1)">${frontLeg}</g>
- </g>
- <g transform="translate(210 0)">
-  <text class="side" x="100" y="-2" text-anchor="middle">Back</text>
-  <rect class="b" x="46" y="8" width="108" height="100" rx="26"/>
-  <path data-z="back" d="M50 34 Q100 26 150 34 L152 94 Q100 86 48 94Z"/>
-  ${backLeg}<g transform="translate(200 0) scale(-1 1)">${backLeg}</g>
- </g>
- ${lbl("hips",100,70,"Hips &amp; groin")}${lbl("tendon",100,280,"Knee tendons")}${lbl("tibs",100,334,"Tibs")}${lbl("feet",100,446,"Feet &amp; ankles")}
+let last=[[],[],false];
+function draw(g){
+  svg.innerHTML=`
+ <g><text class="side" x="100" y="-198" text-anchor="middle">Front</text>${person(g,false)}</g>
+ <g transform="translate(210 0)"><text class="side" x="100" y="-198" text-anchor="middle">Back</text>${person(g,true)}</g>
+ ${lbl("hips",100,176,"Hips &amp; groin")}${lbl("tendon",100,280,"Knee tendons")}${lbl("tibs",100,334,"Tibs")}${lbl("feet",100,446,"Feet &amp; ankles")}
  ${lbl("feet",310,446,"Feet &amp; ankles")}${lbl("back",310,66,"Lower back")}${lbl("glutes",310,120,"Glutes")}${lbl("hams",310,196,"Hamstrings")}${lbl("post",310,312,"Posterior chain")}
  <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs>
- <rect id="scan" x="20" y="-60" width="370" height="60" fill="url(#sg)" rx="4"/>`;
+ <rect id="scan" x="20" y="-280" width="370" height="60" fill="url(#sg)" rx="4"/>`;
+  document.querySelectorAll(".sex button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===g));
+  paint(...last);
+}
 
 // Light up body parts: focus = soft glow, lit = coral with label
 function paint(focus=[],lit=[],pulse=false){
+  last=[focus,lit,pulse];
   svg.querySelectorAll("[data-z]").forEach(e=>{
     const z=e.dataset.z.split(" "),on=z.some(x=>lit.includes(x));
     e.classList.toggle("focus",z.some(x=>focus.includes(x)));
@@ -232,6 +256,10 @@ function paint(focus=[],lit=[],pulse=false){
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let G="f";
+try{G=localStorage.getItem("kq-body")||"f"}catch{}
+draw(G);
+document.querySelectorAll(".sex button").forEach(b=>b.onclick=()=>{G=b.dataset.g;try{localStorage.setItem("kq-body",G)}catch{};draw(G)});
 const names=zs=>zs.map(z=>AREAS[z].name).join(", ");
 
 let S={step:-1,ans:[],pick:null,sent:false};
