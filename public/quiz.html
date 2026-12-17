@@ -118,11 +118,11 @@ ol{padding-left:22px;margin:6px 0 0}ol li{margin-bottom:6px}
 {
 // ───────── Edit these to make the quiz yours ─────────
 // kitFormId: the number in your Kit form's embed code, from https://app.kit.com/forms/THIS-NUMBER/subscriptions
-// kitField: the key of the Kit custom field that receives the person's focus areas
+// kitField: the key of the Kit custom field that receives the person's top area
 // cta: a line shown above the course button. Leave "" to hide it.
 const CONFIG={
   kitFormId:"",
-  kitField:"focus_areas",
+  kitField:"top_area",
   cta:"DM me “FIX” or get the full program that got me out of knee pain:",
   link:"/course",linkText:"Get the full program"};
 
@@ -386,12 +386,12 @@ function result(){
     <div class="det">
       <h3>${A.name}</h3>
       <p>${A.why}</p>
-      <p class="lock">${S.sent?`Your ${A.name.toLowerCase()} exercises are in your inbox.`:`Your ${A.name.toLowerCase()} exercises are ready. Enter your email below to get them.`}</p>
+      ${pick===top[0]?`<p class="lock">${S.sent?"The exercises for this area are in your inbox.":"This is your top area. Enter your email below and I'll send you the exercises to start with."}</p>`:""}
     </div>
-    ${S.sent?`<div class="done"><strong>Check your inbox${S.name?", "+esc(S.name):""}!</strong> Your results and exercises are on their way.</div>`:`
+    ${S.sent?`<div class="done"><strong>Check your inbox${S.name?", "+esc(S.name):""}!</strong> Your exercises for your ${AREAS[top[0]].name.toLowerCase()} are on their way.</div>`:`
     <form class="mail" id="mail" novalidate>
       <h3>Get your exercises</h3>
-      <p>Enter your email and I'll send your full results, with the exact exercises for ${names(top).replace(/, ([^,]*)$/," and $1")}.</p>
+      <p>Enter your email and I'll send you which exercises to do for your top area: your ${AREAS[top[0]].name.toLowerCase()}.</p>
       <label for="fn">First name</label>
       <input id="fn" name="fn" autocomplete="given-name" required>
       <label for="em">Email</label>
@@ -420,7 +420,7 @@ function result(){
     const fd=new URLSearchParams();
     fd.set("email_address",em);
     fd.set("fields[first_name]",fn);
-    fd.set("fields["+CONFIG.kitField+"]",names(top));
+    fd.set("fields["+CONFIG.kitField+"]",AREAS[top[0]].name);
     try{
       const res=await fetch("https://app.kit.com/forms/"+encodeURIComponent(CONFIG.kitFormId)+"/subscriptions",{method:"POST",body:fd,headers:{Accept:"application/json"}});
       const data=await res.json().catch(()=>({}));
