@@ -41,9 +41,9 @@ import { graph, localBusinessSchema, personSchema } from "../lib/schema";
    Her 1:1 price is on her SamCart page but must NOT be shown here; the
    FOUNDING_VALUE line is used instead.
 
-   UNLISTED ON PURPOSE. This page is its own link to send people, not part
-   of the website: noindex, excluded from sitemap.xml, and nothing on the
-   site links here. Keep it that way unless Narine asks.
+   Not in the site menu, but open to Google and in sitemap.xml since
+   December 2026, when Narine asked for it to be findable. The Services page
+   links here as the do-it-yourself option.
 
    No guarantee or refund terms are claimed: they're unconfirmed.
    ───────────────────────────────────────────────────────────────────────── */
@@ -502,7 +502,6 @@ export default function Course() {
         description={`Narine's self-paced course: 12 weeks, 36 workouts, built on the same method she uses with her 1:1 clients, with worksheets to track your progress. ${COURSE_PRICE}.`}
         path="/course"
         schema={graph(localBusinessSchema(), personSchema(), FAQ_SCHEMA)}
-        noindex
       />
 
       {/* STEP 1 · Hero */}
