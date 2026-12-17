@@ -145,7 +145,6 @@ const AREAS={
 };
 
 // Each answer: [text, {area: points}]. focus = parts that glow while the question is on screen.
-const ALL={feet:1,tibs:1,tendon:1,hips:1,glutes:1,post:1,back:1};
 const Q=[
  {q:"Where do you feel the knee pain most?",focus:["tendon"],o:[
   ["Front of the knee, around the kneecap",{tendon:1,post:1}],
@@ -154,14 +153,9 @@ const Q=[
   ["Back of the knee",{post:1}]]},
  {q:"When does it hurt the most?",focus:["tendon"],o:[
   ["Going up or down stairs, or squatting",{tendon:1}],
-  ["During or after a long walk or run",{feet:1,tibs:1}],
+  ["During or after a long walk or run",{feet:1,tibs:1,hips:1}],
   ["When I stand up after sitting a while",{hips:1,back:1}],
   ["When I twist, turn or change direction",{hips:1}]]},
- {q:"What do you do most for exercise?",focus:[],o:[
-  ["Running or long walks",{tendon:1,tibs:1,feet:1,post:1}],
-  ["Gym and weight training",{post:1}],
-  ["Sports with jumping or quick changes of direction",{hips:1,post:1}],
-  ["Not much, I'm mostly on my feet day to day",ALL]]},
  {q:"Does it hurt to kneel or keep your knees bent for a long time?",focus:["tendon"],o:[
   ["Yes, at the front of the knee",{tendon:1,back:1}],
   ["Yes, behind the knee",{post:1}],
