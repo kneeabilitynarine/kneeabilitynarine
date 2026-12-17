@@ -23,6 +23,7 @@ h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;margin:0 0
 h1{font-size:clamp(30px,4.6vw,48px)}
 h2{font-size:clamp(22px,3.2vw,32px)}
 .fig{color:#fff;text-align:center}
+@media(min-width:761px){.fig{position:sticky;top:16px;align-self:start}}
 .fig svg{width:100%;max-height:76vh;display:block;margin:0 auto;overflow:visible}
 #cap{margin:10px 0 0;font-weight:700;font-size:17px;min-height:1.6em}
 .card{background:var(--card);border-radius:24px;padding:clamp(20px,4vw,40px);box-shadow:0 24px 60px rgba(13,31,51,.3)}
@@ -82,11 +83,19 @@ ol{padding-left:22px;margin:6px 0 0}ol li{margin-bottom:6px}
 [data-z].lit{fill:var(--hot)}
 [data-z].pulse{animation:pz 1.1s ease-in-out infinite}
 @keyframes pz{50%{opacity:.55}}
+#scan{opacity:0;pointer-events:none}
+#scan.go{animation:sc .7s ease-in-out}
+#scan.loop{animation:sc 1.1s ease-in-out infinite}
+@keyframes sc{0%{opacity:1;transform:translateY(0)}90%{opacity:1}100%{opacity:0;transform:translateY(520px)}}
+.opt.on::after{content:"✓";float:right;font-weight:700;color:var(--hot);animation:pop .3s ease}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.opt.on{animation:tap .3s ease}
+@keyframes tap{50%{transform:scale(.97)}}
 .lbl{font:700 15px Archivo,sans-serif;fill:#fff;stroke:var(--bg);stroke-width:5px;paint-order:stroke;stroke-linejoin:round;opacity:0;transition:opacity .25s;pointer-events:none}
 .lbl.lit{opacity:1}
 .side{font:600 13px Archivo,sans-serif;fill:#fff;opacity:.75}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0}.fig svg{max-height:36vh}}
-@media(prefers-reduced-motion:reduce){.step,[data-z].pulse{animation:none}.bar i,.opt,[data-z],.lbl{transition:none}}
+@media(prefers-reduced-motion:reduce){.step,[data-z].pulse,#scan,.opt.on,.opt.on::after{animation:none!important}.bar i,.opt,[data-z],.lbl{transition:none}}
 </style>
 </head>
 <body>
@@ -207,7 +216,9 @@ svg.innerHTML=`
   ${backLeg}<g transform="translate(200 0) scale(-1 1)">${backLeg}</g>
  </g>
  ${lbl("hips",100,70,"Hips &amp; groin")}${lbl("tendon",100,280,"Knee tendons")}${lbl("tibs",100,334,"Tibs")}${lbl("feet",100,446,"Feet &amp; ankles")}
- ${lbl("feet",310,446,"Feet &amp; ankles")}${lbl("back",310,66,"Lower back")}${lbl("glutes",310,120,"Glutes")}${lbl("hams",310,196,"Hamstrings")}${lbl("post",310,312,"Posterior chain")}`;
+ ${lbl("feet",310,446,"Feet &amp; ankles")}${lbl("back",310,66,"Lower back")}${lbl("glutes",310,120,"Glutes")}${lbl("hams",310,196,"Hamstrings")}${lbl("post",310,312,"Posterior chain")}
+ <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs>
+ <rect id="scan" x="20" y="-60" width="370" height="60" fill="url(#sg)" rx="4"/>`;
 
 // Light up body parts: focus = soft glow, lit = coral with label
 function paint(focus=[],lit=[],pulse=false){
@@ -220,6 +231,7 @@ function paint(focus=[],lit=[],pulse=false){
   svg.querySelectorAll("[data-l]").forEach(e=>e.classList.toggle("lit",lit.includes(e.dataset.l)));
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const names=zs=>zs.map(z=>AREAS[z].name).join(", ");
 
 let S={step:-1,ans:[],pick:null,sent:false};
@@ -238,31 +250,43 @@ function intro(){
   $("start").onclick=()=>{S={step:0,ans:[],pick:null,sent:false};render()};
 }
 
+function scan(loop){
+  const r=$("scan");r.classList.remove("go","loop");void r.getBBox();r.classList.add(loop?"loop":"go");
+}
+
 function question(){
   const i=S.step,it=Q[i],sel=S.ans[i];
-  paint(it.focus,[]);
-  $("cap").textContent="Tap an answer to see what it points to";
+  paint([],[]);
+  $("cap").textContent=i?`Mapping your knees: ${i} of ${Q.length} answers in`:"Let's map out where your knee pain is coming from";
   card.innerHTML=`<div class="step">
     <div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div>
     <div class="count"><span>Question ${i+1} of ${Q.length}</span><span>${Math.round(i/Q.length*100)}%</span></div>
     <h2>${it.q}</h2>
     <div class="opts">${it.o.map((o,k)=>`<button class="opt${sel===k?" on":""}" data-k="${k}">${o[0]}</button>`).join("")}</div>
     <div class="row">${i>0?`<button class="ghost" id="back">← Back</button>`:""}</div></div>`;
-  const zs=k=>Object.keys(it.o[k][1]);
-  const show=k=>{const z=zs(k);paint(it.focus,z);$("cap").textContent=z.length?"Points to: "+names(z):"Nice, nothing to work on here"};
   const opts=card.querySelectorAll(".opt");
   opts.forEach(b=>{
-    const k=+b.dataset.k;
-    b.onmouseenter=b.onfocus=()=>show(k);
-    b.onmouseleave=()=>{if(!b.disabled){paint(it.focus,[]);$("cap").textContent="Tap an answer to see what it points to"}};
     b.onclick=()=>{
-      S.ans[i]=k;
+      S.ans[i]=+b.dataset.k;
       opts.forEach(x=>{x.disabled=true;x.classList.toggle("on",x===b)});
-      show(k);paint(it.focus,zs(k),true);
-      setTimeout(()=>{S.step++;render()},matchMedia("(prefers-reduced-motion: reduce)").matches?300:900);
+      scan();
+      $("cap").textContent=`Mapping your knees: ${i+1} of ${Q.length} answers in`;
+      const last=i===Q.length-1;
+      setTimeout(()=>{last?analyzing():(S.step++,render())},REDUCED?250:700);
     };
   });
   if(i>0)$("back").onclick=()=>{S.step--;render()};
+}
+
+function analyzing(){
+  paint([],[]);scan(true);
+  $("cap").textContent="Finding your weak links…";
+  card.innerHTML=`<div class="step">
+    <h2>Analyzing your answers…</h2>
+    <p class="lead">Checking your feet, shins, knees, hips and back to see where your knee pain is really coming from.</p>
+    <div class="bar"><i id="ab" style="width:0"></i></div></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$("ab");b.style.transition=`width ${REDUCED?0.3:2.2}s linear`;b.style.width="100%"}));
+  setTimeout(()=>{$("scan").classList.remove("loop");S.step=Q.length;S.reveal=true;render()},REDUCED?400:2400);
 }
 
 function score(){
@@ -286,7 +310,10 @@ function result(){
     return;
   }
   const pick=top.includes(S.pick)?S.pick:top[0],A=AREAS[pick];
-  paint([],pick===top[0]?top:[pick],true);
+  if(S.reveal&&!REDUCED){
+    S.reveal=false;
+    top.forEach((a,n)=>setTimeout(()=>paint([],top.slice(0,n+1),n===top.length-1),300+n*450));
+  }else paint([],pick===top[0]?top:[pick],true);
   $("cap").textContent=pick===top[0]?"Your focus areas: "+names(top):A.name;
   const share=`My knee pain quiz result: I need to work on ${names(top)}.`;
   card.innerHTML=`<div class="step">
