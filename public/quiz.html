@@ -403,7 +403,7 @@ function result(){
     <div class="det">
       <h3>${A.name}</h3>
       <p>${A.why}</p>
-      ${pick===top[0]?`<p class="lock">${S.sent?"The exercises for this area are in your inbox.":"This is your top area. Enter your email below and I'll send you the exercises to start with."}</p>`:""}
+      ${pick===top[0]?`<p class="lock">${S.sent?"The exercises for this area are in your inbox.":"This should be your top area of focus. Enter your email below and I'll send you the exercises to start with."}</p>`:""}
     </div>
     ${S.sent?`<div class="done"><strong>Check your inbox${S.name?", "+esc(S.name):""}!</strong> Your exercises for your ${AREAS[top[0]].name.toLowerCase()} are on their way.</div>`:`
     <form class="mail" id="mail" novalidate>
