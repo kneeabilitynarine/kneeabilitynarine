@@ -36,6 +36,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px}
 .opt{background:var(--opt);color:var(--ink);text-align:left;padding:14px 18px;font-size:16px;border:2px solid transparent;transition:border-color .15s,background .15s}
 .opt:hover,.opt:focus-visible{border-color:var(--hot)}
 .opt.on{border-color:var(--hot);background:var(--pick)}
+.go:disabled{opacity:.45;cursor:default}
 .go{background:var(--btn);color:var(--btnink);padding:14px 26px;font-weight:700;font-size:17px}
 .link{display:inline-flex;align-items:center;min-height:48px;border-radius:14px;text-decoration:none}
 .link:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
@@ -159,9 +160,9 @@ const Q=[
   ["When I stand up after sitting a while",{hips:1,back:1}],
   ["When I twist, turn or change direction",{hips:1}]]},
  {q:"What do you do most for exercise?",focus:[],o:[
-  ["Running or long walks",{tendon:1,tibs:1,feet:1}],
+  ["Running or long walks",{tendon:1,tibs:1,feet:1,post:1}],
   ["Gym and weight training",{post:1}],
-  ["Sports with jumping or quick changes of direction",{tibs:1,hips:1}],
+  ["Sports with jumping or quick changes of direction",{hips:1,post:1}],
   ["Not much, I'm mostly on my feet day to day",ALL]]},
  {q:"Does it hurt to kneel or keep your knees bent for a long time?",focus:["tendon"],o:[
   ["Yes, at the front of the knee",{tendon:1,back:1}],
@@ -173,14 +174,16 @@ const Q=[
   ["Flip-flops",{feet:1,tibs:1}]]},
  {q:"Keeping your legs straight, how far can you reach toward your toes?",focus:["post","hams"],o:[
   ["Palms on the floor",{}],
-  ["Fingertips touch my toes",{hams:1}],
+  ["Fingertips touch my toes",{post:1}],
   ["Somewhere on my shins",{post:2}],
   ["Barely past my knees",{post:3}]]},
- {q:"Do you feel tightness or discomfort in any of these areas?",focus:["post"],o:[
+ {q:"Do you feel tightness or discomfort in any of these areas?",multi:true,focus:["post"],o:[
   ["Calves",{post:2}],
   ["Behind the knee",{post:2}],
-  ["Both",{post:3}],
-  ["Neither",{}]]},
+  ["Hamstrings",{post:2}],
+  ["Glutes",{post:2}],
+  ["Lower back",{post:2}],
+  ["None of these",{}]]},
  {q:"How much of your day is spent sitting?",focus:["hips","back"],o:[
   ["Under 4 hours",{}],
   ["4 to 8 hours",{hips:1}],
@@ -329,20 +332,37 @@ function question(){
     <div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div>
     <div class="count"><span>Question ${i+1} of ${Q.length}</span><span>${Math.round(i/Q.length*100)}%</span></div>
     <h2>${it.q}</h2>
-    <div class="opts">${it.o.map((o,k)=>`<button class="opt${sel===k?" on":""}" data-k="${k}">${o[0]}</button>`).join("")}</div>
-    <div class="row">${i>0?`<button class="ghost" id="back">← Back</button>`:""}</div></div>`;
+    ${it.multi?`<p class="hint">Pick all that apply.</p>`:""}
+    <div class="opts">${it.o.map((o,k)=>`<button class="opt${(it.multi?(sel||[]).includes(k):sel===k)?" on":""}" data-k="${k}"${it.multi?` aria-pressed="${(sel||[]).includes(k)}"`:""}>${o[0]}</button>`).join("")}</div>
+    <div class="row">${i>0?`<button class="ghost" id="back">← Back</button>`:""}${it.multi?`<button class="go" id="next"${(sel||[]).length?"":" disabled"}>Next</button>`:""}</div></div>`;
   const opts=card.querySelectorAll(".opt");
+  const next=()=>{
+    scan();
+    $("cap").textContent=`Mapping your knees: ${i+1} of ${Q.length} answers in`;
+    const last=i===Q.length-1;
+    setTimeout(()=>{last?analyzing():(S.step++,render())},REDUCED?250:700);
+  };
+  if(i>0)$("back").onclick=()=>{S.step--;render()};
+  if(it.multi){
+    const none=it.o.length-1;
+    opts.forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;let a=[...(S.ans[i]||[])];
+      if(a.includes(k))a=a.filter(x=>x!==k);
+      else a=k===none?[k]:[...a.filter(x=>x!==none),k];
+      S.ans[i]=a;
+      opts.forEach(x=>{const on=a.includes(+x.dataset.k);x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+      $("next").disabled=!a.length;
+    });
+    $("next").onclick=()=>{opts.forEach(x=>x.disabled=true);$("next").disabled=true;next()};
+    return;
+  }
   opts.forEach(b=>{
     b.onclick=()=>{
       S.ans[i]=+b.dataset.k;
       opts.forEach(x=>{x.disabled=true;x.classList.toggle("on",x===b)});
-      scan();
-      $("cap").textContent=`Mapping your knees: ${i+1} of ${Q.length} answers in`;
-      const last=i===Q.length-1;
-      setTimeout(()=>{last?analyzing():(S.step++,render())},REDUCED?250:700);
+      next();
     };
   });
-  if(i>0)$("back").onclick=()=>{S.step--;render()};
 }
 
 function analyzing(){
@@ -358,7 +378,7 @@ function analyzing(){
 
 function score(){
   const t=Object.fromEntries(Object.keys(AREAS).map(a=>[a,0]));
-  S.ans.forEach((k,i)=>{const w=Q[i].o[k]?.[1]||{};for(const a in w)t[a]+=w[a]});
+  S.ans.forEach((k,i)=>[].concat(k).forEach(k=>{const w=Q[i].o[k]?.[1]||{};for(const a in w)t[a]+=w[a]}));
   return Object.entries(t).sort((a,b)=>b[1]-a[1]);
 }
 
