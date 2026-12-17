@@ -140,8 +140,6 @@ const AREAS={
     why:"Your glutes stop your thigh from rolling inward and keep your pelvis level. When they're weak, the outside of your knee takes the strain."},
   post:{name:"Posterior chain",
     why:"Your hamstrings, calves and the whole back of your body pull on the knee every time you straighten it. When they're tight or weak, your knee pays for it."},
-  hams:{name:"Hamstrings",
-    why:"Your hamstrings run down the back of your thighs and cross the knee. When they're tight, they tug on the back of the knee every time you straighten your leg."},
   back:{name:"Lower back",
     why:"A strong lower back holds your pelvis in position so your legs line up properly underneath you. When it's weak, your knees end up compensating."}
 };
@@ -172,7 +170,7 @@ const Q=[
   ["Flat, barefoot-style shoes",{}],
   ["Trainers or running shoes with a raised heel, like most Nike or Adidas",{feet:1,tibs:1,hips:1}],
   ["Flip-flops",{feet:1,tibs:1}]]},
- {q:"Keeping your legs straight, how far can you reach toward your toes?",focus:["post","hams"],o:[
+ {q:"Keeping your legs straight, how far can you reach toward your toes?",focus:["post"],o:[
   ["Palms on the floor",{}],
   ["Fingertips touch my toes",{post:1}],
   ["Somewhere on my shins",{post:2}],
@@ -260,8 +258,8 @@ function person(back){
       +mu("M64 70 C72 62 88 62 98 70 L98 84 C86 80 72 82 62 90Z","glutes")
       +mu("M62 88 C74 80 90 82 99 88 L99 120 C90 130 74 132 63 124 C60 112 60 100 62 88Z","glutes")
       // hamstrings
-      +mu("M63 128 C62 170 64 210 70 240 L78 240 C78 200 76 160 76 130Z","post hams")
-      +mu("M78 130 C80 170 82 210 82 242 L93 238 C97 200 98 160 98 128Z","post hams")
+      +mu("M63 128 C62 170 64 210 70 240 L78 240 C78 200 76 160 76 130Z","post")
+      +mu("M78 130 C80 170 82 210 82 242 L93 238 C97 200 98 160 98 128Z","post")
       +fb("M70 150 L73 228")+fb("M88 150 L88 230")
       // calves, Achilles tendon and heel
       +mu("M72 322 C74 340 78 352 80 362 L88 362 C90 352 92 340 92 324Z")
@@ -285,7 +283,7 @@ function draw(){
  <g><text class="side" x="100" y="-164" text-anchor="middle">Front</text>${person(false)}</g>
  <g transform="translate(210 0)"><text class="side" x="100" y="-164" text-anchor="middle">Back</text>${person(true)}</g>
  ${lbl("hips",100,146,"Hips &amp; groin")}${lbl("tendon",100,274,"Knee tendons")}${lbl("tibs",100,332,"Tibs")}${lbl("feet",100,446,"Feet &amp; ankles")}
- ${lbl("feet",310,446,"Feet &amp; ankles")}${lbl("back",310,54,"Lower back")}${lbl("glutes",310,104,"Glutes")}${lbl("hams",310,182,"Hamstrings")}${lbl("post",310,312,"Posterior chain")}
+ ${lbl("feet",310,446,"Feet &amp; ankles")}${lbl("back",310,54,"Lower back")}${lbl("glutes",310,104,"Glutes")}${lbl("post",310,312,"Posterior chain")}
  <rect id="scan" x="20" y="-240" width="370" height="60" fill="url(#sg)" rx="4"/>`;
   paint(...last);
 }
