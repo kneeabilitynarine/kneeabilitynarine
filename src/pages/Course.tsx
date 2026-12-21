@@ -31,8 +31,9 @@ import { graph, localBusinessSchema, personSchema } from "../lib/schema";
    this page's text and section order were taken from it (8 Dec 2026), in
    this site's look.
 
-   Price: COURSE_PRICE, always shown after COURSE_WAS_PRICE ($97) crossed
-   out. $47 founding price until Dec 17, 2026, 6pm Pacific, then $67.
+   Price: COURSE_PRICE, $97 since 21 Dec 2026, shown on its own with NO
+   crossed-out price (Narine's choice: a "was" price must be one she really
+   charged). Earlier: $47 founding price until Dec 17, 2026, then $67.
 
    Mobility add-on: the "Lower Body Mobility Course" (feet to hips and lower
    back, NOT full body). It's a tick-box add-on at SamCart checkout. Free for
@@ -49,26 +50,12 @@ import { graph, localBusinessSchema, personSchema } from "../lib/schema";
    ───────────────────────────────────────────────────────────────────────── */
 
 const COURSE_NAME = "Stubborn Knee Pain Fix Course";
-const COURSE_PRICE = "$67";
-// Shown crossed out next to COURSE_PRICE, at Narine's request (8 Dec 2026).
-const COURSE_WAS_PRICE = "$97";
+const COURSE_PRICE = "$97";
 
-/** Renders text with every COURSE_PRICE shown as "~~$97~~ $47". Plain
- *  strings (SEO description, FAQ schema) keep just COURSE_PRICE. */
+/** No crossed-out price any more (21 Dec 2026): text is shown as written.
+ *  Kept as a hook in case a real former price is ever shown again. */
 function withWasPrice(text: string) {
-  const parts = text.split(COURSE_PRICE);
-  return parts.flatMap((part, i) =>
-    i === 0
-      ? [part]
-      : [
-          <span key={i} className="whitespace-nowrap">
-            <s className="opacity-60">{COURSE_WAS_PRICE}</s>{" "}
-            <span className="sr-only">now </span>
-            {COURSE_PRICE}
-          </span>,
-          part,
-        ],
-  );
+  return text;
 }
 // Straight to her SamCart checkout. External URL, so plain <a>, not Link.
 const CHECKOUT_HREF =
@@ -907,11 +894,8 @@ export default function Course() {
               ))}
             </ul>
             <div className="rounded-2xl border-2 border-green-brand/20 p-6 mb-8">
-              <p className="text-slate-500">
-                Regular price: <s className="text-2xl font-serif text-slate-400">{COURSE_WAS_PRICE}</s>
-              </p>
-              <p className="text-slate-900 mt-1">
-                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Your price today</span>
+              <p className="text-slate-900">
+                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Price</span>
                 <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
               </p>
               <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
