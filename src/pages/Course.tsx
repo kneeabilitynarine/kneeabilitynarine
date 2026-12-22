@@ -137,6 +137,7 @@ const CLIENT_TEXTS: { note?: string; bubbles?: string[]; image?: { src: string; 
   { bubbles: ["Wow thanks for the exercises! My knee pain is almost gone from just a few days of doing them 🙌 decreased drastically on just day 1"] },
   { bubbles: ["My lower body, especially my knee feels absolutely amazing. I understand the healing process as you explained it ups and downs right now I'm basking in the feeling I have today. Thank you so much."] },
   { bubbles: ["Your program was awesome I'm back to playing baseball without pain"] },
+  { bubbles: ["My game on Saturday still has me extremely sore so I didn't hit legs this weekend but considering I still didn't feel 100% confident and had 28 points I'm taking that as a win and that my knee didn't flare up afterwards either", "Wouldn't be able to without you 🙏"] },
   { note: "After 1 session 🔥", bubbles: ["My knees feel like 30% better today", "Super motivating"] },
   { bubbles: ["Narine, I have been doing those three exercises that you recommended for knee pain religiously and I actually ran my first 10k at the end of August. My average time was 16 mins a mile. I cannot thank you enough for that video. I believe I needed to strengthen the muscles around my knee. Sincerely, Anthony"] },
   { note: "Instagram story", image: { src: "/course-story-kick.jpg", w: 1179, h: 1680, alt: "Instagram story of a client kicking a bag at a Muay Thai gym, captioned: First time kicking the bag in months! Working with @knee.ability.narine is paying off. Not 100 yet but def improving." } },
