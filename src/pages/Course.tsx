@@ -65,7 +65,7 @@ const CTA_LABEL = `Get the program, ${COURSE_PRICE}`;
 /* ─── STEP 1 · HERO ────────────────────────────────────────────────────── */
 const HERO_KICKER = `Self-paced course · ${COURSE_NAME}`;
 // Narine's own headline, 8 Dec 2026 (replaced "Get out of knee and back pain").
-const HERO_HEADLINE = "Get the step-by-step knee program";
+const HERO_HEADLINE = "Get the Exact Program";
 const HERO_HEADLINE_ACCENT = "that took me from patellar tendinitis to dancing and practicing martial arts, pain-free.";
 const HERO_SUBHEADLINE =
   "12 weeks, 36 workouts, built on the same method I use with my 1:1 clients. Watch them anytime, anywhere.";
@@ -508,31 +508,59 @@ export default function Course() {
           }}
           aria-hidden="true"
         />
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
           <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-8">
             {HERO_KICKER}
           </p>
-          <h1 className="text-5xl md:text-7xl font-serif font-medium leading-[1.1] text-slate-900 mb-8">
-            {HERO_HEADLINE}{" "}
-            <motion.span
-              className="italic text-green-brand block mt-4 text-3xl md:text-5xl leading-[1.2]"
-              initial={{ opacity: 0, x: -28 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut", delay: 0.65 }}
-            >
-              {/* keep "pain-free" from breaking at the hyphen on phones */}
-              {HERO_HEADLINE_ACCENT.split("pain-free").flatMap((part, i) =>
-                i === 0 ? [part] : [<span key={i} className="whitespace-nowrap">pain-free</span>, part],
-              )}
-            </motion.span>
+          <h1 className="text-5xl md:text-7xl font-serif font-medium leading-[1.1] text-slate-900">
+            {HERO_HEADLINE}
           </h1>
-          <img
-            src={HERO_PHOTO}
-            width={1440}
-            height={720}
-            alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
-            className="w-full max-w-2xl h-auto mx-auto -mt-2 mb-8"
-          />
+          {/* Course picture with salmon-pink arrows in its side margins pointing
+              at it (Narine, Dec 2026). Pink is the warm complement of her green. */}
+          <div className="relative w-full max-w-5xl mx-auto mt-2 mb-6">
+            <img
+              src={HERO_PHOTO}
+              width={1440}
+              height={720}
+              alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
+              className="w-full h-auto"
+            />
+            {[false, true].map((flip) => (
+              <motion.svg
+                key={String(flip)}
+                viewBox="0 0 120 100"
+                aria-hidden="true"
+                className={`absolute top-[2%] w-[17%] h-auto ${flip ? "right-[1%]" : "left-[1%]"}`}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
+              >
+                <defs>
+                  <linearGradient id={`hero-arrow-${flip ? "r" : "l"}`} x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#ff9a8b" />
+                    <stop offset="100%" stopColor="#f06292" />
+                  </linearGradient>
+                </defs>
+                <g
+                  transform={flip ? "translate(120 0) scale(-1 1)" : undefined}
+                  fill="none"
+                  stroke={`url(#hero-arrow-${flip ? "r" : "l"})`}
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 8 C 18 55, 55 82, 100 86" />
+                  <path d="M84 72 L101 86 L83 97" />
+                </g>
+              </motion.svg>
+            ))}
+          </div>
+          <p className="text-3xl md:text-5xl font-serif font-medium leading-[1.2] text-slate-900 mb-10 max-w-3xl mx-auto">
+            {/* keep "pain-free" from breaking at the hyphen on phones */}
+            {HERO_HEADLINE_ACCENT.split("pain-free").flatMap((part, i) =>
+              i === 0 ? [part] : [<span key={i} className="whitespace-nowrap">pain-free</span>, part],
+            )}
+          </p>
           <div className="flex flex-col items-center gap-3">
             <CheckoutButton />
             <p className="text-sm text-slate-500">One time. Start today.</p>
