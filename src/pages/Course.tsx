@@ -11,6 +11,10 @@ import {
   Instagram,
   X,
   Star,
+  Baby,
+  Pill,
+  Wallet,
+  Briefcase,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reviews from "../components/Reviews";
@@ -235,6 +239,18 @@ const PROBLEM_BODY: string[] = [
 const PROBLEM_HARD_QUESTION = "On the bad days, you start to wonder: is this just life now?";
 // Her own core belief, from her 2026-08-20 notes.
 const PROBLEM_CLOSER = "My answer: no pain is normal at any age, and it can be rehabbed.";
+
+/* ─── COST OF DOING NOTHING (Narine's own points, Dec 2026) ─────────────── */
+const COST_KICKER = "The cost of waiting";
+const COST_HEADLINE = "The cost of doing nothing";
+const COST_HEADLINE_ACCENT = "right now.";
+const COST_ITEMS: { Icon: typeof Baby; title: string; text: string }[] = [
+  { Icon: Baby, title: "Time with your kids", text: "Years of not spending time with your kids the way you want to." },
+  { Icon: Pill, title: "Things that aren't working", text: "Wearing sleeves, taking meds, trying ice and other things that just aren't working." },
+  { Icon: Wallet, title: "Money", text: "All the money spent on PT and surgeries." },
+  { Icon: Briefcase, title: "Time out of work", text: "Time out of work because of the pain." },
+];
+const COST_CLOSER = "All of that time and money adds up. You can get better, and this course shows you how.";
 
 /* ─── STEP 3 · PROVIDE THE SOLUTION ───────────────────────────────────── */
 const METHOD_KICKER = "The Ground-Up Method";
@@ -897,6 +913,35 @@ export default function Course() {
               </div>
             ))}
           </div>
+        </div>
+      </motion.section>
+
+      {/* Cost of doing nothing: soft mint tint so it stands apart from the
+          sections around it (Narine's pick) */}
+      <motion.section className="bg-green-brand-50 border-y border-green-brand/20 py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+        <div className="max-w-5xl mx-auto">
+          <div className="max-w-3xl mx-auto text-center mb-14">
+            <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{COST_KICKER}</p>
+            <h2 className="text-4xl md:text-5xl font-serif leading-tight text-slate-900">
+              {COST_HEADLINE} <span className="italic text-green-brand">{COST_HEADLINE_ACCENT}</span>
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {COST_ITEMS.map(({ Icon, title, text }) => (
+              <div key={title} className="flex gap-5 rounded-2xl bg-white border border-green-brand/15 shadow-sm p-6 md:p-8">
+                <span className="shrink-0 w-12 h-12 rounded-full bg-green-brand-50 text-green-brand flex items-center justify-center" aria-hidden="true">
+                  <Icon className="w-6 h-6" strokeWidth={1.75} />
+                </span>
+                <div>
+                  <h3 className="text-xl font-serif text-slate-900 mb-1">{title}</h3>
+                  <p className="text-slate-700 leading-relaxed">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-14 text-2xl md:text-3xl font-serif text-slate-900 text-center leading-snug max-w-3xl mx-auto">
+            {COST_CLOSER}
+          </p>
         </div>
       </motion.section>
 
