@@ -515,29 +515,37 @@ export default function Course() {
           <h1 className="text-5xl md:text-7xl font-serif font-medium leading-[1.1] text-slate-900">
             {HERO_HEADLINE}
           </h1>
-          {/* Colorful arrows pointing down to the course picture (Narine, Dec 2026) */}
-          <div className="relative z-10 flex justify-center gap-24 md:gap-72 mt-3 mb-1" aria-hidden="true">
+          {/* Course picture with salmon-pink arrows in its side margins pointing
+              at it (Narine, Dec 2026). Pink is the warm complement of her green. */}
+          <div className="relative w-full max-w-5xl mx-auto mt-2 mb-6">
+            <img
+              src={HERO_PHOTO}
+              width={1440}
+              height={720}
+              alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
+              className="w-full h-auto"
+            />
             {[false, true].map((flip) => (
               <motion.svg
                 key={String(flip)}
                 viewBox="0 0 120 100"
-                className="w-20 h-16 md:w-32 md:h-28"
+                aria-hidden="true"
+                className={`absolute top-[2%] w-[17%] h-auto ${flip ? "right-[1%]" : "left-[1%]"}`}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
               >
                 <defs>
                   <linearGradient id={`hero-arrow-${flip ? "r" : "l"}`} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#16a07c" />
-                    <stop offset="55%" stopColor="#f0b429" />
-                    <stop offset="100%" stopColor="#f2643d" />
+                    <stop offset="0%" stopColor="#ff9a8b" />
+                    <stop offset="100%" stopColor="#f06292" />
                   </linearGradient>
                 </defs>
                 <g
                   transform={flip ? "translate(120 0) scale(-1 1)" : undefined}
                   fill="none"
                   stroke={`url(#hero-arrow-${flip ? "r" : "l"})`}
-                  strokeWidth="6"
+                  strokeWidth="7"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
@@ -547,13 +555,6 @@ export default function Course() {
               </motion.svg>
             ))}
           </div>
-          <img
-            src={HERO_PHOTO}
-            width={1440}
-            height={720}
-            alt="The Stubborn Knee Pain Fix Course shown on a computer, tablet and phones, with workout lists, exercise videos and progress tracking."
-            className="w-full max-w-5xl h-auto mx-auto mb-6"
-          />
           <p className="text-3xl md:text-5xl font-serif font-medium leading-[1.2] text-slate-900 mb-10 max-w-3xl mx-auto">
             {/* keep "pain-free" from breaking at the hyphen on phones */}
             {HERO_HEADLINE_ACCENT.split("pain-free").flatMap((part, i) =>
