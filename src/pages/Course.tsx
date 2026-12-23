@@ -916,8 +916,9 @@ export default function Course() {
         </div>
       </motion.section>
 
-      {/* Cost of doing nothing */}
-      <motion.section className="bg-white py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
+      {/* Cost of doing nothing: soft salmon tint so it stands apart from the
+          sections around it (matches the hero arrows) */}
+      <motion.section className="bg-[#fff4f1] border-y border-[#fbd9d0] py-24 md:py-32 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-5xl mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-14">
             <p className="text-green-brand text-xs font-semibold uppercase tracking-[0.25em] mb-6">{COST_KICKER}</p>
@@ -927,8 +928,8 @@ export default function Course() {
           </div>
           <div className="grid sm:grid-cols-2 gap-6">
             {COST_ITEMS.map(({ Icon, title, text }) => (
-              <div key={title} className="flex gap-5 rounded-2xl bg-slate-50 border border-slate-100 p-6 md:p-8">
-                <span className="shrink-0 w-12 h-12 rounded-full bg-white text-green-brand flex items-center justify-center shadow-sm" aria-hidden="true">
+              <div key={title} className="flex gap-5 rounded-2xl bg-white border border-[#fbd9d0] shadow-sm p-6 md:p-8">
+                <span className="shrink-0 w-12 h-12 rounded-full bg-green-brand-50 text-green-brand flex items-center justify-center" aria-hidden="true">
                   <Icon className="w-6 h-6" strokeWidth={1.75} />
                 </span>
                 <div>
