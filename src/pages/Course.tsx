@@ -65,7 +65,7 @@ const CTA_LABEL = `Get the program, ${COURSE_PRICE}`;
 /* ─── STEP 1 · HERO ────────────────────────────────────────────────────── */
 const HERO_KICKER = `Self-paced course · ${COURSE_NAME}`;
 // Narine's own headline, 8 Dec 2026 (replaced "Get out of knee and back pain").
-const HERO_HEADLINE = "Get the Exact Program";
+const HERO_HEADLINE = "Get My Exact Knee Program";
 const HERO_HEADLINE_ACCENT = "that took me from patellar tendinitis to dancing and practicing martial arts, pain-free.";
 const HERO_SUBHEADLINE =
   "12 weeks, 36 workouts, built on the same method I use with my 1:1 clients. Watch them anytime, anywhere.";
