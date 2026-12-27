@@ -167,13 +167,40 @@ export default function KneeReset() {
         <div className="max-w-4xl mx-auto text-center">
           <p className={KICKER}>Online self-assessment · 7 days</p>
           <h1 className="text-5xl md:text-7xl font-serif font-medium leading-[1.1] text-slate-900 mb-8">{NAME}</h1>
-          <img
-            src="/reset-hero.webp"
-            width={1805}
-            height={775}
-            alt="The 7-Day Knee Pain Reset shown on a laptop and two phones, with the day-by-day modules and Narine demonstrating exercises on video."
-            className="w-full h-auto mb-10"
-          />
+          {/* Coral arrows above the two phones, pointing at the picture
+              (Narine, Dec 2026). Coral is the warm contrast to her teal. */}
+          <div className="relative mb-10">
+            <img
+              src="/reset-hero.webp"
+              width={1805}
+              height={775}
+              alt="The 7-Day Knee Pain Reset shown on a laptop and two phones, with the day-by-day modules and Narine demonstrating exercises on video."
+              className="w-full h-auto"
+            />
+            {[false, true].map((flip) => (
+              <motion.svg
+                key={String(flip)}
+                viewBox="0 0 120 100"
+                aria-hidden="true"
+                className={`absolute -top-[17%] w-[14%] h-auto ${flip ? "right-[2%]" : "left-[2%]"}`}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
+              >
+                <g
+                  transform={flip ? "translate(120 0) scale(-1 1)" : undefined}
+                  fill="none"
+                  stroke="#ff6250"
+                  strokeWidth="10"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 8 C 18 55, 55 82, 100 86" />
+                  <path d="M82 68 L102 86 L80 95" />
+                </g>
+              </motion.svg>
+            ))}
+          </div>
           <p className="text-2xl md:text-3xl font-serif italic text-green-brand leading-snug mb-6">
             Find out where your knee is today, and what it needs to get better.
           </p>
