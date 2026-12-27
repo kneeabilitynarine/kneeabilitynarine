@@ -65,7 +65,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What equipment do I need?",
-    a: "Just a sled. If you don't have one, you can walk backwards instead.",
+    a: "A bench, some light weights, and a sled. If you don't have a sled, you can walk backwards instead.",
   },
   {
     q: "How long do I have access?",
