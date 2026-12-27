@@ -459,7 +459,7 @@ function YouTubeVideo({ id, title }: { id: string; title: string }) {
   );
 }
 
-export function JourneySection({ journey, tinted = false, flip = false, button }: { journey: Journey; tinted?: boolean; flip?: boolean; button?: string }) {
+export function JourneySection({ journey, tinted = false, flip = false, button, children }: { journey: Journey; tinted?: boolean; flip?: boolean; button?: string; children?: React.ReactNode }) {
   return (
     <motion.section
       className={`${tinted ? "bg-slate-50 border-y border-slate-100" : "bg-white"} py-24 md:py-32 px-6 md:px-12`}
@@ -478,6 +478,7 @@ export function JourneySection({ journey, tinted = false, flip = false, button }
               <CheckoutButton size="md" label={button} />
             </div>
           )}
+          {children && <div className="mt-8">{children}</div>}
         </div>
         <div className={flip ? "md:order-1" : ""}>
           <YouTubeVideo id={journey.youtubeId} title={`${journey.name}'s story`} />

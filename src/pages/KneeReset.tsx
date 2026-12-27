@@ -49,7 +49,7 @@ const DAYS: string[] = [
 
 const INCLUDED: string[] = [
   "A 7-day self-assessment you follow online",
-  "16 videos, with a new area to work on each day",
+  "2-3 short exercises per day, with a new area to work on each day",
   `${ACCESS} of access, so you have extra time if you need it`,
   "My ground-up approach, the same one I use with my 1:1 clients",
   "The opportunity to join my membership after the 7 days",
@@ -200,6 +200,7 @@ export default function KneeReset() {
             <p>Before you try one more thing, find out what your knee needs. That's what this week is for.</p>
             <p className="text-slate-900 font-medium">No pain is normal at any age, and most of it can be rehabbed.</p>
           </div>
+          <div className="mt-10"><BuyButton label="Start my 7 days" /></div>
         </div>
       </motion.section>
 
@@ -284,10 +285,13 @@ export default function KneeReset() {
               </figure>
             ))}
           </div>
+          <div className="mt-12"><BuyButton label="Start my 7 days" /></div>
         </div>
       </motion.section>
       <JourneySection journey={JOHN} />
-      <JourneySection journey={JAY} tinted flip />
+      <JourneySection journey={JAY} tinted flip>
+        <BuyButton label="Start my 7 days" />
+      </JourneySection>
       <JourneySection journey={RUZ} />
 
       {/* What you get + price */}
