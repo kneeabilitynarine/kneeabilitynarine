@@ -478,10 +478,10 @@ export function JourneySection({ journey, tinted = false, flip = false, button, 
               <CheckoutButton size="md" label={button} />
             </div>
           )}
-          {children && <div className="mt-8">{children}</div>}
         </div>
         <div className={flip ? "md:order-1" : ""}>
           <YouTubeVideo id={journey.youtubeId} title={`${journey.name}'s story`} />
+          {children && <div className="mt-8 text-center">{children}</div>}
         </div>
       </div>
     </motion.section>
