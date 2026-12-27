@@ -92,14 +92,14 @@ const SQUAT_TEXT =
   "I remember what it was like to not even be able to do a bodyweight squat. Now I'm squatting 70% of my bodyweight without pain.";
 const SQUAT_PHOTO = "/course-squat.jpg";
 
-type Journey = {
+export type Journey = {
   name: string;
   title: string;
   subtitle?: string;
   body: string;
   youtubeId: string;
 };
-const JOHN: Journey = {
+export const JOHN: Journey = {
   name: "John",
   title: "John's Journey",
   subtitle:
@@ -113,14 +113,14 @@ const JUAN: Journey = {
   body: "After 3-4 months, Juan went from unable to do a bodyweight squat to squatting 315-400lbs!",
   youtubeId: "GUCqQB6Hs6A",
 };
-const RUZ: Journey = {
+export const RUZ: Journey = {
   name: "Ruz",
   title: "Ruz's Journey",
   subtitle: "Meniscus Tear Rehabbed in 5 Months",
   body: "From 18 years of knee pain, a new meniscus tear, recommended surgery, to pain free and no surgery needed in 5 months!",
   youtubeId: "PCobPVnajg8",
 };
-const JAY: Journey = {
+export const JAY: Journey = {
   name: "Jay",
   title: "Jay's Story",
   subtitle: "Meniscus Tear Rehabbed in 3 Months",
@@ -133,7 +133,7 @@ const RESULTS_HEADLINE_ACCENT = "Real People.";
 const RESULTS_SUBHEAD = "Hear what my clients say about working with me.";
 // Client messages (texts, DMs, comments), verbatim from her screenshots.
 // Instagram stories are shown as her original images (`image`), not retyped.
-const CLIENT_TEXTS: { note?: string; bubbles?: string[]; image?: { src: string; alt: string; w: number; h: number } }[] = [
+export const CLIENT_TEXTS: { note?: string; bubbles?: string[]; image?: { src: string; alt: string; w: number; h: number } }[] = [
   { bubbles: ["Thank you love!!! And you know what? Today as we joined back up to the car from the beach. I was REALLY grateful for the strength I've built in my body because of you 🥹🥲🥰 AND Marcos was saying how great his knee is feeling 😏😘"] },
   { image: { src: "/course-diana.jpg", w: 1172, h: 1328, alt: "Diana smiling on a glacier in Iceland in a helmet with hiking poles, with her text: Thanks to you Nar I hiked a glacier today!" } },
   { bubbles: ["Just letting you know, I can straighten my leg out more today than I ever have been able to do since I got injured in march"] },
@@ -153,7 +153,7 @@ const CLIENT_TEXTS: { note?: string; bubbles?: string[]; image?: { src: string; 
 ];
 
 // Her three before & afters, side by side in one section.
-const BEFORE_AFTERS: { src: string; alt: string; caption: string }[] = [
+export const BEFORE_AFTERS: { src: string; alt: string; caption: string }[] = [
   {
     src: STORY_PHOTO,
     alt: "Before and after: Narine sitting on the floor holding her knee in pain, and Narine training judo, throwing a partner on the mat.",
@@ -459,7 +459,7 @@ function YouTubeVideo({ id, title }: { id: string; title: string }) {
   );
 }
 
-function JourneySection({ journey, tinted = false, flip = false, button }: { journey: Journey; tinted?: boolean; flip?: boolean; button?: string }) {
+export function JourneySection({ journey, tinted = false, flip = false, button }: { journey: Journey; tinted?: boolean; flip?: boolean; button?: string }) {
   return (
     <motion.section
       className={`${tinted ? "bg-slate-50 border-y border-slate-100" : "bg-white"} py-24 md:py-32 px-6 md:px-12`}
@@ -487,7 +487,7 @@ function JourneySection({ journey, tinted = false, flip = false, button }: { jou
   );
 }
 
-const fadeUp = {
+export const fadeUp = {
   initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-100px" },

@@ -17,8 +17,14 @@ function ScrollToTop() {
 }
 
 // Standalone sales pages: no site header, so the only way forward is the
-// checkout button. /course is the course sales funnel (unlisted).
-const STANDALONE_PATHS = new Set(["/course", "/course/"]);
+// checkout button. /course is the course sales funnel; /7-day-knee-pain-reset
+// is link-only (hidden from Google and not linked anywhere).
+const STANDALONE_PATHS = new Set([
+  "/course",
+  "/course/",
+  "/7-day-knee-pain-reset",
+  "/7-day-knee-pain-reset/",
+]);
 
 export default function Layout() {
   const { pathname } = useLocation();
