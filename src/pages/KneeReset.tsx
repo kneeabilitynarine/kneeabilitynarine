@@ -22,6 +22,8 @@ import { BEFORE_AFTERS, CLIENT_TEXTS, JAY, JOHN, JourneySection, RUZ, fadeUp } f
 const NAME = "7-Day Knee Pain Reset";
 const PRICE = "$27";
 const WAS_PRICE = "$54";
+// Full Rehab Membership: all her programs, including the Stubborn Knee Pain Fix Course.
+const MEMBERSHIP_PRICE = "$47/month";
 const CHECKOUT_HREF = "https://kneeabilitynar.mysamcart.com/checkout/7-day-knee-pain-reset";
 
 const LEARN: { title: string; text: string }[] = [
@@ -63,12 +65,16 @@ const FAQS: { q: string; a: string }[] = [
     a: "You'll have a better idea of what your knee needs. If you want to keep going with me, the next step is my Full Rehab Membership. It's up to you.",
   },
   {
+    q: "What do I get in the membership?",
+    a: `You get access to all my programs for just ${MEMBERSHIP_PRICE}. That includes the Stubborn Knee Pain Fix Course, my full program on how to get out of pain.`,
+  },
+  {
     q: "Is the membership included?",
-    a: `No. The ${NAME} is its own program for ${PRICE}. The membership is separate, for when you're ready to keep going.`,
+    a: `No. The ${NAME} is its own program for ${PRICE}. The membership is separate, at ${MEMBERSHIP_PRICE}, for when you're ready to keep going.`,
   },
   {
     q: "How is this different from the Stubborn Knee Pain Fix Course?",
-    a: "The Stubborn Knee Pain Fix Course is my full 12-week program. This one is 7 days, so you can assess your knee and see how I work first.",
+    a: "The Stubborn Knee Pain Fix Course is my full 12-week program on how to get out of pain. This one is 7 days, so you can assess your knee and see how I work first. The full course is included in my membership.",
   },
   {
     q: "Can I do this if I have knee pain right now?",
