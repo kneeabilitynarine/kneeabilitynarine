@@ -60,6 +60,7 @@ const DAYS: string[] = [
 const INCLUDED: string[] = [
   "A 7-day self-assessment you follow online",
   "2-3 short exercises per day, with a new area to work on each day",
+  "A printable and fillable Knee Assessment Checklist",
   `${ACCESS} of access, so you have extra time if you need it`,
   "My ground-up approach, the same one I use with my 1:1 clients",
   "The opportunity to join my membership after the 7 days",
@@ -290,6 +291,12 @@ export default function KneeReset() {
               </li>
             ))}
           </ol>
+          <div className="mt-10 rounded-2xl bg-white border border-green-brand/20 p-6 md:p-8">
+            <h3 className="text-2xl font-serif text-slate-900 mb-2">Knee Assessment Checklist</h3>
+            <p className="text-lg text-slate-700 leading-relaxed">
+              Includes a printable and fillable Knee Assessment Checklist, where you rate each exercise from 1 to 10 and add up your scores to see exactly where your knees need the most help.
+            </p>
+          </div>
           <div className="mt-10"><BuyButton label="Start my 7 days" /></div>
         </div>
       </motion.section>
