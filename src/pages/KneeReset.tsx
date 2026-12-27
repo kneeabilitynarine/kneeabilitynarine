@@ -49,7 +49,7 @@ const DAYS: string[] = [
 
 const INCLUDED: string[] = [
   "A 7-day self-assessment you follow online",
-  "16 videos, with a new area to work on each day",
+  "2-3 short exercises per day, with a new area to work on each day",
   `${ACCESS} of access, so you have extra time if you need it`,
   "My ground-up approach, the same one I use with my 1:1 clients",
   "The opportunity to join my membership after the 7 days",
