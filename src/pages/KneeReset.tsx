@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Award, MapPin } from "lucide-react";
 import Reviews from "../components/Reviews";
 import Seo from "../components/Seo";
-import { BEFORE_AFTERS, CLIENT_TEXTS, JAY, JOHN, JourneySection, RUZ, fadeUp } from "./Course";
+import { CLIENT_TEXTS, JAY, JOHN, JourneySection, RUZ, fadeUp } from "./Course";
 
 /* ─────────────────────────────────────────────────────────────────────────
    7-DAY KNEE PAIN RESET: short sales page, Dec 2026.
@@ -167,6 +167,13 @@ export default function KneeReset() {
         <div className="max-w-4xl mx-auto text-center">
           <p className={KICKER}>Online self-assessment · 7 days</p>
           <h1 className="text-5xl md:text-7xl font-serif font-medium leading-[1.1] text-slate-900 mb-8">{NAME}</h1>
+          <img
+            src="/reset-hero.webp"
+            width={1805}
+            height={775}
+            alt="The 7-Day Knee Pain Reset shown on a laptop and two phones, with the day-by-day modules and Narine demonstrating exercises on video."
+            className="w-full h-auto mb-10"
+          />
           <p className="text-2xl md:text-3xl font-serif italic text-green-brand leading-snug mb-6">
             Find out where your knee is today, and what it needs to get better.
           </p>
@@ -175,14 +182,6 @@ export default function KneeReset() {
           </p>
           <div className="mb-8"><Price /></div>
           <BuyButton />
-          <img
-            src={BEFORE_AFTERS[0].src}
-            width={1200}
-            height={896}
-            alt={BEFORE_AFTERS[0].alt}
-            className="mt-14 w-full max-w-2xl mx-auto h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
-          />
-          <p className="mt-5 text-lg text-slate-700">{BEFORE_AFTERS[0].caption}</p>
         </div>
       </section>
 
