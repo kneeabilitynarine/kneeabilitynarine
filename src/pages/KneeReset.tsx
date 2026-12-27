@@ -20,9 +20,9 @@ import { CLIENT_TEXTS, JAY, JOHN, JourneySection, RUZ, fadeUp } from "./Course";
    ───────────────────────────────────────────────────────────────────────── */
 
 const NAME = "7-Day Knee Pain Reset";
-// $54 is the full price; $27 is for people on her waitlist (Narine, Dec 2026).
-const PRICE = "$27";
-const FULL_PRICE = "$54";
+// $49 is the full price; $24 is for people on her waitlist (Narine, Dec 2026).
+const PRICE = "$24";
+const FULL_PRICE = "$49";
 const ACCESS = "21 days";
 // Full Rehab Membership: all her programs, future ones, and 24/7 access to her.
 // Narine wants this kept simple: no other course names on this page.
