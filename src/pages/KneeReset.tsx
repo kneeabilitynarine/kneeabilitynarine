@@ -54,14 +54,19 @@ const INCLUDED: string[] = [
   "A next step when the week is over: my Full Rehab Membership",
 ];
 
+// Kept to the six that matter most (Narine, Dec 2026).
 const FAQS: { q: string; a: string }[] = [
-  {
-    q: "What will I do each day?",
-    a: "Each day covers a different area: feet and ankles, lower legs, tendons, quads, hamstrings, hips, and then mobility. You follow the videos and notice what feels strong, what feels weak, and what bothers your knee.",
-  },
   {
     q: "Will my knee pain be gone in 7 days?",
     a: "I can't promise that. Rebuilding a knee takes longer than a week, and everyone is different. These 7 days are for getting started and finding out where your knee is right now.",
+  },
+  {
+    q: "Can I do this if I have knee pain or I'm recovering from surgery?",
+    a: "Yes, it's made for people with knee pain. If you've had surgery, make sure your doctor has cleared you to exercise first. If your knee is badly swollen, locks, gives out, or you can't put weight on it, see a doctor before you start.",
+  },
+  {
+    q: "What if an exercise hurts?",
+    a: "Stop when you feel pain. You never push through it. You may not be strong enough for that exercise yet, and that's okay.",
   },
   {
     q: "What equipment do I need?",
@@ -72,40 +77,8 @@ const FAQS: { q: string; a: string }[] = [
     a: `You have access for ${ACCESS}. The program is 7 days, so you have extra time to finish or go back to a video.`,
   },
   {
-    q: "Why is the price $27?",
-    a: `The full price is ${FULL_PRICE}. If you're on my waitlist, you get it for ${PRICE}.`,
-  },
-  {
     q: "What happens after the 7 days?",
-    a: "You'll have a better idea of what your knee needs. If you want to keep going with me, the next step is my Full Rehab Membership. It's up to you.",
-  },
-  {
-    q: "What do I get in the membership?",
-    a: `You get access to all my programs for just ${MEMBERSHIP_PRICE}. That includes the Stubborn Knee Pain Fix Course, my full program on how to get out of pain.`,
-  },
-  {
-    q: "Is the membership included?",
-    a: `No. The ${NAME} is its own program for ${PRICE}. The membership is separate, at ${MEMBERSHIP_PRICE}, for when you're ready to keep going.`,
-  },
-  {
-    q: "How is this different from the Stubborn Knee Pain Fix Course?",
-    a: "The Stubborn Knee Pain Fix Course is my full 12-week program on how to get out of pain. This one is 7 days, so you can assess your knee and see how I work first. The full course is included in my membership.",
-  },
-  {
-    q: "Can I do this if I have knee pain right now?",
-    a: "Yes, it's made for people with knee pain. If your knee is badly swollen, locks, gives out, or you can't put weight on it, see a doctor first.",
-  },
-  {
-    q: "What if an exercise hurts?",
-    a: "Stop when you feel pain. You never push through it. You may not be strong enough for that exercise yet, and that's okay.",
-  },
-  {
-    q: "Can I do this if I'm recovering from surgery?",
-    a: "Yes, but make sure your doctor has cleared you to begin an exercise program like this.",
-  },
-  {
-    q: "Can I do this if I live outside the U.S.?",
-    a: "Yes, it's fully online.",
+    a: `If you want to keep going with me, the next step is my Full Rehab Membership. It's separate from this program. You get access to all my programs for just ${MEMBERSHIP_PRICE}, including the Stubborn Knee Pain Fix Course, my full program on how to get out of pain.`,
   },
 ];
 
