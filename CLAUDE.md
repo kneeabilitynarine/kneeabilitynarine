@@ -103,7 +103,7 @@ Video testimonials are in the `VIDEO_TESTIMONIALS` list in `src/pages/Home.tsx`.
 - Short sales page (`src/pages/KneeReset.tsx`), **link-only**: hidden from Google, not in the sitemap, not linked from any page. Keep it that way unless Narine asks.
 - It's a 7-day self-assessment that leads people into her **Full Rehab Membership**. Don't promise a cure in 7 days.
 - The membership is **$47/month** and includes all her programs, including the Stubborn Knee Pain Fix Course (Narine, December 2026).
-- Price **$27**, with **$54** crossed out (Narine asked for this in December 2026). Checkout is on SamCart (`CHECKOUT_HREF`).
+- Full price **$54**; people on her waitlist get it for **$27**, so the page shows $54 crossed out and labels $27 "Waitlist price" (Narine, December 2026). Buyers have access for **21 days** only. Checkout is on SamCart (`CHECKOUT_HREF`).
 - Photos, videos and client messages are shared with the course page, so changing them in `Course.tsx` changes both.
 
 ## Things to leave alone unless she asks

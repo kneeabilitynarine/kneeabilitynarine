@@ -20,8 +20,10 @@ import { BEFORE_AFTERS, CLIENT_TEXTS, JAY, JOHN, JourneySection, RUZ, fadeUp } f
    ───────────────────────────────────────────────────────────────────────── */
 
 const NAME = "7-Day Knee Pain Reset";
+// $54 is the full price; $27 is for people on her waitlist (Narine, Dec 2026).
 const PRICE = "$27";
-const WAS_PRICE = "$54";
+const FULL_PRICE = "$54";
+const ACCESS = "21 days";
 // Full Rehab Membership: all her programs, including the Stubborn Knee Pain Fix Course.
 const MEMBERSHIP_PRICE = "$47/month";
 const CHECKOUT_HREF = "https://kneeabilitynar.mysamcart.com/checkout/7-day-knee-pain-reset";
@@ -47,6 +49,7 @@ const DAYS: string[] = [
 const INCLUDED: string[] = [
   "A 7-day self-assessment you follow online",
   "16 videos, with a new area to work on each day",
+  `${ACCESS} of access, so you have extra time if you need it`,
   "My ground-up approach, the same one I use with my 1:1 clients",
   "A next step when the week is over: my Full Rehab Membership",
 ];
@@ -59,6 +62,14 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: "Will my knee pain be gone in 7 days?",
     a: "I can't promise that. Rebuilding a knee takes longer than a week, and everyone is different. These 7 days are for getting started and finding out where your knee is right now.",
+  },
+  {
+    q: "How long do I have access?",
+    a: `You have access for ${ACCESS}. The program is 7 days, so you have extra time to finish or go back to a video.`,
+  },
+  {
+    q: "Why is the price $27?",
+    a: `The full price is ${FULL_PRICE}. If you're on my waitlist, you get it for ${PRICE}.`,
   },
   {
     q: "What happens after the 7 days?",
@@ -101,16 +112,24 @@ const TEXTS = CLIENT_TEXTS.filter(({ bubbles }) =>
 
 function Price({ light = false }: { light?: boolean }) {
   return (
-    <p className="flex items-baseline justify-center gap-4 font-serif">
-      <s className={`text-3xl ${light ? "text-white/60" : "text-slate-400"}`}>
-        <span className="sr-only">Was </span>
-        {WAS_PRICE}
-      </s>
-      <span className={`text-6xl font-medium ${light ? "text-white" : "text-slate-900"}`}>
-        <span className="sr-only">Now </span>
-        {PRICE}
-      </span>
-    </p>
+    <div className="text-center">
+      <p className={`text-sm font-semibold uppercase tracking-[0.18em] mb-2 ${light ? "text-white/80" : "text-green-brand-dark"}`}>
+        Waitlist price
+      </p>
+      <p className="flex items-baseline justify-center gap-4 font-serif">
+        <s className={`text-3xl ${light ? "text-white/60" : "text-slate-400"}`}>
+          <span className="sr-only">Full price </span>
+          {FULL_PRICE}
+        </s>
+        <span className={`text-6xl font-medium ${light ? "text-white" : "text-slate-900"}`}>
+          <span className="sr-only">Waitlist price </span>
+          {PRICE}
+        </span>
+      </p>
+      <p className={`mt-3 text-sm ${light ? "text-white/80" : "text-slate-600"}`}>
+        Full price is {FULL_PRICE}. You have access for {ACCESS}.
+      </p>
+    </div>
   );
 }
 
