@@ -200,6 +200,7 @@ export default function KneeReset() {
             <p>Before you try one more thing, find out what your knee needs. That's what this week is for.</p>
             <p className="text-slate-900 font-medium">No pain is normal at any age, and most of it can be rehabbed.</p>
           </div>
+          <div className="mt-10"><BuyButton label="Start my 7 days" /></div>
         </div>
       </motion.section>
 
@@ -288,7 +289,9 @@ export default function KneeReset() {
         </div>
       </motion.section>
       <JourneySection journey={JOHN} />
-      <JourneySection journey={JAY} tinted flip />
+      <JourneySection journey={JAY} tinted flip>
+        <BuyButton label="Start my 7 days" />
+      </JourneySection>
       <JourneySection journey={RUZ} />
 
       {/* What you get + price */}
