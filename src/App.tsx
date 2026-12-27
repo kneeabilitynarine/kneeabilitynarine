@@ -8,6 +8,7 @@ import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Course from "./pages/Course";
+import KneeReset from "./pages/KneeReset";
 import { BLOG_POSTS } from "./data/blog";
 
 export const routes: RouteRecord[] = [
@@ -22,6 +23,7 @@ export const routes: RouteRecord[] = [
       { path: "contact", Component: Contact },
       { path: "blog", Component: Blog },
       { path: "course", Component: Course },
+      { path: "7-day-knee-pain-reset", Component: KneeReset },
       {
         path: "blog/:slug",
         Component: BlogPost,
