@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Award, MapPin } from "lucide-react";
 import Reviews from "../components/Reviews";
 import Seo from "../components/Seo";
-import { CLIENT_TEXTS, JAY, JOHN, JourneySection, RUZ, fadeUp } from "./Course";
+import { BEFORE_AFTERS, CLIENT_TEXTS, JAY, JOHN, JourneySection, RUZ, fadeUp } from "./Course";
 
 /* ─────────────────────────────────────────────────────────────────────────
    7-DAY KNEE PAIN RESET: short sales page, Dec 2026.
@@ -20,14 +20,24 @@ import { CLIENT_TEXTS, JAY, JOHN, JourneySection, RUZ, fadeUp } from "./Course";
    ───────────────────────────────────────────────────────────────────────── */
 
 const NAME = "7-Day Knee Pain Reset";
-// $54 is the full price; $27 is for people on her waitlist (Narine, Dec 2026).
-const PRICE = "$27";
-const FULL_PRICE = "$54";
+// $49 is the full price; $24 is for people on her waitlist (Narine, Dec 2026).
+const PRICE = "$24";
+const FULL_PRICE = "$49";
 const ACCESS = "21 days";
 // Full Rehab Membership: all her programs, future ones, and 24/7 access to her.
 // Narine wants this kept simple: no other course names on this page.
 const MEMBERSHIP_PRICE = "$47/month";
 const CHECKOUT_HREF = "https://kneeabilitynar.mysamcart.com/checkout/7-day-knee-pain-reset";
+
+const STORY_PAIN: string[] = [
+  "I'm Narine. Tango dancing was my identity. It was stress relief, community, the thing that made me feel like myself.",
+  "Then at 30, I hurt my knee training jiu jitsu. It turned into patellar tendinitis, and I lost my job at the same time.",
+  "I had no income, no training, and a burning pain that consistently woke me up in the middle of the night. I couldn't even do a bodyweight squat. I tried chiropractors, creams, rest. Nothing worked.",
+];
+const STORY_REBUILD: string[] = [
+  "I finally found a trainer who specialized in rehabbing injuries. That's when I learned I wasn't broken. My ligaments and tendons were weak because they'd never been properly strengthened. So I rebuilt my knee from the ground up, slowly.",
+  "It took eight months to get out of chronic pain, and a full year before I was back to martial arts training. At 31, I started Judo, pain free. The year after, Muay Thai.",
+];
 
 const LEARN: { title: string; text: string }[] = [
   { title: "Where your knee is today", text: "What it can do right now, and what still bothers it." },
@@ -204,8 +214,48 @@ export default function KneeReset() {
         </div>
       </motion.section>
 
+      {/* My story: her own words, from her About, Home and course pages */}
+      <section className="py-20 md:py-28 px-6 md:px-12">
+        <div className="max-w-5xl mx-auto">
+          <div className="max-w-3xl mx-auto">
+            <p className={KICKER}>My story</p>
+            <h2 className={`${H2} mb-8`}>I've been where you are.</h2>
+            <div className="space-y-5 text-lg md:text-xl text-slate-700 leading-relaxed">
+              {STORY_PAIN.map((para) => <p key={para}>{para}</p>)}
+              <p className="text-2xl md:text-3xl font-serif italic text-slate-900 leading-snug">I felt like a complete failure.</p>
+            </div>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 my-12">
+            {BEFORE_AFTERS.slice(0, 2).map(({ src, alt, caption }) => (
+              <figure key={src}>
+                <img src={src} width={1200} height={896} loading="lazy" alt={alt} className="w-full h-auto rounded-2xl shadow-xl shadow-green-brand/10" />
+                <figcaption className="mt-4 text-lg md:text-xl font-serif italic text-green-brand leading-snug">{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="max-w-3xl mx-auto">
+            <div className="space-y-5 text-lg md:text-xl text-slate-700 leading-relaxed">
+              {STORY_REBUILD.map((para) => <p key={para}>{para}</p>)}
+              <p className="text-2xl md:text-3xl font-serif text-slate-900">If I can do it, you can too.</p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-slate-700">
+              <span className="flex items-center gap-2"><Award className="w-5 h-5 text-green-brand" /> ATG Certified Coach</span>
+              <span className="flex items-center gap-2"><MapPin className="w-5 h-5 text-green-brand" /> Burbank, CA & online</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <JourneySection journey={JOHN} tinted>
+        <BuyButton label="Start my 7 days" />
+      </JourneySection>
+
+      <JourneySection journey={JAY} flip>
+        <BuyButton label="Start my 7 days" />
+      </JourneySection>
+
       {/* What the week is for */}
-      <motion.section className="py-20 md:py-28 px-6 md:px-12" {...fadeUp}>
+      <motion.section className="bg-slate-50 border-t border-slate-100 py-20 md:py-28 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-5xl mx-auto">
           <p className={KICKER}>What the 7 days are for</p>
           <h2 className={`${H2} mb-12 max-w-2xl`}>
@@ -226,7 +276,7 @@ export default function KneeReset() {
       </motion.section>
 
       {/* Day by day */}
-      <motion.section className="pb-20 md:pb-28 px-6 md:px-12" {...fadeUp}>
+      <motion.section className="bg-slate-50 border-b border-slate-100 pb-20 md:pb-28 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-3xl mx-auto">
           <h2 className={`${H2} mb-4`}>
             Your week, <span className="italic text-green-brand">from the ground up.</span>
@@ -244,32 +294,8 @@ export default function KneeReset() {
         </div>
       </motion.section>
 
-      {/* Meet Narine */}
-      <section className="bg-slate-50 border-y border-slate-100 py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <img
-            src="/course-meet-before-after.jpg"
-            alt="Before and after: Narine looking weak and fragile, and Narine strong and muscular flexing at the gym."
-            loading="lazy"
-            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
-          />
-          <div>
-            <p className={KICKER}>Meet Narine</p>
-            <h2 className={`${H2} mb-8`}>I've been where you are.</h2>
-            <div className="space-y-5 text-lg text-slate-700 leading-relaxed">
-              <p>I'm Narine. At 30, I hurt my knee training jiu jitsu. It lingered, got in my head, and made the simplest days a challenge.</p>
-              <p>Everything changed when I built strength from the ground up: feet, ankles, calves, hamstrings, glutes, lower back. That year, I got back on the mat pain-free. Now I help clients do the same.</p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-slate-700">
-              <span className="flex items-center gap-2"><Award className="w-5 h-5 text-green-brand" /> ATG Certified Coach</span>
-              <span className="flex items-center gap-2"><MapPin className="w-5 h-5 text-green-brand" /> Burbank, CA & online</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Client results */}
-      <motion.section className="pt-20 md:pt-28 px-6 md:px-12" {...fadeUp}>
+      <motion.section className="py-20 md:py-28 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-5xl mx-auto text-center">
           <h2 className={`${H2} mb-6`}>
             Real Results. <span className="italic text-green-brand">Real People.</span>
@@ -288,10 +314,6 @@ export default function KneeReset() {
           <div className="mt-12"><BuyButton label="Start my 7 days" /></div>
         </div>
       </motion.section>
-      <JourneySection journey={JOHN} />
-      <JourneySection journey={JAY} tinted flip>
-        <BuyButton label="Start my 7 days" />
-      </JourneySection>
       <JourneySection journey={RUZ} />
 
       {/* What you get + price */}
