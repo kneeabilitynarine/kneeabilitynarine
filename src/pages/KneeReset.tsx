@@ -24,7 +24,8 @@ const NAME = "7-Day Knee Pain Reset";
 const PRICE = "$27";
 const FULL_PRICE = "$54";
 const ACCESS = "21 days";
-// Full Rehab Membership: all her programs, including the Stubborn Knee Pain Fix Course.
+// Full Rehab Membership: all her programs, future ones, and 24/7 access to her.
+// Narine wants this kept simple: no other course names on this page.
 const MEMBERSHIP_PRICE = "$47/month";
 const CHECKOUT_HREF = "https://kneeabilitynar.mysamcart.com/checkout/7-day-knee-pain-reset";
 
@@ -51,7 +52,7 @@ const INCLUDED: string[] = [
   "16 videos, with a new area to work on each day",
   `${ACCESS} of access, so you have extra time if you need it`,
   "My ground-up approach, the same one I use with my 1:1 clients",
-  "A next step when the week is over: my Full Rehab Membership",
+  "The opportunity to join my membership after the 7 days",
 ];
 
 // Kept to the six that matter most (Narine, Dec 2026).
@@ -78,7 +79,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What happens after the 7 days?",
-    a: `If you want to keep going with me, the next step is my Full Rehab Membership. It's separate from this program. You get access to all my programs for just ${MEMBERSHIP_PRICE}, including the Stubborn Knee Pain Fix Course, my full program on how to get out of pain.`,
+    a: `You'll get the opportunity to join my membership for just ${MEMBERSHIP_PRICE}. It includes all the programs I've created, the new ones I'll create in the future, and 24/7 access to me.`,
   },
 ];
 
@@ -327,7 +328,7 @@ export default function KneeReset() {
             Keep going with me <span className="italic text-green-brand">in my membership.</span>
           </h2>
           <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
-            Getting strong takes longer than a week. Once you know where your knee is, my Full Rehab Membership is the next step, so you can keep building and don't have to figure it out alone.
+            After your 7 days, you'll get the opportunity to join my membership. You get all the programs I've created, the new ones I'll create in the future, and 24/7 access to me.
           </p>
         </div>
       </motion.section>
