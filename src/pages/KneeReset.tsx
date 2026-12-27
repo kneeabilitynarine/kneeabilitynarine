@@ -284,6 +284,7 @@ export default function KneeReset() {
               </figure>
             ))}
           </div>
+          <div className="mt-12"><BuyButton label="Start my 7 days" /></div>
         </div>
       </motion.section>
       <JourneySection journey={JOHN} />
