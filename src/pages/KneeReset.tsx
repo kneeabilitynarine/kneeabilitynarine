@@ -64,6 +64,10 @@ const FAQS: { q: string; a: string }[] = [
     a: "I can't promise that. Rebuilding a knee takes longer than a week, and everyone is different. These 7 days are for getting started and finding out where your knee is right now.",
   },
   {
+    q: "What equipment do I need?",
+    a: "Just a sled. If you don't have one, you can walk backwards instead.",
+  },
+  {
     q: "How long do I have access?",
     a: `You have access for ${ACCESS}. The program is 7 days, so you have extra time to finish or go back to a video.`,
   },
