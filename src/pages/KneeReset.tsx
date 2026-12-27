@@ -232,8 +232,12 @@ export default function KneeReset() {
         <BuyButton label="Start my 7 days" />
       </JourneySection>
 
+      <JourneySection journey={JAY} flip>
+        <BuyButton label="Start my 7 days" />
+      </JourneySection>
+
       {/* What the week is for */}
-      <motion.section className="py-20 md:py-28 px-6 md:px-12" {...fadeUp}>
+      <motion.section className="bg-slate-50 border-t border-slate-100 py-20 md:py-28 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-5xl mx-auto">
           <p className={KICKER}>What the 7 days are for</p>
           <h2 className={`${H2} mb-12 max-w-2xl`}>
@@ -254,7 +258,7 @@ export default function KneeReset() {
       </motion.section>
 
       {/* Day by day */}
-      <motion.section className="pb-20 md:pb-28 px-6 md:px-12" {...fadeUp}>
+      <motion.section className="bg-slate-50 border-b border-slate-100 pb-20 md:pb-28 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-3xl mx-auto">
           <h2 className={`${H2} mb-4`}>
             Your week, <span className="italic text-green-brand">from the ground up.</span>
@@ -292,9 +296,6 @@ export default function KneeReset() {
           <div className="mt-12"><BuyButton label="Start my 7 days" /></div>
         </div>
       </motion.section>
-      <JourneySection journey={JAY} tinted flip>
-        <BuyButton label="Start my 7 days" />
-      </JourneySection>
       <JourneySection journey={RUZ} />
 
       {/* What you get + price */}
