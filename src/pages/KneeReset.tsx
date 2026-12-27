@@ -204,6 +204,34 @@ export default function KneeReset() {
         </div>
       </motion.section>
 
+      {/* Meet Narine */}
+      <section className="py-20 md:py-28 px-6 md:px-12">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+          <img
+            src="/course-meet-before-after.jpg"
+            alt="Before and after: Narine looking weak and fragile, and Narine strong and muscular flexing at the gym."
+            loading="lazy"
+            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
+          />
+          <div>
+            <p className={KICKER}>Meet Narine</p>
+            <h2 className={`${H2} mb-8`}>I've been where you are.</h2>
+            <div className="space-y-5 text-lg text-slate-700 leading-relaxed">
+              <p>I'm Narine. At 30, I hurt my knee training jiu jitsu. It lingered, got in my head, and made the simplest days a challenge.</p>
+              <p>Everything changed when I built strength from the ground up: feet, ankles, calves, hamstrings, glutes, lower back. That year, I got back on the mat pain-free. Now I help clients do the same.</p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-slate-700">
+              <span className="flex items-center gap-2"><Award className="w-5 h-5 text-green-brand" /> ATG Certified Coach</span>
+              <span className="flex items-center gap-2"><MapPin className="w-5 h-5 text-green-brand" /> Burbank, CA & online</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <JourneySection journey={JOHN} tinted>
+        <BuyButton label="Start my 7 days" />
+      </JourneySection>
+
       {/* What the week is for */}
       <motion.section className="py-20 md:py-28 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-5xl mx-auto">
@@ -244,32 +272,8 @@ export default function KneeReset() {
         </div>
       </motion.section>
 
-      {/* Meet Narine */}
-      <section className="bg-slate-50 border-y border-slate-100 py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <img
-            src="/course-meet-before-after.jpg"
-            alt="Before and after: Narine looking weak and fragile, and Narine strong and muscular flexing at the gym."
-            loading="lazy"
-            className="w-full h-auto rounded-3xl shadow-2xl shadow-green-brand/10"
-          />
-          <div>
-            <p className={KICKER}>Meet Narine</p>
-            <h2 className={`${H2} mb-8`}>I've been where you are.</h2>
-            <div className="space-y-5 text-lg text-slate-700 leading-relaxed">
-              <p>I'm Narine. At 30, I hurt my knee training jiu jitsu. It lingered, got in my head, and made the simplest days a challenge.</p>
-              <p>Everything changed when I built strength from the ground up: feet, ankles, calves, hamstrings, glutes, lower back. That year, I got back on the mat pain-free. Now I help clients do the same.</p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-slate-700">
-              <span className="flex items-center gap-2"><Award className="w-5 h-5 text-green-brand" /> ATG Certified Coach</span>
-              <span className="flex items-center gap-2"><MapPin className="w-5 h-5 text-green-brand" /> Burbank, CA & online</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Client results */}
-      <motion.section className="pt-20 md:pt-28 px-6 md:px-12" {...fadeUp}>
+      <motion.section className="py-20 md:py-28 px-6 md:px-12" {...fadeUp}>
         <div className="max-w-5xl mx-auto text-center">
           <h2 className={`${H2} mb-6`}>
             Real Results. <span className="italic text-green-brand">Real People.</span>
@@ -288,7 +292,6 @@ export default function KneeReset() {
           <div className="mt-12"><BuyButton label="Start my 7 days" /></div>
         </div>
       </motion.section>
-      <JourneySection journey={JOHN} />
       <JourneySection journey={JAY} tinted flip>
         <BuyButton label="Start my 7 days" />
       </JourneySection>
