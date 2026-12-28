@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
@@ -56,10 +56,39 @@ import { graph, localBusinessSchema, personSchema } from "../lib/schema";
 const COURSE_NAME = "Stubborn Knee Pain Fix Course";
 const COURSE_PRICE = "$97";
 
-/** No crossed-out price any more (21 Dec 2026): text is shown as written.
- *  Kept as a hook in case a real former price is ever shown again. */
-function withWasPrice(text: string) {
-  return text;
+/* ─── NEW YEAR'S FLASH SALE (Narine, Dec 2026) ──────────────────────────
+   The page switches to the sale prices and back by itself. The saved page
+   keeps the regular prices; the visitor's browser swaps them during the
+   sale. SamCart prices are changed by hand at the same times.
+   To preview before the sale, add ?sale to a Netlify preview address (it
+   does nothing on the live site). Safe to delete after January 3, 2027. */
+const SALE_START = Date.parse("2027-01-01T00:00:00-08:00");
+const SALE_END = Date.parse("2027-01-03T18:00:00-08:00");
+const SALE_COURSE_PRICE = "$57";
+const SALE_MOBILITY_PRICE = "$17";
+const SALE_NOTE = "New Year's flash sale. Ends Sunday, January 3 at 6 PM PST.";
+
+function useOnSale() {
+  const [onSale, setOnSale] = useState(false);
+  useEffect(() => {
+    const previewing =
+      window.location.hostname.endsWith(".netlify.app") && new URLSearchParams(window.location.search).has("sale");
+    const check = () => {
+      const now = Date.now();
+      setOnSale(previewing || (now >= SALE_START && now < SALE_END));
+    };
+    check();
+    const timer = window.setInterval(check, 15_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return onSale;
+}
+
+/** Swaps the regular prices in a text for the sale prices during the sale. */
+function withSalePrice(text: string, onSale: boolean) {
+  return onSale
+    ? text.replaceAll(COURSE_PRICE, SALE_COURSE_PRICE).replaceAll(MOBILITY_PRICE, SALE_MOBILITY_PRICE)
+    : text;
 }
 // Straight to her SamCart checkout. External URL, so plain <a>, not Link.
 const CHECKOUT_HREF =
@@ -408,6 +437,7 @@ const CTA_TRANSFORM = "Start My Transformation";
 const CTA_ACCESS = "Get Instant Access";
 
 function CheckoutButton({ size = "lg", label }: { size?: "lg" | "md"; label?: string }) {
+  const onSale = useOnSale();
   const sizing =
     size === "lg" ? "px-8 py-4 text-lg shadow-xl" : "px-7 py-3.5 text-base shadow-lg";
   return (
@@ -415,7 +445,7 @@ function CheckoutButton({ size = "lg", label }: { size?: "lg" | "md"; label?: st
       href={CHECKOUT_HREF}
       className={`group inline-flex items-center justify-center gap-2 rounded-full bg-green-brand text-white font-medium hover:bg-green-brand-dark transition-all hover:scale-105 shadow-green-brand/25 ${sizing}`}
     >
-      {label ?? withWasPrice(CTA_LABEL)}
+      {withSalePrice(label ?? CTA_LABEL, onSale)}
       <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
     </a>
   );
@@ -497,6 +527,7 @@ export const fadeUp = {
 
 export default function Course() {
   const [activeVideo, setActiveVideo] = useState<{ name: string; url: string } | null>(null);
+  const onSale = useOnSale();
 
   return (
     <div className="min-h-screen bg-white">
@@ -580,6 +611,7 @@ export default function Course() {
           </p>
           <div className="flex flex-col items-center gap-3">
             <CheckoutButton />
+            {onSale && <p className="font-semibold text-green-brand-dark">{SALE_NOTE}</p>}
             <p className="text-sm text-slate-500">One time. Start today.</p>
           </div>
           <p className="text-xl md:text-2xl text-slate-700 font-normal leading-relaxed mt-10 max-w-2xl mx-auto">
@@ -971,18 +1003,29 @@ export default function Course() {
             <div className="rounded-2xl border-2 border-green-brand/20 p-6 mb-8">
               <p className="text-slate-900">
                 <span className="text-sm font-semibold uppercase tracking-[0.18em] text-green-brand-dark">Price</span>
-                <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
+                {onSale ? (
+                  <span className="flex items-baseline gap-4 font-serif mt-1">
+                    <s className="text-3xl text-slate-500"><span className="sr-only">Regular price </span>{COURSE_PRICE}</s>
+                    <span className="text-6xl font-medium"><span className="sr-only">Sale price </span>{SALE_COURSE_PRICE}</span>
+                  </span>
+                ) : (
+                  <span className="block text-6xl font-serif font-medium mt-1">{COURSE_PRICE}</span>
+                )}
               </p>
               <p className="text-slate-600 mt-2">One payment. Lifetime access.</p>
+              {onSale && <p className="text-green-brand-dark font-semibold mt-2">{SALE_NOTE}</p>}
             </div>
             <div className="rounded-2xl bg-green-brand-50 border border-green-brand/20 p-6 mb-8">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-brand-dark mb-2">Recommended add-on</p>
-              <p className="text-2xl font-serif text-slate-900 mb-3">My Lower Body Mobility Course, {MOBILITY_PRICE}</p>
+              <p className="text-2xl font-serif text-slate-900 mb-3">My Lower Body Mobility Course,{" "}
+                {onSale && <><s className="text-slate-500"><span className="sr-only">Regular price </span>{MOBILITY_PRICE}</s>{" "}</>}
+                {onSale ? SALE_MOBILITY_PRICE : MOBILITY_PRICE}
+              </p>
               <p className="text-slate-700 leading-relaxed mb-3">{MOBILITY_WHY}</p>
-              <p className="text-slate-900 font-semibold leading-relaxed">{MOBILITY_HOW}</p>
+              <p className="text-slate-900 font-semibold leading-relaxed">{withSalePrice(MOBILITY_HOW, onSale)}</p>
             </div>
             <p className="text-lg text-slate-700 leading-relaxed mb-8">
-              {FOUNDING_VALUE} {COURSE_PRICE}.
+              {FOUNDING_VALUE} {onSale ? SALE_COURSE_PRICE : COURSE_PRICE}.
             </p>
             <CheckoutButton label={CTA_ACCESS} />
           </div>
@@ -1015,7 +1058,7 @@ export default function Course() {
                   <span className="text-green-brand text-2xl leading-none group-open:rotate-45 transition-transform">+</span>
                 </summary>
                 <p className="text-slate-700 leading-relaxed mt-3">
-                  {withWasPrice(a)}
+                  {withSalePrice(a, onSale)}
                   {q.startsWith("What if I need more help") && (
                     <>
                       {" "}
@@ -1038,7 +1081,7 @@ export default function Course() {
           <h2 className="text-4xl md:text-6xl font-serif leading-tight text-white mb-6">
             {CTA_HEADLINE} <span className="italic text-green-brand">{CTA_HEADLINE_ACCENT}</span>
           </h2>
-          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10">{withWasPrice(CTA_SUBHEAD)}</p>
+          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10">{withSalePrice(CTA_SUBHEAD, onSale)}</p>
           <CheckoutButton label={CTA_TRANSFORM} />
           <div className="mt-8 flex items-center justify-center gap-2 text-white/70 text-sm">
             <div className="flex" aria-hidden="true">
@@ -1057,7 +1100,7 @@ export default function Course() {
       <section className="bg-white py-20 md:py-28 px-6 md:px-12">
         <div className="max-w-2xl mx-auto border-l-4 border-green-brand pl-7 md:pl-9">
           <p className="font-serif italic text-xl md:text-2xl text-slate-900 leading-relaxed mb-3">P.S.</p>
-          <p className="text-base md:text-lg text-slate-700 leading-relaxed mb-8">{withWasPrice(PS_BODY)}</p>
+          <p className="text-base md:text-lg text-slate-700 leading-relaxed mb-8">{withSalePrice(PS_BODY, onSale)}</p>
           <CheckoutButton label={CTA_ACCESS} size="md" />
         </div>
       </section>
