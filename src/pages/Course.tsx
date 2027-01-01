@@ -402,7 +402,7 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: "How long do I have access to this course?",
     // Narine, January 1, 2027. Update when the course moves into the membership.
-    a: "For now, it's lifetime access with a one-time payment. By the end of January, this course will be moving into my membership only. So if you want it, get it now.",
+    a: "You get lifetime access if you buy now. Anyone who purchases after January will have membership-only access.",
   },
   {
     q: "What if the exercises hurt me and I can't do them?",
