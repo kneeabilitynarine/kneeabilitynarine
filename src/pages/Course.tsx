@@ -97,7 +97,7 @@ function withCrossedPrice(text: string, onSale: boolean): React.ReactNode {
     <React.Fragment key={i}>
       {i > 0 && (
         <>
-          <s className="opacity-70"><span className="sr-only">Regular price </span>{COURSE_PRICE}</s>{" "}
+          <s className="opacity-80"><span className="sr-only">Regular price </span>{COURSE_PRICE}</s>{" "}
           <strong><span className="sr-only">Sale price </span>{SALE_COURSE_PRICE}</strong>
         </>
       )}
@@ -461,7 +461,7 @@ function CheckoutButton({ size = "lg", label }: { size?: "lg" | "md"; label?: st
       href={CHECKOUT_HREF}
       className={`group inline-flex items-center justify-center gap-2 rounded-full bg-green-brand text-white font-medium hover:bg-green-brand-dark transition-all hover:scale-105 shadow-green-brand/25 ${sizing}`}
     >
-      {withSalePrice(label ?? CTA_LABEL, onSale)}
+      <span>{withCrossedPrice(label ?? CTA_LABEL, onSale)}</span>
       <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
     </a>
   );
@@ -626,12 +626,6 @@ export default function Course() {
             )}
           </p>
           <div className="flex flex-col items-center gap-3">
-            {onSale && (
-              <p className="flex items-baseline gap-4 font-serif text-slate-900 mb-2">
-                <s className="text-3xl text-slate-500"><span className="sr-only">Regular price </span>{COURSE_PRICE}</s>
-                <span className="text-6xl font-medium"><span className="sr-only">Sale price </span>{SALE_COURSE_PRICE}</span>
-              </p>
-            )}
             <CheckoutButton />
             {onSale && <p className="font-semibold text-green-brand-dark">{SALE_NOTE}</p>}
             <p className="text-sm text-slate-500">One time. Start today.</p>
