@@ -90,6 +90,21 @@ function withSalePrice(text: string, onSale: boolean) {
     ? text.replaceAll(COURSE_PRICE, SALE_COURSE_PRICE).replaceAll(MOBILITY_PRICE, SALE_MOBILITY_PRICE)
     : text;
 }
+/** Same, for page text: shows $97 crossed out before the sale price. */
+function withCrossedPrice(text: string, onSale: boolean): React.ReactNode {
+  if (!onSale) return text;
+  return text.split(COURSE_PRICE).map((part, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && (
+        <>
+          <s className="opacity-80"><span className="sr-only">Regular price </span>{COURSE_PRICE}</s>{" "}
+          <strong><span className="sr-only">Sale price </span>{SALE_COURSE_PRICE}</strong>
+        </>
+      )}
+      {withSalePrice(part, onSale)}
+    </React.Fragment>
+  ));
+}
 // Straight to her SamCart checkout. External URL, so plain <a>, not Link.
 const CHECKOUT_HREF =
   "https://kneeabilitynar.mysamcart.com/checkout/1141826";
@@ -386,7 +401,8 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How long do I have access to this course?",
-    a: "You have lifetime access with a one-time payment.",
+    // Narine, January 1, 2027. Update when the course moves into the membership.
+    a: "You get lifetime access if you buy now. Anyone who purchases after January will have membership-only access.",
   },
   {
     q: "What if the exercises hurt me and I can't do them?",
@@ -445,7 +461,7 @@ function CheckoutButton({ size = "lg", label }: { size?: "lg" | "md"; label?: st
       href={CHECKOUT_HREF}
       className={`group inline-flex items-center justify-center gap-2 rounded-full bg-green-brand text-white font-medium hover:bg-green-brand-dark transition-all hover:scale-105 shadow-green-brand/25 ${sizing}`}
     >
-      {withSalePrice(label ?? CTA_LABEL, onSale)}
+      <span>{withCrossedPrice(label ?? CTA_LABEL, onSale)}</span>
       <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
     </a>
   );
@@ -1025,7 +1041,7 @@ export default function Course() {
               <p className="text-slate-900 font-semibold leading-relaxed">{withSalePrice(MOBILITY_HOW, onSale)}</p>
             </div>
             <p className="text-lg text-slate-700 leading-relaxed mb-8">
-              {FOUNDING_VALUE} {onSale ? SALE_COURSE_PRICE : COURSE_PRICE}.
+              {FOUNDING_VALUE} {withCrossedPrice(COURSE_PRICE, onSale)}.
             </p>
             <CheckoutButton label={CTA_ACCESS} />
           </div>
@@ -1081,7 +1097,7 @@ export default function Course() {
           <h2 className="text-4xl md:text-6xl font-serif leading-tight text-white mb-6">
             {CTA_HEADLINE} <span className="italic text-green-brand">{CTA_HEADLINE_ACCENT}</span>
           </h2>
-          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10">{withSalePrice(CTA_SUBHEAD, onSale)}</p>
+          <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10">{withCrossedPrice(CTA_SUBHEAD, onSale)}</p>
           <CheckoutButton label={CTA_TRANSFORM} />
           <div className="mt-8 flex items-center justify-center gap-2 text-white/70 text-sm">
             <div className="flex" aria-hidden="true">
@@ -1100,7 +1116,7 @@ export default function Course() {
       <section className="bg-white py-20 md:py-28 px-6 md:px-12">
         <div className="max-w-2xl mx-auto border-l-4 border-green-brand pl-7 md:pl-9">
           <p className="font-serif italic text-xl md:text-2xl text-slate-900 leading-relaxed mb-3">P.S.</p>
-          <p className="text-base md:text-lg text-slate-700 leading-relaxed mb-8">{withSalePrice(PS_BODY, onSale)}</p>
+          <p className="text-base md:text-lg text-slate-700 leading-relaxed mb-8">{withCrossedPrice(PS_BODY, onSale)}</p>
           <CheckoutButton label={CTA_ACCESS} size="md" />
         </div>
       </section>
